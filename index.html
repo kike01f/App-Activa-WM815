@@ -3915,7 +3915,21 @@ body.carga-bloqueada { overflow: hidden; }
     #tabAsistencia .cg-asi-cfg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.6rem; }
     #tabAsistencia .cg-asi-cfg-grid .form-group { margin: 0; }
     #tabAsistencia .cg-asi-warn { padding: 0.55rem 0.7rem; border-radius: 10px; background: color-mix(in srgb, #d97706 18%, var(--card-color)); border: 1px solid color-mix(in srgb, #d97706 55%, transparent); font-size: 0.84rem; margin-bottom: 0.6rem; }
+    #tabAsistencia .cg-asi-acc { white-space: nowrap; }
+    #tabAsistencia .cg-asi-acc .btn:disabled { opacity: 0.35; cursor: not-allowed; }
     #tabAsistencia .cg-asi-sub { display: block; font-size: 0.72rem; color: var(--text-secondary); }
+    #cg-asi-admin { border-top: 3px solid #22c55e; }
+    #cg-asi-admin [hidden] { display: none !important; }
+    #cg-asi-admin .cg-asi-tbl-wrap { overflow-x: auto; }
+    #cg-asi-admin table { width: 100%; font-size: 0.82rem; }
+    #cg-asi-admin td { vertical-align: middle; }
+    #cg-asi-admin input[type="text"], #cg-asi-admin input[type="email"] { width: 100%; min-width: 9rem; box-sizing: border-box; }
+    #cg-asi-admin input[type="checkbox"] { width: 1.05rem; height: 1.05rem; }
+    #cg-asi-admin .cg-asi-sub { display: block; font-size: 0.72rem; color: var(--text-secondary); }
+    #cg-asi-admin .cg-asi-sub.is-warn { color: #fb923c; }
+    #cg-asi-admin .cg-asi-acciones { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+    #cg-asi-admin .cg-asi-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-end; }
+    #cg-asi-admin .cg-asi-filters .form-group { margin: 0; min-width: 9rem; }
     .cg-asi-visor { position: fixed; inset: 0; z-index: 100000; background: rgba(2, 6, 23, 0.82); display: flex; align-items: center; justify-content: center; padding: 1rem; }
     .cg-asi-visor[hidden] { display: none; }
     .cg-asi-visor figure { margin: 0; max-width: min(92vw, 34rem); text-align: center; color: #fff; }
@@ -6604,7 +6618,6 @@ body.carga-bloqueada { overflow: hidden; }
     <nav class="cg-asi-subnav" role="tablist" aria-label="Secciones de Control de Asistencia">
       <button type="button" class="btn btn-secondary btn-sm btn-keep-txt cg-asi-sub-tab active" data-asi-sub="marcar" role="tab" aria-selected="true"><i class="fa-solid fa-camera" aria-hidden="true"></i><span class="btn-txt">Marcar</span></button>
       <button type="button" class="btn btn-secondary btn-sm btn-keep-txt cg-asi-sub-tab" data-asi-sub="hist" role="tab" aria-selected="false"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span class="btn-txt">Historial</span></button>
-      <button type="button" class="btn btn-secondary btn-sm btn-keep-txt cg-asi-sub-tab" data-asi-sub="personal" role="tab" aria-selected="false" hidden><i class="fa-solid fa-id-badge" aria-hidden="true"></i><span class="btn-txt">Personal</span></button>
     </nav>
     <div id="cg-asi-aviso"></div>
     <div data-asi-page="marcar">
@@ -6633,8 +6646,6 @@ body.carga-bloqueada { overflow: hidden; }
                 <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="cg-asi-cam-on"><i class="fa-solid fa-video" aria-hidden="true"></i><span class="btn-txt">Activar cámara</span></button>
                 <button type="button" class="btn btn-primary btn-sm btn-keep-txt" id="cg-asi-capturar" hidden><i class="fa-solid fa-camera" aria-hidden="true"></i><span class="btn-txt">Tomar foto</span></button>
                 <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="cg-asi-repetir" hidden><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span class="btn-txt">Repetir foto</span></button>
-                <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="cg-asi-archivo-btn" hidden><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i><span class="btn-txt">Usar cámara del equipo</span></button>
-                <input type="file" id="cg-asi-archivo" accept="image/*" capture="user" hidden>
               </div>
             </div>
             <div><button type="submit" class="btn btn-primary btn-keep-txt" id="cg-asi-guardar"><i class="fa-solid fa-check" aria-hidden="true"></i><span class="btn-txt">Registrar asistencia</span></button></div>
@@ -6659,34 +6670,6 @@ body.carga-bloqueada { overflow: hidden; }
         <div class="card-b">
           <p id="cg-asi-hist-count" class="page-desc" style="margin:0 0 0.5rem;"></p>
           <div class="cg-asi-tbl-wrap" id="cg-asi-hist"></div>
-        </div>
-      </div>
-    </div>
-    <div data-asi-page="personal" hidden>
-      <div class="card cg-card-accent--asi">
-        <div class="card-h"><h3><i class="fa-solid fa-id-badge" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i><span id="cg-asi-p-titulo">Agregar empleado</span></h3></div>
-        <div class="card-b">
-          <form id="cg-asi-p-form" action="#" novalidate>
-            <div class="cg-asi-cfg-grid">
-              <div class="form-group"><label for="cg-asi-p-nombre">Nombre</label><input type="text" id="cg-asi-p-nombre" maxlength="80" list="cg-asi-p-sugeridos" autocomplete="off"><datalist id="cg-asi-p-sugeridos"></datalist></div>
-              <div class="form-group"><label for="cg-asi-p-cargo">Cargo</label><input type="text" id="cg-asi-p-cargo" maxlength="60" placeholder="Ej: Conserje"></div>
-              <div class="form-group"><label for="cg-asi-p-correo">Correo del empleado</label><input type="email" id="cg-asi-p-correo" maxlength="120" autocomplete="off"></div>
-            </div>
-            <div class="cg-asi-acciones">
-              <button type="submit" class="btn btn-primary btn-sm btn-keep-txt"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span class="btn-txt">Guardar empleado</span></button>
-              <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="cg-asi-p-cancelar" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i><span class="btn-txt">Cancelar</span></button>
-            </div>
-          </form>
-          <div class="cg-asi-tbl-wrap" id="cg-asi-personal" style="margin-top:0.8rem;"></div>
-        </div>
-      </div>
-      <div class="card cg-card-accent--asi">
-        <div class="card-h"><h3><i class="fa-solid fa-envelope" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Correo de administración</h3></div>
-        <div class="card-b">
-          <form id="cg-asi-cfg-form" class="cg-asi-filters" action="#" novalidate>
-            <div class="form-group" style="flex:1 1 18rem;"><label for="cg-asi-c-admin">Destinatario de administración</label><input type="text" id="cg-asi-c-admin" maxlength="240" placeholder="Uno o más correos separados por coma"></div>
-            <button type="submit" class="btn btn-primary btn-sm btn-keep-txt"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span class="btn-txt">Guardar</span></button>
-          </form>
         </div>
       </div>
     </div>
@@ -6875,6 +6858,20 @@ body.carga-bloqueada { overflow: hidden; }
           <button type="submit" class="btn btn-primary">Agregar</button>
         </form>
         <div id="conserjeList" style="margin-top:0.65rem;"></div>
+      </div>
+    </div>
+    <div class="card cg-card-accent--asi" id="cg-asi-admin">
+      <div class="card-h"><h3><i class="fa-solid fa-user-check" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Control de asistencia del personal</h3></div>
+      <div class="card-b">
+        <p class="page-desc" style="margin:0 0 0.6rem;font-size:0.82rem;">Reúne al personal registrado en Gestión del personal y en Cumpleaños del personal. Complete el correo de cada persona para que reciba sus marcas.</p>
+        <form id="cg-asi-p-form" action="#" novalidate>
+          <div class="cg-asi-tbl-wrap" id="cg-asi-personal"><p class="page-desc" style="margin:0">Cargando personal…</p></div>
+          <div class="cg-asi-acciones"><button type="submit" class="btn btn-primary btn-sm btn-keep-txt" id="cg-asi-p-guardar"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span class="btn-txt">Guardar datos de asistencia</span></button></div>
+        </form>
+        <form id="cg-asi-cfg-form" class="cg-asi-filters" action="#" novalidate style="margin-top:0.9rem;">
+          <div class="form-group" style="flex:1 1 18rem;"><label for="cg-asi-c-admin">Correo de administración para las marcas</label><input type="text" id="cg-asi-c-admin" maxlength="240" placeholder="Uno o más correos separados por coma"></div>
+          <button type="submit" class="btn btn-primary btn-sm btn-keep-txt"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span class="btn-txt">Guardar correo</span></button>
+        </form>
       </div>
     </div>
       <div class="card cg-card-accent--rrhh">
@@ -16456,6 +16453,7 @@ function pcshSaveStaffBirthdays(list) {
 function pcshRenderRrhhTable() {
   var tbody = document.getElementById('pcshRrhhTbody');
   if (!tbody) return;
+  if (typeof window.pcshAsiRefrescarPersonal === 'function') window.pcshAsiRefrescarPersonal();
   var list = pcshLoadStaffBirthdays().slice();
   var now = new Date();
   list.sort(function (a, b) {
@@ -16551,7 +16549,10 @@ function pcshSetAdminSubPane(sub) {
   try {
     sessionStorage.setItem('pcsh_admin_sub', mode);
   } catch (e) {}
-  if (mode === 'rrhh') pcshRenderRrhhTable();
+  if (mode === 'rrhh') {
+    pcshRenderRrhhTable();
+    if (typeof window.pcshAsiAdminAbrir === 'function') window.pcshAsiAdminAbrir();
+  }
   if (mode === 'alertas') {
     if (typeof renderAbsenceAdminTable === 'function') renderAbsenceAdminTable();
     if (typeof renderPcshDashBannerAdmin === 'function') renderPcshDashBannerAdmin();
@@ -21410,6 +21411,7 @@ function renderConserjes(list) {
     };
   });
   renderConserjeSelect(list);
+  if (typeof window.pcshAsiRefrescarPersonal === 'function') window.pcshAsiRefrescarPersonal();
 }
 
 function updateTurnoUiState() {
@@ -41114,15 +41116,15 @@ pcshInitModulosOcultos();
   var COL_FOTO = 'pcsh_asistencia_fotos';
   var ADMIN_BASE = 'edificio.wm815@gmail.com';
   var MAX_TURNO_MS = 20 * 3600000;
-  var CORREO_TXT = { pendiente: 'Pendiente', enviado: 'Enviado', encolado: 'En cola', sin_correo: 'Sin correo', error: 'Error' };
+  var CORREO_TXT = { manual: 'Manual', pendiente: 'Pendiente', enviado: 'Enviado', encolado: 'En cola', sin_correo: 'Sin correo', error: 'Error' };
 
   var st = {
     ui: false, iniciado: false, sub: 'marcar',
-    personal: [], correoAdmin: ADMIN_BASE,
+    personal: [], datos: [], borrador: {}, correoAdmin: ADMIN_BASE,
     hoy: [], mesHoy: '', unsubHoy: null,
     hist: [], mesHist: '', unsubHist: null,
     tipo: 'entrada', stream: null, foto: null, abriendoCam: false,
-    guardando: false, editando: '', reloj: null, carga: null
+    guardando: false, reloj: null, carga: null
   };
 
   function $(id) { return document.getElementById(id); }
@@ -41148,6 +41150,38 @@ pcshInitModulosOcultos();
   function listaCorreos(s) { return String(s || '').split(/[,;]/).map(function (x) { return x.trim(); }).filter(Boolean); }
   function imgSegura(s) { return /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(String(s || '')) ? s : ''; }
   function empleado(id) { for (var i = 0; i < st.personal.length; i++) if (st.personal[i].id === id) return st.personal[i]; return null; }
+  function clave(n) { return String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  /* El personal sale de Administración → RRHH; aquí solo se guardan sus datos de asistencia. */
+  function armarPersonal() {
+    var mapa = {}, orden = [];
+    function sumar(nombre, cargo, origen, rrhhId) {
+      nombre = String(nombre || '').trim().replace(/\s+/g, ' ');
+      var k = clave(nombre);
+      if (!k) return;
+      if (!mapa[k]) { mapa[k] = { k: k, nombre: nombre, cargoBase: '', origenes: [], rrhhId: '' }; orden.push(k); }
+      var m = mapa[k];
+      if (origen === 'Conserjería') m.nombre = nombre;
+      if (cargo && !m.cargoBase) m.cargoBase = String(cargo).trim();
+      if (rrhhId && !m.rrhhId) m.rrhhId = String(rrhhId);
+      if (m.origenes.indexOf(origen) < 0) m.origenes.push(origen);
+    }
+    (typeof pcshLoadStaffBirthdays === 'function' ? pcshLoadStaffBirthdays() : []).forEach(function (e) { if (e) sumar(e.name, e.cargo, 'RRHH', e.id); });
+    (typeof conserjes !== 'undefined' && Array.isArray(conserjes) ? conserjes : []).forEach(function (n) { sumar(n, 'Conserje', 'Conserjería', ''); });
+    var porClave = {}, porRrhh = {};
+    st.datos.forEach(function (d) {
+      porClave[clave(d.nombre)] = d;
+      if (d.rrhhId) porRrhh[d.rrhhId] = d;
+    });
+    st.personal = orden.map(function (k) {
+      var m = mapa[k];
+      var d = porClave[k] || (m.rrhhId && porRrhh[m.rrhhId]) || null;
+      return {
+        id: d ? d.id : 'p_' + k, nombre: m.nombre, rrhhId: m.rrhhId, origen: m.origenes.join(' · '),
+        cargo: (d && d.cargo) || m.cargoBase, cargoBase: m.cargoBase, correo: (d && d.correo) || '', activo: !d || d.activo !== false,
+        ultimaMarca: d ? d.ultimaMarca : '', ultimaMarcaMs: d ? d.ultimaMarcaMs : 0, ultimaMarcaId: d ? d.ultimaMarcaId : ''
+      };
+    }).sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); });
+  }
   function enTurno(p) { return !!p && p.ultimaMarca === 'entrada' && (Date.now() - (Number(p.ultimaMarcaMs) || 0)) < MAX_TURNO_MS; }
   function aviso(msg) { $('cg-asi-aviso').innerHTML = msg ? '<div class="cg-asi-warn">' + esc(msg) + '</div>' : ''; }
   function fallo(e, base) { console.warn('[asistencia]', e); showMsg(base + (e && e.message ? ': ' + e.message : '.'), 'error'); }
@@ -41192,7 +41226,7 @@ pcshInitModulosOcultos();
     st.iniciado = true;
     var per = new Promise(function (ok) {
       db.collection(COL_PER).onSnapshot(function (snap) {
-        st.personal = leerLista(snap).sort(function (a, b) { return String(a.nombre || '').localeCompare(String(b.nombre || ''), 'es'); });
+        st.datos = leerLista(snap);
         renderPersonal();
         ok();
       }, function (e) { console.warn('[asistencia] personal', e); aviso('No se pudo leer la lista de personal.'); ok(); });
@@ -41216,7 +41250,6 @@ pcshInitModulosOcultos();
     $('cg-asi-cam-on').hidden = modo === 'vivo' || modo === 'foto';
     $('cg-asi-capturar').hidden = modo !== 'vivo';
     $('cg-asi-repetir').hidden = modo !== 'foto';
-    $('cg-asi-archivo-btn').hidden = modo !== 'error';
   }
   function apagarCam() {
     if (st.stream) st.stream.getTracks().forEach(function (t) { t.stop(); });
@@ -41247,7 +41280,7 @@ pcshInitModulosOcultos();
       console.warn('[asistencia] cámara', e);
       vistaCam('error', e && e.name === 'NotAllowedError'
         ? 'Permita el acceso a la cámara en el navegador e intente de nuevo.'
-        : 'No se encontró una cámara disponible.');
+        : 'No se encontró una cámara disponible. Conecte una cámara e intente de nuevo.');
     });
   }
   function lienzo(src, w, h, max) {
@@ -41286,16 +41319,6 @@ pcshInitModulosOcultos();
     st.foto = null;
     $('cg-asi-foto').removeAttribute('src');
     apagarCam();
-  }
-  function desdeArchivo(ev) {
-    var f = ev.target.files && ev.target.files[0];
-    ev.target.value = '';
-    if (!f) return;
-    var url = URL.createObjectURL(f);
-    var img = new Image();
-    img.onload = function () { usarFoto(img, img.naturalWidth, img.naturalHeight); URL.revokeObjectURL(url); };
-    img.onerror = function () { URL.revokeObjectURL(url); showMsg('No se pudo leer la fotografía.', 'error'); };
-    img.src = url;
   }
 
   /* ---------- Marca ---------- */
@@ -41342,13 +41365,12 @@ pcshInitModulosOcultos();
     $('cg-asi-guardar').disabled = true;
     db.runTransaction(function (tx) {
       return tx.get(refPer).then(function (snap) {
-        if (!snap.exists) throw new Error('el empleado ya no existe');
-        var p = snap.data() || {};
+        var p = snap.exists ? snap.data() || {} : {};
         if (p.activo === false) throw new Error('el empleado está inactivo');
         var prevMs = Number(p.ultimaMarcaMs) || 0;
         if (p.ultimaMarca === tipo && ms - prevMs < 2 * 60000) throw new Error('ya se registró esta ' + tipoTxt(tipo).toLowerCase() + ' hace un momento');
         reg = {
-          personalId: emp.id, nombre: p.nombre || '', cargo: p.cargo || '',
+          personalId: emp.id, nombre: emp.nombre, cargo: p.cargo || emp.cargo || '',
           tipo: tipo, ms: ms, iso: new Date(ms).toISOString(), fecha: t.fecha, hora: t.hora, mes: t.mes,
           mini: foto.mini, observacion: obs, registradoPor: quien(),
           correoAdmin: st.correoAdmin, correoEmpleado: p.correo || '',
@@ -41358,7 +41380,7 @@ pcshInitModulosOcultos();
         if (tipo === 'salida' && p.ultimaMarca === 'entrada' && ms - prevMs < MAX_TURNO_MS) reg.duracionMin = Math.round((ms - prevMs) / 60000);
         tx.set(refReg, reg);
         tx.set(refFoto, { data: foto.data, mes: t.mes, ms: ms });
-        tx.update(refPer, { ultimaMarca: tipo, ultimaMarcaMs: ms, ultimaMarcaId: refReg.id });
+        tx.set(refPer, { nombre: emp.nombre, rrhhId: emp.rrhhId || '', ultimaMarca: tipo, ultimaMarcaMs: ms, ultimaMarcaId: refReg.id }, { merge: true });
       });
     }).then(function () {
       reg.id = refReg.id;
@@ -41435,13 +41457,21 @@ pcshInitModulosOcultos();
     for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i];
     return null;
   }
+  function exigirAdmin() {
+    if (esAdmin()) return true;
+    showMsg('Solo administración puede modificar los registros de asistencia.', 'warn');
+    renderHoy();
+    if (st.sub === 'hist') renderHist();
+    return false;
+  }
   function reenviar(id) {
     var r = buscarReg(id);
-    if (!r) return;
+    if (!r || !exigirAdmin()) return;
     var copia = Object.assign({}, r, { correoIntento: (Number(r.correoIntento) || 0) + 1 });
     var emp = empleado(r.personalId);
     if (!copia.correoEmpleado && emp && emp.correo) copia.correoEmpleado = emp.correo;
     return leerFoto(id).then(function (f) {
+      if (!esAdmin()) throw new Error('la sesión de administración terminó');
       return db.collection(COL_REG).doc(id).update({ correoEmpleado: copia.correoEmpleado || '', correoIntento: copia.correoIntento, correoAdminEstado: 'pendiente', correoEmpleadoEstado: 'pendiente' }).then(function () {
         return enviarCorreos(copia, f);
       });
@@ -41456,20 +41486,25 @@ pcshInitModulosOcultos();
   function tablaRegistros(lista, vacio, conFecha) {
     if (!lista.length) return '<p class="page-desc" style="margin:0">' + esc(vacio) + '</p>';
     var admin = esAdmin();
-    return '<table><thead><tr><th>Foto</th>' + (conFecha ? '<th>Fecha</th>' : '') + '<th>Hora</th><th>Empleado</th><th>Marca</th><th>Correo admin</th><th>Correo empleado</th><th>Observación</th>' + (admin ? '<th>Acciones</th>' : '') + '</tr></thead><tbody>' +
+    st.adminVista = admin;
+    var accion = function (act, id, icono, txt) {
+      var tit = admin ? txt : txt + ' (solo administración)';
+      return '<button type="button" class="btn btn-secondary btn-sm" data-asi-act="' + act + '" data-id="' + attr(id) + '" title="' + tit + '" aria-label="' + tit + '"' + (admin ? '' : ' disabled') + '><i class="fa-solid ' + icono + '" aria-hidden="true"></i></button>';
+    };
+    return '<table><thead><tr><th>Foto</th>' + (conFecha ? '<th>Fecha</th>' : '') + '<th>Hora</th><th>Empleado</th><th>Marca</th><th>Correo admin</th><th>Correo empleado</th><th>Observación</th><th>' + (admin ? '' : '<i class="fa-solid fa-lock" aria-hidden="true" title="Solo administración"></i> ') + 'Acciones</th></tr></thead><tbody>' +
       lista.map(function (r) {
         var mini = imgSegura(r.mini);
         var trabado = (r.correoAdminEstado === 'pendiente' || r.correoEmpleadoEstado === 'pendiente') && Date.now() - (Number(r.ms) || 0) > 3 * 60000;
-        var reint = trabado || r.correoAdminEstado === 'error' || r.correoEmpleadoEstado === 'error' || (admin && r.correoEmpleadoEstado === 'sin_correo');
+        var reint = trabado || r.correoAdminEstado === 'error' || r.correoEmpleadoEstado === 'error' || r.correoEmpleadoEstado === 'sin_correo';
         return '<tr><td>' + (mini ? '<img class="cg-asi-thumb" src="' + mini + '" alt="Ver foto de ' + attr(r.nombre) + '" data-asi-act="foto" data-id="' + attr(r.id) + '" tabindex="0" role="button">' : '—') + '</td>' +
           (conFecha ? '<td>' + esc(fechaVis(r.fecha)) + '</td>' : '') +
           '<td><strong>' + esc(r.hora) + '</strong></td>' +
           '<td>' + esc(r.nombre) + (r.cargo ? '<span class="cg-asi-sub">' + esc(r.cargo) + '</span>' : '') + '</td>' +
           '<td><span class="cg-asi-badge ' + (r.tipo === 'salida' ? 'b-info' : 'b-ok') + '">' + tipoTxt(r.tipo) + '</span>' + (r.duracionMin != null ? '<span class="cg-asi-sub">' + esc(durTxt(r.duracionMin)) + '</span>' : '') + '</td>' +
           '<td>' + badgeCorreo(r.correoAdminEstado) + '</td>' +
-          '<td>' + badgeCorreo(r.correoEmpleadoEstado) + (reint ? ' <button type="button" class="btn btn-secondary btn-sm" data-asi-act="reenviar" data-id="' + attr(r.id) + '" title="Reenviar correos" aria-label="Reenviar correos"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>' : '') + '</td>' +
+          '<td>' + badgeCorreo(r.correoEmpleadoEstado) + '</td>' +
           '<td>' + esc(r.observacion || '—') + '</td>' +
-          (admin ? '<td><button type="button" class="btn btn-secondary btn-sm" data-asi-act="borrar" data-id="' + attr(r.id) + '" title="Eliminar marca" aria-label="Eliminar marca"><i class="fa-solid fa-trash" aria-hidden="true"></i></button></td>' : '') +
+          '<td class="cg-asi-acc">' + (reint ? accion('reenviar', r.id, 'fa-paper-plane', 'Reenviar correos') + ' ' : '') + accion('borrar', r.id, 'fa-trash', 'Eliminar marca') + '</td>' +
           '</tr>';
       }).join('') + '</tbody></table>';
   }
@@ -41500,26 +41535,41 @@ pcshInitModulosOcultos();
     if (sel.value !== v) sel.value = '';
   }
   function renderPersonal() {
+    armarPersonal();
     var activos = st.personal.filter(function (p) { return p.activo !== false; });
     llenarSelect($('cg-asi-emp'), activos, 'Seleccione su nombre');
-    llenarSelect($('cg-asi-f-emp'), st.personal, 'Todos');
+    var todos = st.personal.slice();
+    st.datos.forEach(function (d) { if (!empleado(d.id) && d.nombre) todos.push(d); });
+    llenarSelect($('cg-asi-f-emp'), todos, 'Todos');
     pintarEstadoEmp();
-    if (!activos.length) aviso(esAdmin() ? 'Agregue al personal en la sección Personal para comenzar a registrar asistencia.' : 'Administración aún no ha registrado personal para el control de asistencia.');
-    else aviso('');
-    var nombres = {};
-    st.personal.forEach(function (p) { nombres[String(p.nombre || '').toLowerCase()] = 1; });
-    var sug = (typeof conserjes !== 'undefined' && Array.isArray(conserjes)) ? conserjes : [];
-    $('cg-asi-p-sugeridos').innerHTML = sug.filter(function (n) { return n && !nombres[String(n).toLowerCase()]; }).map(function (n) { return '<option value="' + attr(n) + '"></option>'; }).join('');
-    $('cg-asi-personal').innerHTML = !st.personal.length ? '<p class="page-desc" style="margin:0">Sin personal registrado.</p>' :
-      '<table><thead><tr><th>Nombre</th><th>Cargo</th><th>Correo</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>' +
-      st.personal.map(function (p) {
-        var act = p.activo !== false;
-        return '<tr><td>' + esc(p.nombre) + '</td><td>' + esc(p.cargo || '—') + '</td><td>' + esc(p.correo || '—') + '</td>' +
-          '<td><span class="cg-asi-badge ' + (act ? 'b-ok' : '') + '">' + (act ? 'Activo' : 'Inactivo') + '</span></td>' +
-          '<td><button type="button" class="btn btn-secondary btn-sm" data-asi-act="editar" data-id="' + attr(p.id) + '" title="Editar" aria-label="Editar"><i class="fa-solid fa-pen" aria-hidden="true"></i></button> ' +
-          '<button type="button" class="btn btn-secondary btn-sm" data-asi-act="alternar" data-id="' + attr(p.id) + '" title="' + (act ? 'Desactivar' : 'Activar') + '" aria-label="' + (act ? 'Desactivar' : 'Activar') + '"><i class="fa-solid ' + (act ? 'fa-user-slash' : 'fa-user-check') + '" aria-hidden="true"></i></button></td></tr>';
-      }).join('') + '</tbody></table>';
+    aviso(activos.length ? '' : 'Aún no hay personal habilitado para el control de asistencia. Administración puede configurarlo en RRHH.');
+    renderAdmin();
     renderHoy();
+  }
+  function renderAdmin() {
+    var host = $('cg-asi-personal');
+    if (!host) return;
+    $('cg-asi-p-guardar').hidden = !st.personal.length;
+    if (!st.personal.length) { host.innerHTML = '<p class="page-desc" style="margin:0">Registre personal en Gestión del personal o en Cumpleaños del personal.</p>'; return; }
+    var foco = document.activeElement && host.contains(document.activeElement) ? document.activeElement.getAttribute('data-asi-campo') + '|' + document.activeElement.getAttribute('data-id') : '';
+    host.innerHTML = '<table><thead><tr><th>Nombre</th><th>Cargo</th><th>Correo del empleado</th><th>Marca asistencia</th></tr></thead><tbody>' +
+      st.personal.map(function (p) {
+        var b = st.borrador[p.id] || {};
+        var cargo = b.cargo != null ? b.cargo : p.cargo;
+        var correo = b.correo != null ? b.correo : p.correo;
+        var act = b.activo != null ? b.activo : p.activo;
+        var id = ' data-id="' + attr(p.id) + '"';
+        return '<tr><td>' + esc(p.nombre) + '<span class="cg-asi-sub">' + esc(p.origen) + '</span>' + (!p.correo && p.activo ? '<span class="cg-asi-sub is-warn">Falta correo</span>' : '') + '</td>' +
+          '<td><input type="text" maxlength="60" data-asi-campo="cargo"' + id + ' value="' + attr(cargo) + '" aria-label="Cargo de ' + attr(p.nombre) + '"></td>' +
+          '<td><input type="email" maxlength="120" autocomplete="off" data-asi-campo="correo"' + id + ' value="' + attr(correo) + '" placeholder="correo@ejemplo.com" aria-label="Correo de ' + attr(p.nombre) + '"></td>' +
+          '<td><input type="checkbox" data-asi-campo="activo"' + id + (act ? ' checked' : '') + ' aria-label="' + attr(p.nombre) + ' marca asistencia"></td></tr>';
+      }).join('') + '</tbody></table>';
+    if (foco) {
+      var f = foco.split('|');
+      Array.prototype.forEach.call(host.querySelectorAll('[data-asi-campo]'), function (el) {
+        if (el.getAttribute('data-asi-campo') === f[0] && el.getAttribute('data-id') === f[1]) el.focus();
+      });
+    }
   }
   function verFoto(id) {
     var r = buscarReg(id);
@@ -41545,8 +41595,9 @@ pcshInitModulosOcultos();
   }
   function borrarReg(id) {
     var r = buscarReg(id);
-    if (!r || !esAdmin()) return;
+    if (!r || !exigirAdmin()) return;
     showConfirmDialog('¿Eliminar la ' + tipoTxt(r.tipo).toLowerCase() + ' de ' + r.nombre + ' del ' + fechaVis(r.fecha) + ' a las ' + r.hora + '?', function () {
+      if (!exigirAdmin()) return;
       var b = db.batch();
       b.delete(db.collection(COL_REG).doc(id));
       b.delete(db.collection(COL_FOTO).doc(id));
@@ -41565,37 +41616,39 @@ pcshInitModulosOcultos();
   }
 
   /* ---------- Personal ---------- */
-  function editarEmp(id) {
-    var p = id ? empleado(id) : null;
-    st.editando = p ? p.id : '';
-    $('cg-asi-p-titulo').textContent = p ? 'Editar empleado' : 'Agregar empleado';
-    $('cg-asi-p-nombre').value = p ? p.nombre || '' : '';
-    $('cg-asi-p-cargo').value = p ? p.cargo || '' : '';
-    $('cg-asi-p-correo').value = p ? p.correo || '' : '';
-    $('cg-asi-p-cancelar').hidden = !p;
-    if (p) $('cg-asi-p-nombre').focus();
+  function anotarBorrador(ev) {
+    var el = ev.target;
+    var campo = el.getAttribute && el.getAttribute('data-asi-campo');
+    if (!campo) return;
+    var id = el.getAttribute('data-id');
+    st.borrador[id] = st.borrador[id] || {};
+    st.borrador[id][campo] = campo === 'activo' ? el.checked : el.value;
   }
   function guardarEmp(ev) {
     ev.preventDefault();
-    if (!esAdmin()) return;
-    var nombre = $('cg-asi-p-nombre').value.trim().replace(/\s+/g, ' ');
-    var cargo = $('cg-asi-p-cargo').value.trim();
-    var correo = $('cg-asi-p-correo').value.trim();
-    if (!nombre) { showMsg('Ingrese el nombre del empleado.', 'warn'); return; }
-    if (!correoValido(correo)) { showMsg('Ingrese un correo válido para el empleado.', 'warn'); return; }
-    if (st.personal.some(function (p) { return p.id !== st.editando && String(p.nombre || '').toLowerCase() === nombre.toLowerCase(); })) {
-      showMsg('Ya existe un empleado con ese nombre.', 'warn'); return;
+    if (!esAdmin() || !st.iniciado) return;
+    var cambios = [];
+    for (var i = 0; i < st.personal.length; i++) {
+      var p = st.personal[i], b = st.borrador[p.id];
+      if (!b) continue;
+      var correo = String(b.correo != null ? b.correo : p.correo).trim();
+      if (correo && !correoValido(correo)) { showMsg('Revise el correo de ' + p.nombre + '.', 'warn'); return; }
+      var cargo = String(b.cargo != null ? b.cargo : p.cargo).trim();
+      cambios.push({ id: p.id, datos: {
+        nombre: p.nombre, rrhhId: p.rrhhId || '', correo: correo,
+        cargo: cargo === p.cargoBase ? '' : cargo,
+        activo: b.activo != null ? b.activo : p.activo,
+        actualizadoAt: new Date().toISOString()
+      } });
     }
-    var datos = { nombre: nombre, cargo: cargo, correo: correo, actualizadoAt: new Date().toISOString() };
-    var op;
-    if (st.editando) op = db.collection(COL_PER).doc(st.editando).update(datos);
-    else op = db.collection(COL_PER).doc().set(Object.assign({ activo: true, creadoAt: datos.actualizadoAt }, datos));
-    return op.then(function () { editarEmp(''); showMsg('Empleado guardado.', 'success'); }).catch(function (e) { fallo(e, 'No se pudo guardar'); });
-  }
-  function alternarEmp(id) {
-    var p = empleado(id);
-    if (!p || !esAdmin()) return;
-    return db.collection(COL_PER).doc(id).update({ activo: p.activo === false }).catch(function (e) { fallo(e, 'No se pudo actualizar'); });
+    if (!cambios.length) { showMsg('No hay cambios por guardar.', 'info'); return; }
+    var lote = db.batch();
+    cambios.forEach(function (c) { lote.set(db.collection(COL_PER).doc(c.id), c.datos, { merge: true }); });
+    return lote.commit().then(function () {
+      cambios.forEach(function (c) { delete st.borrador[c.id]; });
+      renderAdmin();
+      showMsg('Datos de asistencia guardados.', 'success');
+    }).catch(function (e) { fallo(e, 'No se pudo guardar'); });
   }
   function guardarCfg(ev) {
     ev.preventDefault();
@@ -41608,25 +41661,27 @@ pcshInitModulosOcultos();
 
   /* ---------- Interfaz ---------- */
   function mostrarSub(sub) {
-    if (sub === 'personal' && !esAdmin()) sub = 'marcar';
-    st.sub = sub;
+    st.sub = sub === 'hist' ? 'hist' : 'marcar';
     Array.prototype.forEach.call(document.querySelectorAll('#tabAsistencia [data-asi-sub]'), function (b) {
-      var on = b.getAttribute('data-asi-sub') === sub;
+      var on = b.getAttribute('data-asi-sub') === st.sub;
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
-      if (b.getAttribute('data-asi-sub') === 'personal') b.hidden = !esAdmin();
     });
-    Array.prototype.forEach.call(document.querySelectorAll('#tabAsistencia [data-asi-page]'), function (p) { p.hidden = p.getAttribute('data-asi-page') !== sub; });
-    if (sub !== 'marcar') apagarCam();
+    Array.prototype.forEach.call(document.querySelectorAll('#tabAsistencia [data-asi-page]'), function (p) { p.hidden = p.getAttribute('data-asi-page') !== st.sub; });
+    if (st.sub !== 'marcar') apagarCam();
     if (!st.iniciado) return;
-    if (sub === 'hist') escucharHist();
-    if (sub === 'marcar') renderHoy();
-    if (sub === 'personal') { $('cg-asi-c-admin').value = st.correoAdmin; renderPersonal(); }
+    if (st.sub === 'hist') escucharHist();
+    else renderHoy();
   }
   function tic() {
     var p = partes(Date.now());
     $('cg-asi-reloj').innerHTML = esc(p.hora + ':' + p.seg) + '<small>' + esc(p.vis) + '</small>';
     if (st.iniciado && st.mesHoy !== p.mes) escucharHoy();
+    if (st.iniciado && st.adminVista != null && st.adminVista !== esAdmin()) {
+      st.adminVista = esAdmin();
+      renderHoy();
+      if (st.sub === 'hist') renderHist();
+    }
   }
   function prepararUi() {
     if (st.ui) return;
@@ -41644,8 +41699,6 @@ pcshInitModulosOcultos();
       if (act === 'foto') return verFoto(id);
       if (act === 'reenviar') return reenviar(id);
       if (act === 'borrar') borrarReg(id);
-      else if (act === 'editar') editarEmp(id);
-      else if (act === 'alternar') return alternarEmp(id);
     });
     raiz.addEventListener('keydown', function (e) {
       if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.cg-asi-thumb')) { e.preventDefault(); verFoto(e.target.getAttribute('data-id')); }
@@ -41655,13 +41708,12 @@ pcshInitModulosOcultos();
     $('cg-asi-cam-on').addEventListener('click', encenderCam);
     $('cg-asi-capturar').addEventListener('click', capturar);
     $('cg-asi-repetir').addEventListener('click', function () { limpiarFoto(); encenderCam(); });
-    $('cg-asi-archivo-btn').addEventListener('click', function () { $('cg-asi-archivo').click(); });
-    $('cg-asi-archivo').addEventListener('change', desdeArchivo);
     $('cg-asi-f-mes').addEventListener('change', function () { if (st.iniciado) escucharHist(); });
     $('cg-asi-f-emp').addEventListener('change', renderHist);
     $('cg-asi-f-tipo').addEventListener('change', renderHist);
     $('cg-asi-p-form').addEventListener('submit', guardarEmp);
-    $('cg-asi-p-cancelar').addEventListener('click', function () { editarEmp(''); });
+    $('cg-asi-personal').addEventListener('input', anotarBorrador);
+    $('cg-asi-personal').addEventListener('change', anotarBorrador);
     $('cg-asi-cfg-form').addEventListener('submit', guardarCfg);
     document.addEventListener('visibilitychange', function () { if (document.hidden && st.stream) apagarCam(); });
     fijarTipo('entrada');
@@ -41673,8 +41725,19 @@ pcshInitModulosOcultos();
     if (!fsOk()) { aviso('El control de asistencia necesita la base de datos en la nube (Firestore).'); return Promise.resolve(); }
     var carga = iniciar();
     mostrarSub(st.sub);
-    if (st.personal.length || st.hoy.length) renderPersonal();
+    renderPersonal();
     return carga;
+  };
+  window.pcshAsiRefrescarPersonal = function () {
+    if (st.iniciado) renderPersonal();
+  };
+  window.pcshAsiAdminAbrir = function () {
+    if (!esAdmin()) return;
+    prepararUi();
+    if (!fsOk()) { $('cg-asi-personal').innerHTML = '<p class="page-desc" style="margin:0">El control de asistencia necesita la base de datos en la nube (Firestore).</p>'; $('cg-asi-p-guardar').hidden = true; return; }
+    $('cg-asi-c-admin').value = st.correoAdmin;
+    iniciar();
+    renderPersonal();
   };
   window.pcshAsiCerrar = function () {
     if (!st.ui) return;
