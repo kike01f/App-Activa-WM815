@@ -3858,6 +3858,33 @@
       .cg-lav-info { min-height: 4.1rem; font-size: 0.74rem; }
     }
     @media (prefers-reduced-motion: reduce) { .cg-lav-card.is-en_uso .cg-lav-door i { animation: none; } }
+
+    .pcsh-modulo-oculto { display: none !important; }
+    #tabPersonal .pcsh-mods-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.55rem; }
+    #tabPersonal .pcsh-mod-row {
+      display: flex; align-items: center; gap: 0.65rem; margin: 0; padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border-color); border-radius: 12px; background: var(--gray-100);
+      color: var(--text-main); cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    #tabPersonal .pcsh-mod-row > i { width: 1.2rem; text-align: center; color: var(--accent-color); }
+    #tabPersonal .pcsh-mod-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.1rem; }
+    #tabPersonal .pcsh-mod-txt small { font-weight: 500; font-size: 0.72rem; color: var(--text-secondary); }
+    #tabPersonal .pcsh-mod-row.is-off > i, #tabPersonal .pcsh-mod-row.is-off .pcsh-mod-txt { opacity: 0.55; }
+    #tabPersonal .pcsh-mod-row.is-fixed { cursor: default; }
+    #tabPersonal .pcsh-mod-row input[type="checkbox"] {
+      appearance: none; -webkit-appearance: none; position: relative; flex: 0 0 auto;
+      width: 2.3rem; min-width: 2.3rem; height: 1.3rem; margin: 0; padding: 0; border-radius: 999px;
+      border: 1px solid var(--border-color); background: color-mix(in srgb, var(--text-secondary) 35%, transparent);
+      cursor: inherit; transition: background 0.15s ease;
+    }
+    #tabPersonal .pcsh-mod-row input[type="checkbox"]::after {
+      content: ''; position: absolute; top: 50%; left: 0.15rem; width: 0.95rem; height: 0.95rem;
+      border-radius: 50%; background: #fff; transform: translateY(-50%); transition: transform 0.15s ease;
+    }
+    #tabPersonal .pcsh-mod-row input[type="checkbox"]:checked { background: var(--accent-color); border-color: var(--accent-color); }
+    #tabPersonal .pcsh-mod-row input[type="checkbox"]:checked::after { transform: translate(1rem, -50%); }
+    #tabPersonal .pcsh-mod-row input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
+    #tabPersonal .pcsh-mod-row input[type="checkbox"]:disabled { opacity: 0.5; }
   </style>
 </head>
 <body>
@@ -6647,6 +6674,7 @@
       <button type="button" class="pcsh-admin-subtab" role="tab" aria-selected="false" data-pcsh-admin-sub="alertas" id="pcshAdminSubAlertas" title="Alertas y banners" aria-label="Alertas"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span class="btn-txt">Alertas</span></button>
       <button type="button" class="pcsh-admin-subtab" role="tab" aria-selected="false" data-pcsh-admin-sub="reservas" id="pcshAdminSubReservas" title="Espacios de reservas" aria-label="Reservas"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><span class="btn-txt">Reservas</span></button>
       <button type="button" class="pcsh-admin-subtab" role="tab" aria-selected="false" data-pcsh-admin-sub="festiva" id="pcshAdminSubFestiva" title="Ambientación festiva" aria-label="Ambientación"><i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i><span class="btn-txt">Ambientación</span></button>
+      <button type="button" class="pcsh-admin-subtab" role="tab" aria-selected="false" data-pcsh-admin-sub="modulos" id="pcshAdminSubModulos" title="Mostrar u ocultar módulos" aria-label="Módulos"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span class="btn-txt">Módulos</span></button>
     </nav>
     <div class="card pcsh-admin-purge-card" id="pcshAdminPurgeCard">
       <div class="card-h"><h3><i class="fa-solid fa-eraser" aria-hidden="true"></i> Datos en este navegador</h3></div>
@@ -6977,6 +7005,20 @@
             Calendario Chile y banner de feriados en el panel de Novedades; tarjeta festiva según datos guardados.
           </p>
           <div id="pcsh-festive-admin-root"></div>
+        </div>
+      </div>
+    </div>
+    <div id="pcshAdminPaneModulos" class="pcsh-admin-subpane" style="display:none;" role="tabpanel" aria-labelledby="pcshAdminSubModulos" aria-hidden="true">
+      <div class="card">
+        <div class="card-h" style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;">
+          <h3 style="margin:0"><i class="fa-solid fa-table-cells-large" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Módulos visibles</h3>
+          <button type="button" class="btn btn-secondary btn-sm" id="pcshModsMostrarTodos" title="Mostrar todos los módulos" aria-label="Mostrar todos los módulos"><i class="fa-solid fa-eye" aria-hidden="true"></i><span class="btn-txt">Mostrar todos</span></button>
+        </div>
+        <div class="card-b">
+          <p class="page-desc" style="margin:0 0 0.75rem;font-size:0.88rem;line-height:1.45;color:var(--text-secondary);">
+            Apague un módulo para quitarlo del menú en todos los equipos de conserjería. Sus datos se conservan y los avisos automáticos por correo siguen funcionando.
+          </p>
+          <div class="pcsh-mods-grid" id="pcshModsLista"></div>
         </div>
       </div>
     </div>
@@ -11209,8 +11251,34 @@ function pcshVisRefreshVehSemaforoDom(wrap) {
     }
   }
 }
+/* Reloj en un Worker: el navegador lo frena menos que un setInterval en pestañas ocultas. */
+function pcshRelojFondo(fn, ms) {
+  try {
+    var src = 'setInterval(function(){postMessage(1)},' + Number(ms) + ')';
+    var url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+    var w = new Worker(url);
+    w.onmessage = function () {
+      try { fn(); } catch (e) {}
+    };
+    w.onerror = function () {
+      w.terminate();
+      setInterval(function () { try { fn(); } catch (e) {} }, ms);
+    };
+    return;
+  } catch (eW) {}
+  setInterval(function () { try { fn(); } catch (e) {} }, ms);
+}
 function pcshVisUpdateLiveDurations() {
-  if (document.hidden) return;
+  if (document.hidden) {
+    /* En segundo plano se omiten los cambios visuales, pero los avisos de correo siguen corriendo. */
+    var ahoraOculto = Date.now();
+    if (ahoraOculto - (window.__pcshVisAlertOcultoAt || 0) < 5000) return;
+    window.__pcshVisAlertOcultoAt = ahoraOculto;
+    try {
+      pcshVisTrafficAlertsTick();
+    } catch (eVisAlertBg) {}
+    return;
+  }
   function tickEl(el) {
     var t0s = el.getAttribute('data-t0-ms');
     if (t0s !== null && String(t0s).trim() !== '') {
@@ -11327,16 +11395,53 @@ function pcshVisTextoCorreoFase(v, fase) {
     'Ante cualquier consulta, comuníquese con conserjería o administración.'
   );
 }
+/* Estado local por visita y fase: sobrevive a cada snapshot nuevo de Firestore. */
+var pcshVisCorreoFaseEstado = {};
+function pcshVisReclamarCorreoFase(vid, fase) {
+  if (window.pcshDbBackend !== 'firestore' || typeof db === 'undefined' || !db || typeof db.runTransaction !== 'function') {
+    return Promise.resolve({ ok: true });
+  }
+  var ref = db.collection('visitas').doc(vid);
+  return db.runTransaction(function (tx) {
+    return tx.get(ref).then(function (snap) {
+      if (!snap.exists) return { ok: false, fin: true };
+      var live = snap.data() || {};
+      if (live.outAt || !live.vehicular) return { ok: false, fin: true };
+      var previo = live.correoAviso && live.correoAviso[fase];
+      if (previo) return { ok: false, fin: true, valor: previo };
+      var claim = live.correoAvisoClaim && Date.parse(live.correoAvisoClaim[fase] || '');
+      if (claim && Date.now() - claim < 120000) return { ok: false };
+      var patch = {};
+      patch['correoAvisoClaim.' + fase] = new Date().toISOString();
+      tx.update(ref, patch);
+      return { ok: true };
+    });
+  });
+}
 function pcshVisAvisarCorreoFase(v, fase, primeraVista) {
   if (!v || !v.vehicular || v.outAt || !v.id) return;
   if (fase !== 'warn' && fase !== 'grace' && fase !== 'fine') return;
-  if (primeraVista && fase === 'fine') return;
   var t0Mail = typeof pcshVisitAtToMs === 'function' ? pcshVisitAtToMs(v.at) : NaN;
   if (!isFinite(t0Mail) || t0Mail <= 0) return;
   if (!v.correoAviso || typeof v.correoAviso !== 'object') v.correoAviso = {};
   if (v.correoAviso[fase]) return;
+  var vid = String(v.id);
+  var claveFase = vid + '|' + fase;
+  var estFase = pcshVisCorreoFaseEstado[claveFase];
+  if (!estFase) {
+    estFase = pcshVisCorreoFaseEstado[claveFase] = { vuelo: false, fin: false, prox: 0, intentos: 0 };
+    /* Multas antiguas vistas al abrir la app no se notifican; las recientes sí. */
+    if (primeraVista && fase === 'fine' && Date.now() - (t0Mail + PCSH_VEH_MS_FINE) > 30 * 60 * 1000) estFase.fin = true;
+  }
+  if (estFase.vuelo || estFase.fin) return;
   var ahora = Date.now();
-  if (v.correoAvisoReintento && v.correoAvisoReintento[fase] && ahora < v.correoAvisoReintento[fase]) return;
+  if (estFase.prox && ahora < estFase.prox) return;
+  if (typeof pcshEnviarCorreoPorGestion !== 'function') return;
+  if (typeof pcshReadWm815UnitsArray === 'function' && !pcshReadWm815UnitsArray().length) {
+    estFase.prox = ahora + 10000;
+    return;
+  }
+  estFase.vuelo = true;
   v.correoAviso[fase] = 'enviando';
   var mail = typeof pcshCorreosAvisoVisitaUnidad === 'function' ? pcshCorreosAvisoVisitaUnidad(v.deptLabel) : '';
   var depto = typeof pcshVisitDeptLabelDisplay === 'function' ? pcshVisitDeptLabelDisplay(v.deptLabel) : v.deptLabel || '';
@@ -11346,38 +11451,67 @@ function pcshVisAvisarCorreoFase(v, fase, primeraVista) {
     fine: 'Visita vehicular: corresponde multa de estacionamiento — Depto ' + depto
   };
   function marcar(valor) {
+    estFase.vuelo = false;
+    estFase.fin = true;
     v.correoAviso[fase] = valor;
     if (typeof db === 'undefined' || !db || typeof db.collection !== 'function') return;
     var patch = {};
     patch['correoAviso.' + fase] = valor;
-    db.collection('visitas').doc(String(v.id)).update(patch).catch(function (err) {
+    db.collection('visitas').doc(vid).update(patch).catch(function (err) {
       console.warn('[visitas] no se guardó el aviso de correo', err);
     });
+  }
+  function reintentar(liberar) {
+    estFase.vuelo = false;
+    delete v.correoAviso[fase];
+    if (liberar) {
+      estFase.intentos += 1;
+      if (estFase.intentos >= 5) {
+        estFase.fin = true;
+        return;
+      }
+      if (window.pcshDbBackend === 'firestore' && db && typeof db.collection === 'function') {
+        var patch = {};
+        patch['correoAvisoClaim.' + fase] = '';
+        db.collection('visitas').doc(vid).update(patch).catch(function () {});
+      }
+    }
+    estFase.prox = Date.now() + 30000;
   }
   if (!mail) {
     marcar('sin-correo');
     return;
   }
-  if (typeof pcshEnviarCorreoPorGestion !== 'function') {
-    delete v.correoAviso[fase];
-    return;
-  }
-  pcshEnviarCorreoPorGestion({
-    to: mail,
-    asunto: asuntos[fase],
-    texto: pcshVisTextoCorreoFase(v, fase),
-    html: pcshHtmlCorreoVisita(v, fase),
-    origen: 'conserjeria-visita',
-    refId: String(v.id),
-    fase: fase
-  }).then(function (r) {
-    if (r && r.exito) {
-      marcar(new Date().toISOString());
+  pcshVisReclamarCorreoFase(vid, fase).then(function (rec) {
+    if (!rec || !rec.ok) {
+      if (rec && rec.fin) {
+        estFase.vuelo = false;
+        estFase.fin = true;
+        if (rec.valor) v.correoAviso[fase] = rec.valor;
+        else delete v.correoAviso[fase];
+        return;
+      }
+      reintentar(false);
       return;
     }
-    delete v.correoAviso[fase];
-    if (!v.correoAvisoReintento) v.correoAvisoReintento = {};
-    v.correoAvisoReintento[fase] = Date.now() + 60000;
+    return pcshEnviarCorreoPorGestion({
+      to: mail,
+      asunto: asuntos[fase],
+      texto: pcshVisTextoCorreoFase(v, fase),
+      html: pcshHtmlCorreoVisita(v, fase),
+      origen: 'conserjeria-visita',
+      refId: vid,
+      fase: fase
+    }).then(function (r) {
+      if (r && r.exito) {
+        marcar(new Date().toISOString());
+        return;
+      }
+      reintentar(true);
+    });
+  }).catch(function (err) {
+    console.warn('[visitas] aviso de correo', err);
+    reintentar(true);
   });
 }
 function pcshVisTrafficAlertsTick() {
@@ -11407,7 +11541,10 @@ function pcshVisTrafficAlertsTick() {
       pcshVisAvisarCorreoFase(v, ph, true);
       continue;
     }
-    if (prev === ph) continue;
+    if (prev === ph) {
+      if (ph !== 'ok') pcshVisAvisarCorreoFase(v, ph);
+      continue;
+    }
     snap[id] = ph;
     if (prev === 'ok' && ph === 'warn') pcshVisPlayTrafficAlert('warn');
     else if (prev === 'warn' && ph === 'grace') pcshVisPlayTrafficAlert('grace');
@@ -15515,8 +15652,12 @@ function pcshSetAdminSubPane(sub) {
   var bRes = document.getElementById('pcshAdminSubReservas');
   var bF = document.getElementById('pcshAdminSubFestiva');
   if (!rr || !nv || !al || !rs || !fv || !bR || !bN || !bA || !bRes || !bF) return;
+  var md = document.getElementById('pcshAdminPaneModulos');
+  var bM = document.getElementById('pcshAdminSubModulos');
   var mode =
-    sub === 'festiva'
+    sub === 'modulos' && md && bM
+      ? 'modulos'
+      : sub === 'festiva'
       ? 'festiva'
       : sub === 'reservas'
         ? 'reservas'
@@ -15545,6 +15686,13 @@ function pcshSetAdminSubPane(sub) {
   bA.setAttribute('aria-selected', mode === 'alertas' ? 'true' : 'false');
   bRes.setAttribute('aria-selected', mode === 'reservas' ? 'true' : 'false');
   bF.setAttribute('aria-selected', mode === 'festiva' ? 'true' : 'false');
+  if (md && bM) {
+    md.style.display = mode === 'modulos' ? '' : 'none';
+    md.setAttribute('aria-hidden', mode === 'modulos' ? 'false' : 'true');
+    bM.classList.toggle('active', mode === 'modulos');
+    bM.setAttribute('aria-selected', mode === 'modulos' ? 'true' : 'false');
+  }
+  if (mode === 'modulos' && typeof pcshRenderModulosAdmin === 'function') pcshRenderModulosAdmin();
   try {
     sessionStorage.setItem('pcsh_admin_sub', mode);
   } catch (e) {}
@@ -15567,6 +15715,7 @@ function pcshOnAdminTabShown() {
     if (sub === 'general') sub = 'novedades';
   } catch (e) {}
   if (sub === 'festiva') pcshSetAdminSubPane('festiva');
+  else if (sub === 'modulos') pcshSetAdminSubPane('modulos');
   else if (sub === 'reservas') pcshSetAdminSubPane('reservas');
   else if (sub === 'alertas') pcshSetAdminSubPane('alertas');
   else if (sub === 'novedades') pcshSetAdminSubPane('novedades');
@@ -15834,6 +15983,7 @@ function initPcshRrhhModule() {
       var sub = this.getAttribute('data-pcsh-admin-sub');
       if (sub === 'rrhh') pcshSetAdminSubPane('rrhh');
       else if (sub === 'festiva') pcshSetAdminSubPane('festiva');
+      else if (sub === 'modulos') pcshSetAdminSubPane('modulos');
       else if (sub === 'reservas') pcshSetAdminSubPane('reservas');
       else if (sub === 'alertas') pcshSetAdminSubPane('alertas');
       else {
@@ -17044,7 +17194,162 @@ window.pcshSidebarToggle = pcshSidebarToggle;
 window.pcshSidebarSetCollapsed = pcshSidebarSetCollapsed;
 window.pcshSidebarBindUi = pcshSidebarBindUi;
 
+/* ---------- Visibilidad de módulos (Administración → Módulos) ---------- */
+var PCSH_MODULOS = [
+  { id: 'tabNovedades', nombre: 'Novedades', icono: 'fa-book', fijo: 'Incluye el control de turno' },
+  { id: 'tabVisitas', nombre: 'Visitas', icono: 'fa-user-clock' },
+  { id: 'tabEncomiendas', nombre: 'Encomiendas', icono: 'fa-box-open' },
+  { id: 'tabBodega', nombre: 'Bodega', icono: 'fa-warehouse' },
+  { id: 'tabResidentes', nombre: 'Residentes', icono: 'fa-users' },
+  { id: 'tabProveedores', nombre: 'Proveedores', icono: 'fa-truck' },
+  { id: 'tabReservas', nombre: 'Reservas', icono: 'fa-calendar-check' },
+  { id: 'tabLavanderia', nombre: 'Lavandería', icono: 'fa-soap' },
+  { id: 'tabAusencia', nombre: 'Ausencia', icono: 'fa-bullhorn' },
+  { id: 'chat', nombre: 'Chat interno', icono: 'fa-comments' },
+  { id: 'tabPersonal', nombre: 'Administración', icono: 'fa-user-shield', fijo: 'Siempre disponible' }
+];
+var pcshModulosOcultos = {};
+var pcshModulosTabActual = 'tabNovedades';
+
+function pcshModuloRaiz(tab) {
+  return tab === 'tabBodegaSalidas' || tab === 'tabBodegaPedido' ? 'tabBodega' : tab;
+}
+function pcshModuloOculto(tab) {
+  return pcshModulosOcultos[pcshModuloRaiz(tab)] === true;
+}
+function pcshModulosRef() {
+  var fs = window.pcshMainDb || db;
+  return fs.collection('pcsh_settings').doc('modulos');
+}
+function pcshAplicarModulosOcultos() {
+  var reglas = [];
+  PCSH_MODULOS.forEach(function (m) {
+    if (m.fijo) return;
+    var oculto = pcshModuloOculto(m.id);
+    var btn = document.getElementById(m.id === 'chat' ? 'chatBtn' : m.id + 'Btn');
+    if (btn) btn.classList.toggle('pcsh-modulo-oculto', oculto);
+    if (!oculto) return;
+    reglas.push('[data-pcsh-dash-go="' + m.id + '"]', '[data-pcsh-modulo="' + m.id + '"]');
+    if (m.id === 'tabVisitas') reglas.push('.pcsh-dash-active-vis');
+    if (m.id === 'tabAusencia') reglas.push('#pcsh-admin-aus-tab-ausencia', '.pcsh-dash-ausencia-alert');
+    if (m.id === 'chat') reglas.push('#chatDock');
+  });
+  var st = document.getElementById('pcshModulosOcultosCss');
+  if (!st) {
+    st = document.createElement('style');
+    st.id = 'pcshModulosOcultosCss';
+    document.head.appendChild(st);
+  }
+  st.textContent = reglas.length ? reglas.join(',') + '{display:none !important;}' : '';
+  if (pcshModuloOculto('chat') && typeof chatVisible !== 'undefined' && chatVisible && typeof setChatOpen === 'function') {
+    setChatOpen(false);
+  }
+  if (pcshModuloOculto(pcshModulosTabActual)) {
+    showTab('tabNovedades');
+    showMsg('Administración ocultó este módulo.', 'info');
+  }
+  var pane = document.getElementById('pcshAdminPaneModulos');
+  if (pane && pane.style.display !== 'none') pcshRenderModulosAdmin();
+}
+function pcshCargarModulosOcultos(data) {
+  var src = (data && data.ocultos) || {};
+  var next = {};
+  PCSH_MODULOS.forEach(function (m) {
+    if (!m.fijo && src[m.id] === true) next[m.id] = true;
+  });
+  pcshModulosOcultos = next;
+  pcshAplicarModulosOcultos();
+}
+function pcshGuardarModulosOcultos(cambios, msgOk) {
+  if (!esModoAdmin()) {
+    showMsg('Inicie sesión de administración para cambiar los módulos.', 'error');
+    pcshRenderModulosAdmin();
+    return;
+  }
+  var previo = Object.assign({}, pcshModulosOcultos);
+  var next = Object.assign({}, pcshModulosOcultos);
+  Object.keys(cambios).forEach(function (id) {
+    if (cambios[id]) next[id] = true;
+    else delete next[id];
+  });
+  pcshCargarModulosOcultos({ ocultos: next });
+  var nube = window.pcshDbBackend === 'firestore';
+  var payload = { ocultos: nube ? cambios : next, actualizadoAt: new Date().toISOString() };
+  Promise.resolve(pcshModulosRef().set(payload, { merge: true })).then(function () {
+    if (msgOk) showMsg(msgOk, 'success');
+  }).catch(function (err) {
+    console.warn('[pcsh] módulos', err);
+    pcshCargarModulosOcultos({ ocultos: previo });
+    showMsg('No se pudo guardar la visibilidad de los módulos.', 'error');
+  });
+}
+function pcshRenderModulosAdmin() {
+  var lista = document.getElementById('pcshModsLista');
+  if (!lista) return;
+  var foco = document.activeElement && document.activeElement.getAttribute && document.activeElement.getAttribute('data-pcsh-mod');
+  lista.innerHTML = PCSH_MODULOS.map(function (m) {
+    var oculto = !m.fijo && pcshModuloOculto(m.id);
+    return '<label class="pcsh-mod-row' + (oculto ? ' is-off' : '') + (m.fijo ? ' is-fixed' : '') + '">' +
+      '<i class="fa-solid ' + m.icono + '" aria-hidden="true"></i>' +
+      '<span class="pcsh-mod-txt"><span>' + m.nombre + '</span><small>' + (m.fijo || (oculto ? 'Oculto' : 'Visible')) + '</small></span>' +
+      '<input type="checkbox" role="switch" data-pcsh-mod="' + m.id + '" aria-label="Mostrar ' + m.nombre + '"' +
+      (oculto ? '' : ' checked') + (m.fijo ? ' disabled' : '') + '>' +
+      '</label>';
+  }).join('');
+  if (foco) {
+    var el = lista.querySelector('[data-pcsh-mod="' + foco + '"]');
+    if (el) el.focus();
+  }
+  var todos = document.getElementById('pcshModsMostrarTodos');
+  if (todos) todos.disabled = !Object.keys(pcshModulosOcultos).length;
+}
+function pcshInitModulosOcultos() {
+  var lista = document.getElementById('pcshModsLista');
+  if (lista) {
+    lista.addEventListener('change', function (ev) {
+      var inp = ev.target;
+      var id = inp && inp.getAttribute && inp.getAttribute('data-pcsh-mod');
+      var m = PCSH_MODULOS.filter(function (x) { return x.id === id && !x.fijo; })[0];
+      if (!m) return;
+      var cambio = {};
+      cambio[id] = !inp.checked;
+      pcshGuardarModulosOcultos(cambio, m.nombre + (inp.checked ? ' visible en el menú.' : ' oculto del menú.'));
+    });
+  }
+  var todos = document.getElementById('pcshModsMostrarTodos');
+  if (todos) {
+    todos.addEventListener('click', function () {
+      var cambios = {};
+      PCSH_MODULOS.forEach(function (m) { if (!m.fijo) cambios[m.id] = false; });
+      pcshGuardarModulosOcultos(cambios, 'Todos los módulos están visibles.');
+    });
+  }
+  try {
+    var ref = pcshModulosRef();
+    if (typeof ref.onSnapshot === 'function') {
+      (function escuchar() {
+        ref.onSnapshot(function (snap) {
+          pcshCargarModulosOcultos(snap.exists ? snap.data() : null);
+        }, function (err) {
+          console.warn('[pcsh] módulos', err);
+          setTimeout(escuchar, 10000);
+        });
+      })();
+    } else {
+      ref.get().then(function (snap) {
+        pcshCargarModulosOcultos(snap.exists ? snap.data() : null);
+      }).catch(function () {});
+    }
+  } catch (e) {
+    console.warn('[pcsh] módulos', e);
+  }
+}
+
 function showTab(tab) {
+  if (pcshModuloOculto(tab)) {
+    showMsg('Este módulo fue ocultado por Administración.', 'info');
+    return;
+  }
   const tabN = document.getElementById('tabNovedades');
   const tabV = document.getElementById('tabVisitas');
   const tabPr = document.getElementById('tabProveedores');
@@ -17080,6 +17385,7 @@ function showTab(tab) {
     if (ppmg) ppmg.textContent = '';
     return;
   }
+  pcshModulosTabActual = tab;
   if (tab !== 'tabAusencia') pcshAbsenceAlertStop();
   if (tab !== 'tabNovedades') pcshArrancarModulosSecundarios();
   var cargasMini = [];
@@ -22975,6 +23281,7 @@ function pcshChatAnchorStackToSidebarBtn() {
 }
 
 function setChatOpen(open, opts) {
+  if (open && typeof pcshModuloOculto === 'function' && pcshModuloOculto('chat')) return;
   chatVisible = !!open;
   var o = opts || {};
   var dock = document.getElementById('chatDock');
@@ -24255,6 +24562,23 @@ function pcshVisNotificarIngresoParticular(v) {
     else showMsg('El ingreso quedó registrado. No se pudo enviar el aviso por correo.', 'warn');
   });
 }
+/* Los correos ya enviados solo conservan sus metadatos para no inflar el documento compartido. */
+function pcshCompactarColaCorreo(jobs) {
+  var out = (jobs || []).map(function (j) {
+    if (!j || j.status !== 'sent' || (!j.html && !j.texto)) return j;
+    var c = Object.assign({}, j);
+    delete c.html;
+    delete c.texto;
+    return c;
+  });
+  var i = 0;
+  while (out.length > 80 && i < out.length) {
+    var st = out[i] && out[i].status;
+    if (!out[i] || st === 'sent' || st === 'error') out.splice(i, 1);
+    else i += 1;
+  }
+  return out;
+}
 async function pcshEncolarCorreoOperativoGestion(job) {
   var fs = window.pcshMainDb || (typeof db !== 'undefined' ? db : null);
   if (!fs || typeof fs.collection !== 'function' || typeof firebase === 'undefined') {
@@ -24285,10 +24609,9 @@ async function pcshEncolarCorreoOperativoGestion(job) {
         if (!j || j.status === 'error') return false;
         return String(j.origen || '') + '|' + String(j.refId || '') + '|' + String(j.fase || '') === clave;
       });
-      if (!ya) {
-        jobs.push(item);
-        if (jobs.length > 80) jobs = jobs.slice(jobs.length - 80);
-      }
+      if (ya) return;
+      jobs.push(item);
+      jobs = pcshCompactarColaCorreo(jobs);
       tx.set(
         ref,
         { queue: jobs, updatedAt: FV.serverTimestamp(), origen: 'conserjeria-wm' },
@@ -24311,23 +24634,53 @@ function pcshValorFirestore(v) {
   }
   return { stringValue: String(v) };
 }
+function pcshFetchConLimite(url, opts, ms) {
+  if (typeof AbortController === 'undefined') return fetch(url, opts);
+  var ctl = new AbortController();
+  var t = setTimeout(function () { ctl.abort(); }, ms || 15000);
+  return fetch(url, Object.assign({}, opts, { signal: ctl.signal })).finally(function () { clearTimeout(t); });
+}
 function pcshLeerSesionCorreoGestion() {
-  return new Promise(function (resolve) {
+  return new Promise(function (resolveRaw) {
     var cfg = window.__PCSH_GESTION_MAIL__ && window.__PCSH_GESTION_MAIL__.firebase;
     var apiKey = cfg && cfg.apiKey;
     if (!apiKey || !window.indexedDB) {
-      resolve(null);
+      resolveRaw(null);
       return;
+    }
+    var base = null;
+    var listo = false;
+    var limite = setTimeout(function () { resolve(null); }, 3000);
+    function resolve(val) {
+      if (listo) return;
+      listo = true;
+      clearTimeout(limite);
+      try { if (base) base.close(); } catch (eC) {}
+      resolveRaw(val);
     }
     var req;
     try { req = indexedDB.open('firebaseLocalStorageDb'); } catch (e) {
       resolve(null);
       return;
     }
-    req.onerror = function () { resolve(null); };
+    /* Si la base no existe, no se crea vacía: eso impediría que Firebase Auth guarde la sesión. */
+    req.onupgradeneeded = function () {
+      try { req.transaction.abort(); } catch (eA) {}
+      resolve(null);
+    };
+    req.onerror = function (ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      resolve(null);
+    };
+    req.onblocked = function () { resolve(null); };
     req.onsuccess = function () {
       try {
-        var base = req.result;
+        base = req.result;
+        if (listo) {
+          base.close();
+          return;
+        }
+        base.onversionchange = function () { try { base.close(); } catch (eV) {} };
         if (!base.objectStoreNames.contains('firebaseLocalStorage')) {
           resolve(null);
           return;
@@ -24362,13 +24715,22 @@ async function pcshIdTokenCorreoGestion() {
   var refresh = ses.stsTokenManager.refreshToken || '';
   var apiKey = window.__PCSH_GESTION_MAIL__.firebase.apiKey;
   if (!refresh) return '';
-  var res = await fetch('https://securetoken.googleapis.com/v1/token?key=' + encodeURIComponent(apiKey), {
+  var cache = window._pcshTokenCorreoGestion;
+  if (cache && cache.refresh === refresh && cache.exp > Date.now() + 60000) return cache.token;
+  var res = await pcshFetchConLimite('https://securetoken.googleapis.com/v1/token?key=' + encodeURIComponent(apiKey), {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(refresh)
-  });
+  }, 10000);
   if (!res.ok) return '';
   var json = await res.json();
+  if (json.id_token) {
+    window._pcshTokenCorreoGestion = {
+      refresh: refresh,
+      token: json.id_token,
+      exp: Date.now() + (Number(json.expires_in) || 3600) * 1000
+    };
+  }
   return json.id_token || '';
 }
 async function pcshEscribirMailConSesion(mailData, idToken) {
@@ -24382,15 +24744,18 @@ async function pcshEscribirMailConSesion(mailData, idToken) {
     createdAt: { timestampValue: new Date().toISOString() }
   };
   if (mailData.cc) fields.cc = pcshValorFirestore(mailData.cc);
-  var res = await fetch('https://firestore.googleapis.com/v1/projects/administracion-41391/databases/(default)/documents/mail', {
+  var res = await pcshFetchConLimite('https://firestore.googleapis.com/v1/projects/administracion-41391/databases/(default)/documents/mail', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       Authorization: 'Bearer ' + idToken
     },
     body: JSON.stringify({ fields: fields })
-  });
-  if (!res.ok) throw new Error('mail ' + res.status);
+  }, 15000);
+  if (!res.ok) {
+    if (res.status === 401) window._pcshTokenCorreoGestion = null;
+    throw new Error('mail ' + res.status);
+  }
   var json = await res.json();
   var name = String(json.name || '');
   return name.split('/').pop() || 'enviado';
@@ -24446,19 +24811,29 @@ async function pcshEnviarCorreoPorGestion(opts) {
     } catch (eSes) {
       console.warn('[correo] sesión de Gestión', eSes);
     }
-    try {
-      await pcshEncolarCorreoOperativoGestion({
-        to: mailData.to,
-        cc: opts.cc || '',
-        asunto: asunto,
-        texto: texto,
-        html: html,
-        origen: opts.origen || 'conserjeria-operativo',
-        refId: opts.refId || '',
-        fase: opts.fase || ''
-      });
-    } catch (eCola) {
-      return { exito: false, error: (eCola && eCola.message) || String(eCola) };
+    var jobCola = {
+      to: mailData.to,
+      cc: opts.cc || '',
+      asunto: asunto,
+      texto: texto,
+      html: html,
+      origen: opts.origen || 'conserjeria-operativo',
+      refId: opts.refId || '',
+      fase: opts.fase || ''
+    };
+    var errCola = null;
+    for (var intento = 0; intento < 3; intento++) {
+      try {
+        await pcshEncolarCorreoOperativoGestion(jobCola);
+        errCola = null;
+        break;
+      } catch (eCola) {
+        errCola = eCola || new Error('No se pudo encolar el correo');
+        if (intento < 2) await new Promise(function (r) { setTimeout(r, 1500 * (intento + 1)); });
+      }
+    }
+    if (errCola) {
+      return { exito: false, error: errCola.message || String(errCola) };
     }
     if (opts.refId) window._pcshCorreoEnvioHecho[claveEnvio] = Date.now();
     return { exito: true, via: 'cola' };
@@ -24466,7 +24841,7 @@ async function pcshEnviarCorreoPorGestion(opts) {
     if (opts.refId) delete window._pcshCorreoEnvioVuelo[claveEnvio];
   }
 }
-function pcshEncEnviarAvisoAutomatico(e, kind) {
+function pcshEncEnviarAvisoAutomatico(e, kind, reenvio) {
   if (!e || !e.id) return;
   var inf = pcshEncEmailsForNotify(e);
   var mail = String((inf && inf.email) || '').trim();
@@ -24487,7 +24862,7 @@ function pcshEncEnviarAvisoAutomatico(e, kind) {
     html: pcshHtmlCorreoEncomienda(e, kind),
     origen: 'conserjeria-encomienda',
     refId: e.id,
-    fase: kind
+    fase: reenvio ? kind + '-reenvio-' + Date.now() : kind
   }).then(function (r) {
     if (r && r.exito) {
       pcshEncApplyNotifyMark(e.id, kind, {
@@ -24499,7 +24874,7 @@ function pcshEncEnviarAvisoAutomatico(e, kind) {
       });
       return;
     }
-    showMsg('No se pudo reenviar el aviso.', 'warn');
+    showMsg(reenvio ? 'No se pudo reenviar el aviso.' : 'No se pudo enviar el aviso por correo. Puede reenviarlo desde la encomienda.', 'warn');
   });
 }
 function pcshEncBodyText(e, kind) {
@@ -24959,16 +25334,16 @@ function openEncEntregarModal(id) {
 function pcshEncApplyNotifyMark(id, kind, options) {
   options = options || {};
   var now = new Date().toISOString();
-  var cur = encomiendasList.find(function (x) {
+  var cur = (encomiendasList || []).find(function (x) {
     return x.id === id;
   });
-  if (!cur) return Promise.resolve(false);
   var patch = kind === 'llegada' ? { notifiedInAt: now } : { notifiedOutAt: now };
-  var next = Object.assign({}, cur, patch);
-  return db
-    .collection('encomiendas')
-    .doc(id)
-    .set(next)
+  var refEnc = db.collection('encomiendas').doc(id);
+  var guardar = window.pcshDbBackend === 'firestore'
+    ? refEnc.update(patch)
+    : (cur ? refEnc.set(Object.assign({}, cur, patch)) : null);
+  if (!guardar) return Promise.resolve(false);
+  return guardar
     .then(function () {
       if (options.toastMsg) showMsg(options.toastMsg, options.toastType || 'success');
       return true;
@@ -24988,7 +25363,14 @@ function pcshEncReenviarCorreo(id, kind) {
   });
   if (!e) return;
   var tipo = kind === 'retiro' && e.entregadoAt ? 'retiro' : 'llegada';
-  pcshEncEnviarAvisoAutomatico(e, tipo);
+  window._pcshEncReenvioAt = window._pcshEncReenvioAt || {};
+  var claveReenvio = id + '|' + tipo;
+  if (Date.now() - (window._pcshEncReenvioAt[claveReenvio] || 0) < 15000) {
+    showMsg('El reenvío de este aviso ya está en curso.', 'info');
+    return;
+  }
+  window._pcshEncReenvioAt[claveReenvio] = Date.now();
+  pcshEncEnviarAvisoAutomatico(e, tipo, true);
 }
 function renderEncomiendasModule() {
   var stEl = document.getElementById('enc-module-stats');
@@ -26083,16 +26465,16 @@ function pcshRenderDashboard() {
     '<span class="pcsh-dash-tile-val">' +
     nNovDest +
     '</span><span class="pcsh-dash-tile-lbl">Novedades destacadas</span></button>' +
-    '<div class="pcsh-dash-tile pcsh-dash-tile--accent"><span class="pcsh-dash-tile-val">' +
+    '<div class="pcsh-dash-tile pcsh-dash-tile--accent" data-pcsh-modulo="tabVisitas"><span class="pcsh-dash-tile-val">' +
     nVisAct +
     '</span><span class="pcsh-dash-tile-lbl">Visitas activas (vehículo sin salida)</span></div>' +
-    '<div class="pcsh-dash-tile pcsh-dash-tile--warn"><span class="pcsh-dash-tile-val">' +
+    '<div class="pcsh-dash-tile pcsh-dash-tile--warn" data-pcsh-modulo="tabEncomiendas"><span class="pcsh-dash-tile-val">' +
     nEncPend +
     '</span><span class="pcsh-dash-tile-lbl">Encomiendas por entregar</span></div>' +
-    '<div class="pcsh-dash-tile pcsh-dash-tile--ok"><span class="pcsh-dash-tile-val">' +
+    '<div class="pcsh-dash-tile pcsh-dash-tile--ok" data-pcsh-modulo="tabReservas"><span class="pcsh-dash-tile-val">' +
     nResCur +
     '</span><span class="pcsh-dash-tile-lbl">Reservas en curso ahora</span></div>' +
-    '<div class="pcsh-dash-tile"><span class="pcsh-dash-tile-val">' +
+    '<div class="pcsh-dash-tile" data-pcsh-modulo="tabReservas"><span class="pcsh-dash-tile-val">' +
     nResProx +
     '</span><span class="pcsh-dash-tile-lbl">Reservas próximas (sin iniciar)</span></div>' +
     '</div>' +
@@ -26153,6 +26535,14 @@ function pcshArrancarModulosSecundarios() {
       } catch (eTick) {}
     }, 1000);
   }
+  pcshRelojFondo(function () {
+    if (document.hidden) pcshVisUpdateLiveDurations();
+  }, 10000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) {
+      try { pcshVisUpdateLiveDurations(); } catch (eVis) {}
+    }
+  });
 }
 setTimeout(pcshArrancarModulosSecundarios, 800);
 if (window.requestIdleCallback) {
@@ -29463,6 +29853,7 @@ setTimeout(function () {
   });
 })();
 showTab('tabNovedades');
+pcshInitModulosOcultos();
 </script>
 <script>
 /**
@@ -31993,7 +32384,7 @@ showTab('tabNovedades');
                     });
                     if (!dup) {
                         jobs.push(job);
-                        if (jobs.length > 80) jobs = jobs.slice(jobs.length - 80);
+                        jobs = pcshCompactarColaCorreo(jobs);
                     }
                     tx.set(ref, {
                         queue: jobs,
@@ -32048,7 +32439,7 @@ showTab('tabNovedades');
                 unidad: unidad,
                 to: toLista.length === 1 ? toLista[0] : toLista,
                 bcc: bccLista,
-                cc: cc || undefined,
+                cc: cc || '',
                 asunto: asunto,
                 texto: texto,
                 huellas: huellas,
@@ -38559,57 +38950,90 @@ showTab('tabNovedades');
     return Promise.all(tareas).catch(function (e) { console.warn('[lavandería] estructura', e); });
   }
 
+  function escuchar(nombre, crearConsulta, onData, onErr) {
+    function conectar() {
+      crearConsulta().onSnapshot(onData, function (e) {
+        console.warn('[lavandería] ' + nombre, e);
+        if (onErr) onErr(e);
+        setTimeout(conectar, 10000);
+      });
+    }
+    conectar();
+  }
+
   function iniciar() {
     if (st.iniciado || !fsOk()) return;
     st.iniciado = true;
     asegurarEstructura();
-    db.collection(COL_CFG).doc('config').onSnapshot(function (s) {
+    escuchar('config', function () { return db.collection(COL_CFG).doc('config'); }, function (s) {
       st.cfg = Object.assign({}, CFG_BASE, s.exists ? s.data() || {} : {});
       st.cfgCargada = s.exists;
       publicarUnidades();
       if (visible()) { renderMapa(); renderAcceso(); renderCfgForm(); }
-    }, function (e) { console.warn('[lavandería] config', e); });
-    db.collection(COL_EQ).onSnapshot(function (qs) {
+    });
+    escuchar('equipos', function () { return db.collection(COL_EQ); }, function (qs) {
       var eqs = {};
       qs.forEach(function (d) { eqs[d.id] = Object.assign({ id: d.id }, d.data()); });
       st.equipos = eqs;
       if (visible()) renderMapa();
-    }, function (e) {
-      console.warn('[lavandería] equipos', e);
+    }, function () {
       avisoModulo('No se pudo leer el estado de la lavandería desde la nube. Revise la conexión.');
     });
-    db.collection(COL_USOS).where('estado', '==', 'en_uso').onSnapshot(function (qs) {
+    escuchar('usos activos', function () { return db.collection(COL_USOS).where('estado', '==', 'en_uso'); }, function (qs) {
       var activos = {};
       qs.forEach(function (d) { activos[d.id] = d.data(); });
       st.activos = activos;
       if (visible()) renderMapa();
       revisarAvisosFinCiclo();
       revisarAvisosRetiro();
-    }, function (e) { console.warn('[lavandería] usos activos', e); });
-    db.collection(COL_USOS).where('correoEstado', '==', 'pendiente').onSnapshot(function (qs) {
+    });
+    escuchar('cola de correo', function () { return db.collection(COL_USOS).where('correoEstado', '==', 'pendiente'); }, function (qs) {
       qs.forEach(function (d) { procesarCorreo(d.id); });
-    }, function (e) { console.warn('[lavandería] cola de correo', e); });
-    db.collection(COL_REP).where('novedadEstado', '==', 'pendiente').onSnapshot(function (qs) {
+    });
+    escuchar('cola de reportes', function () { return db.collection(COL_REP).where('novedadEstado', '==', 'pendiente'); }, function (qs) {
       qs.forEach(function (d) { procesarReporte(d.id); });
-    }, function (e) { console.warn('[lavandería] cola de reportes', e); });
-    setInterval(function () {
-      db.collection(COL_USOS).where('correoEstado', '==', 'procesando').get().then(function (qs) {
-        qs.forEach(function (d) { procesarCorreo(d.id); });
-      }).catch(function () {});
-      db.collection(COL_REP).where('novedadEstado', '==', 'procesando').get().then(function (qs) {
-        qs.forEach(function (d) { procesarReporte(d.id); });
-      }).catch(function () {});
-    }, 180000);
-    setInterval(function () {
+    });
+    pcshRelojFondo(function () {
+      ['pendiente', 'procesando'].forEach(function (estado) {
+        db.collection(COL_USOS).where('correoEstado', '==', estado).get().then(function (qs) {
+          qs.forEach(function (d) { procesarCorreo(d.id); });
+        }).catch(function () {});
+        db.collection(COL_REP).where('novedadEstado', '==', estado).get().then(function (qs) {
+          qs.forEach(function (d) { procesarReporte(d.id); });
+        }).catch(function () {});
+      });
+    }, 60000);
+    pcshRelojFondo(function () {
       revisarAvisosFinCiclo();
       revisarAvisosRetiro();
-      if (visible() && st.sub === 'mapa') renderMapa();
-    }, 30000);
+      if (!document.hidden && visible() && st.sub === 'mapa') renderMapa();
+    }, 15000);
     setTimeout(function () {
       revisarAvisosFinCiclo();
       revisarAvisosRetiro();
     }, 4000);
     window.addEventListener('pcsh-wm815-units-updated', publicarUnidades);
+  }
+
+  /* ---------- Reintentos de correo ---------- */
+  function patchResultadoCorreo(pref, r, uso, campoAt, campoDet) {
+    var patch = {};
+    var campoReint = pref + 'Reintentos';
+    var n = Number(uso[campoReint]) || 0;
+    if (r.estado === 'error' && n < 3) {
+      patch[pref + 'Estado'] = 'pendiente';
+      patch[campoReint] = n + 1;
+      patch[pref + 'ReintentoAt'] = new Date(Date.now() + 30000 * (n + 1)).toISOString();
+    } else {
+      patch[pref + 'Estado'] = r.estado;
+      patch[campoAt] = nowIso();
+    }
+    patch[campoDet] = r.detalle || '';
+    return patch;
+  }
+  function esperaReintento(pref, uso) {
+    var t = Date.parse(uso[pref + 'ReintentoAt'] || '');
+    return isFinite(t) && Date.now() < t;
   }
 
   /* ---------- Correo de confirmación ---------- */
@@ -38624,6 +39048,7 @@ showTab('tabNovedades');
         var d = s.data() || {};
         var reclamoVencido = d.correoEstado === 'procesando' && Date.now() - (Date.parse(d.correoClaimAt || '') || 0) > 180000;
         if (d.correoEstado !== 'pendiente' && !reclamoVencido) return false;
+        if (esperaReintento('correo', d)) return false;
         uso = Object.assign({ id: s.id }, d);
         tx.update(ref, { correoEstado: 'procesando', correoClaimAt: nowIso() });
         return true;
@@ -38634,7 +39059,7 @@ showTab('tabNovedades');
         .then(function () { return enviarCorreoUso(uso); })
         .catch(function (e) { return { estado: 'error', detalle: (e && e.message) || String(e) }; })
         .then(function (r) {
-          return ref.update({ correoEstado: r.estado, correoDetalle: r.detalle || '', correoAt: nowIso() });
+          return ref.update(patchResultadoCorreo('correo', r, uso, 'correoAt', 'correoDetalle'));
         });
     }).catch(function (e) {
       console.warn('[lavandería] correo', e);
@@ -38730,7 +39155,7 @@ showTab('tabNovedades');
         var claim = Date.parse(uso.avisoFinClaimAt || '') || 0;
         if (claim && Date.now() - claim < 180000) return;
       }
-      if (Date.now() < momentoAvisoFin(uso)) return;
+      if (Date.now() < momentoAvisoFin(uso) || esperaReintento('avisoFin', uso)) return;
       procesarAvisoFin(id);
     });
   }
@@ -38785,7 +39210,7 @@ showTab('tabNovedades');
         var est = d.avisoFinEstado || 'pendiente';
         var reclamoVencido = est === 'procesando' && Date.now() - (Date.parse(d.avisoFinClaimAt || '') || 0) > 180000;
         if (est !== 'pendiente' && !reclamoVencido) return false;
-        if (Date.now() < momentoAvisoFin(d)) return false;
+        if (Date.now() < momentoAvisoFin(d) || esperaReintento('avisoFin', d)) return false;
         uso = Object.assign({ id: s.id }, d);
         tx.update(ref, { avisoFinEstado: 'procesando', avisoFinClaimAt: nowIso() });
         return true;
@@ -38796,7 +39221,7 @@ showTab('tabNovedades');
         .then(function () { return enviarCorreoAvisoFin(uso); })
         .catch(function (e) { return { estado: 'error', detalle: (e && e.message) || String(e) }; })
         .then(function (r) {
-          return ref.update({ avisoFinEstado: r.estado, avisoFinDetalle: r.detalle || '', avisoFinEnvioAt: nowIso() });
+          return ref.update(patchResultadoCorreo('avisoFin', r, uso, 'avisoFinEnvioAt', 'avisoFinDetalle'));
         });
     }).catch(function (e) {
       console.warn('[lavandería] aviso fin', e);
@@ -38823,7 +39248,7 @@ showTab('tabNovedades');
         if (claim && Date.now() - claim < 180000) return;
       }
       var momento = momentoAvisoRetiro(uso);
-      if (!momento || Date.now() < momento) return;
+      if (!momento || Date.now() < momento || esperaReintento('avisoRetiro', uso)) return;
       procesarAvisoRetiro(id);
     });
   }
@@ -38881,7 +39306,7 @@ showTab('tabNovedades');
         var reclamoVencido = est === 'procesando' && Date.now() - (Date.parse(d.avisoRetiroClaimAt || '') || 0) > 180000;
         if (est !== 'pendiente' && !reclamoVencido) return false;
         var momento = momentoAvisoRetiro(d);
-        if (!momento || Date.now() < momento) return false;
+        if (!momento || Date.now() < momento || esperaReintento('avisoRetiro', d)) return false;
         uso = Object.assign({ id: s.id }, d);
         tx.update(ref, { avisoRetiroEstado: 'procesando', avisoRetiroClaimAt: nowIso() });
         return true;
@@ -38892,7 +39317,7 @@ showTab('tabNovedades');
         .then(function () { return enviarCorreoAvisoRetiro(uso); })
         .catch(function (e) { return { estado: 'error', detalle: (e && e.message) || String(e) }; })
         .then(function (r) {
-          return ref.update({ avisoRetiroEstado: r.estado, avisoRetiroDetalle: r.detalle || '', avisoRetiroEnvioAt: nowIso() });
+          return ref.update(patchResultadoCorreo('avisoRetiro', r, uso, 'avisoRetiroEnvioAt', 'avisoRetiroDetalle'));
         });
     }).catch(function (e) {
       console.warn('[lavandería] aviso retiro', e);
@@ -38985,6 +39410,16 @@ showTab('tabNovedades');
       return { estado: 'error', detalle: (r && r.error) || 'No se pudo enviar' };
     });
   }
+  function enviarCorreoReporteConReintento(rep, n) {
+    return Promise.resolve().then(function () { return enviarCorreoReporte(rep); })
+      .catch(function (e) { return { estado: 'error', detalle: (e && e.message) || String(e) }; })
+      .then(function (r) {
+        if (r.estado !== 'error' || n >= 2) return r;
+        return new Promise(function (ok) { setTimeout(ok, 15000); }).then(function () {
+          return enviarCorreoReporteConReintento(rep, n + 1);
+        });
+      });
+  }
   function procesarReporte(repId) {
     if (st.reporteEnVuelo[repId]) return;
     st.reporteEnVuelo[repId] = true;
@@ -39004,7 +39439,7 @@ showTab('tabNovedades');
       if (!tomado) return null;
       return asegurarUnidadesCargadas().then(function () {
         return crearNovedadLavanderia(rep).then(function (cor) {
-          return enviarCorreoReporte(rep).then(function (rMail) {
+          return enviarCorreoReporteConReintento(rep, 0).then(function (rMail) {
             return ref.update({
               novedadEstado: 'ok',
               novedadCorrelativo: cor || null,
@@ -39461,7 +39896,8 @@ showTab('tabNovedades');
     if (!exigirPersonal()) return;
     var u = st.usos.find(function (x) { return x.id === usoId; });
     db.collection(COL_USOS).doc(usoId).update({
-      correoEstado: 'pendiente', correoIntento: ((u && u.correoIntento) || 0) + 1, correoDetalle: ''
+      correoEstado: 'pendiente', correoIntento: ((u && u.correoIntento) || 0) + 1, correoDetalle: '',
+      correoReintentos: 0, correoReintentoAt: ''
     }).then(function () { showMsg('Se reintentará el envío del correo.', 'info'); }).catch(function () { showMsg('No se pudo reintentar el envío.', 'error'); });
   }
 
@@ -39627,9 +40063,11 @@ showTab('tabNovedades');
     mostrarSub(st.sub);
   };
 
-  setTimeout(function () {
+  var arranqueLavN = 0;
+  var arranqueLav = setInterval(function () {
     if (fsOk()) iniciar();
-  }, 2500);
+    if (st.iniciado || ++arranqueLavN > 80) clearInterval(arranqueLav);
+  }, 1500);
 })();
 </script>
 <div id="pcshAlarmaOverlay" class="pcsh-alarma-overlay" hidden>
