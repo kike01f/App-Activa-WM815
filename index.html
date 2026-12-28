@@ -1858,10 +1858,20 @@
     .pcsh-fabrica-panel .cg-nov-bit-toolbar {
       display: flex; flex-wrap: wrap; gap: 0.45rem 0.75rem; align-items: flex-end; justify-content: flex-start;
     }
-    .pcsh-fabrica-panel .cg-nov-bit-toolbar .form-group { margin-bottom: 0; flex: 1 1 200px; min-width: 160px; }
+    .pcsh-fabrica-panel .cg-nov-bit-toolbar .form-group { margin-bottom: 0; flex: 1 1 150px; min-width: 130px; }
+    .pcsh-fabrica-panel .cg-nov-bit-toolbar .cg-nov-q-wrap { flex: 2 1 220px; }
     .pcsh-fabrica-panel .cg-nov-bit-toolbar .cg-nov-cor-wrap { flex: 0 1 8.2rem; min-width: 6.8rem; max-width: 9.5rem; }
     .pcsh-fabrica-panel .cg-nov-bit-toolbar .cg-nov-presets {
       display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; flex: 1 1 100%;
+    }
+    .pcsh-fabrica-panel .cg-nov-bit-toolbar .cg-nov-presets .btn.is-on {
+      background: var(--blue-500) !important; color: var(--on-accent) !important; border-color: var(--blue-500) !important;
+    }
+    .pcsh-fabrica-panel .cg-nov-bit-toolbar .cg-nov-presets .btn.is-on i { color: inherit !important; }
+    .pcsh-fabrica-panel .cg-nov-alcance { display: flex; flex-wrap: wrap; gap: 0.35rem 0.6rem; align-items: center; }
+    .pcsh-fabrica-panel .tl-mes-sep {
+      position: relative; margin: 0.55rem 0 0.45rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--text-secondary);
     }
     .pcsh-fabrica-panel .timeline { position: relative; padding-left: 1.15rem; margin-top: 0.25rem; }
     .pcsh-fabrica-panel .timeline::before {
@@ -3866,6 +3876,58 @@ body.carga-bloqueada { overflow: hidden; }
       .cg-lav-info { min-height: 4.1rem; font-size: 0.74rem; }
     }
     @media (prefers-reduced-motion: reduce) { .cg-lav-card.is-en_uso .cg-lav-door i { animation: none; } }
+    #tabAsistencia [hidden] { display: none !important; }
+    #tabAsistencia .cg-asi-subnav { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-bottom: 0.45rem; }
+    #tabAsistencia .cg-asi-sub-tab.active { background: var(--blue-500) !important; color: var(--on-accent) !important; border-color: var(--blue-500) !important; }
+    #tabAsistencia .cg-module-stats { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: stretch; margin-bottom: 0.45rem; }
+    #tabAsistencia .cg-stat-chip { display: flex; flex-direction: column; min-width: 6.5rem; padding: 0.4rem 0.65rem; border-radius: 10px; background: var(--card-color); border: 1px solid var(--border-color); }
+    #tabAsistencia .cg-stat-chip-val { font-size: 1.15rem; font-weight: 800; line-height: 1.1; }
+    #tabAsistencia .cg-stat-chip-lbl { font-size: 0.62rem; font-weight: 600; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; margin-top: 0.2rem; }
+    #tabAsistencia .cg-stat-chip--ok .cg-stat-chip-val { color: #22c55e; }
+    #tabAsistencia .cg-stat-chip--info .cg-stat-chip-val { color: #60a5fa; }
+    #tabAsistencia .card.cg-card-accent--asi { border-top: 3px solid #22c55e; }
+    #tabAsistencia .cg-asi-marca { display: grid; grid-template-columns: minmax(16rem, 1fr) minmax(16rem, 22rem); gap: 1rem; align-items: start; }
+    #tabAsistencia .cg-asi-campos { display: flex; flex-direction: column; gap: 0.6rem; }
+    #tabAsistencia .cg-asi-campos .form-group { margin: 0; }
+    #tabAsistencia .cg-asi-reloj { font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--text-main); line-height: 1.1; }
+    #tabAsistencia .cg-asi-reloj small { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); margin-top: 0.2rem; }
+    #tabAsistencia .cg-asi-tipos { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+    #tabAsistencia .cg-asi-tipo[aria-pressed="true"][data-asi-tipo="entrada"] { background: #15803d !important; border-color: #15803d !important; color: #fff !important; }
+    #tabAsistencia .cg-asi-tipo[aria-pressed="true"][data-asi-tipo="salida"] { background: #1d4ed8 !important; border-color: #1d4ed8 !important; color: #fff !important; }
+    #tabAsistencia .cg-asi-estado { margin: 0; font-size: 0.8rem; color: var(--text-secondary); min-height: 1.1em; }
+    #tabAsistencia .cg-asi-cam { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #0f172a; border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; }
+    #tabAsistencia .cg-asi-cam video, #tabAsistencia .cg-asi-cam img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    #tabAsistencia .cg-asi-cam video { transform: scaleX(-1); }
+    #tabAsistencia .cg-asi-cam-msg { padding: 1rem; text-align: center; color: #cbd5e1; font-size: 0.82rem; line-height: 1.4; }
+    #tabAsistencia .cg-asi-cam-msg i { display: block; font-size: 1.8rem; margin-bottom: 0.5rem; opacity: 0.8; }
+    #tabAsistencia .cg-asi-acciones { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+    #tabAsistencia .cg-asi-tbl-wrap { overflow-x: auto; }
+    #tabAsistencia .cg-asi-tbl-wrap table { font-size: 0.82rem; width: 100%; }
+    #tabAsistencia .cg-asi-tbl-wrap td { vertical-align: middle; }
+    #tabAsistencia .cg-asi-thumb { width: 2.6rem; height: 2.6rem; border-radius: 8px; object-fit: cover; cursor: zoom-in; display: block; border: 1px solid var(--border-color); }
+    #tabAsistencia .cg-asi-badge { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 999px; font-size: 0.7rem; font-weight: 700; background: var(--gray-200); color: var(--text-main); white-space: nowrap; }
+    #tabAsistencia .cg-asi-badge.b-ok { background: #15803d; color: #fff; }
+    #tabAsistencia .cg-asi-badge.b-info { background: #1d4ed8; color: #fff; }
+    #tabAsistencia .cg-asi-badge.b-warn { background: #c2410c; color: #fff; }
+    #tabAsistencia .cg-asi-badge.b-err { background: #b91c1c; color: #fff; }
+    #tabAsistencia .cg-asi-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-end; }
+    #tabAsistencia .cg-asi-filters .form-group { margin: 0; min-width: 9rem; }
+    #tabAsistencia .cg-asi-cfg-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.6rem; }
+    #tabAsistencia .cg-asi-cfg-grid .form-group { margin: 0; }
+    #tabAsistencia .cg-asi-warn { padding: 0.55rem 0.7rem; border-radius: 10px; background: color-mix(in srgb, #d97706 18%, var(--card-color)); border: 1px solid color-mix(in srgb, #d97706 55%, transparent); font-size: 0.84rem; margin-bottom: 0.6rem; }
+    #tabAsistencia .cg-asi-sub { display: block; font-size: 0.72rem; color: var(--text-secondary); }
+    .cg-asi-visor { position: fixed; inset: 0; z-index: 100000; background: rgba(2, 6, 23, 0.82); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+    .cg-asi-visor[hidden] { display: none; }
+    .cg-asi-visor figure { margin: 0; max-width: min(92vw, 34rem); text-align: center; color: #fff; }
+    .cg-asi-visor img { max-width: 100%; max-height: 75vh; border-radius: 12px; display: block; margin: 0 auto 0.6rem; }
+    .cg-asi-visor figcaption { font-size: 0.9rem; margin-bottom: 0.6rem; }
+    #tabAsistencia .cg-asi-marca { grid-template-rows: auto 1fr; row-gap: 0.6rem; }
+    #tabAsistencia .cg-asi-camcol { grid-column: 2; grid-row: 1 / span 2; width: 100%; max-width: 24rem; }
+    #tabAsistencia .cg-asi-cam video, #tabAsistencia .cg-asi-cam img { object-fit: contain; }
+    @media (max-width: 760px) {
+      #tabAsistencia .cg-asi-marca { grid-template-columns: 1fr; grid-template-rows: auto; }
+      #tabAsistencia .cg-asi-camcol { grid-column: 1; grid-row: auto; }
+    }
 
     .pcsh-modulo-oculto { display: none !important; }
     #tabPersonal .pcsh-mods-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.55rem; }
@@ -3944,6 +4006,7 @@ body.carga-bloqueada { overflow: hidden; }
       <button type="button" class="sidebar-btn" id="tabProveedoresBtn" title="Proveedores" aria-label="Proveedores"><i class="fa-solid fa-truck" aria-hidden="true"></i><span class="sidebar-btn-label">Proveedores</span></button>
       <button type="button" class="sidebar-btn" id="tabReservasBtn" title="Reservas" aria-label="Reservas"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i><span class="sidebar-btn-label">Reservas</span></button>
       <button type="button" class="sidebar-btn" id="tabLavanderiaBtn" title="Lavandería" aria-label="Lavandería"><i class="fa-solid fa-soap" aria-hidden="true"></i><span class="sidebar-btn-label">Lavandería</span></button>
+      <button type="button" class="sidebar-btn" id="tabAsistenciaBtn" title="Control de Asistencia" aria-label="Control de Asistencia"><i class="fa-solid fa-user-check" aria-hidden="true"></i><span class="sidebar-btn-label">Control de Asistencia</span></button>
       <button type="button" class="sidebar-btn" id="tabAusenciaBtn" title="Ausencia" aria-label="Ausencia"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span class="sidebar-btn-label">Ausencia</span></button>
       <span class="sidebar-section-label">Gestión</span>
       <button type="button" class="sidebar-btn" id="tabPersonalBtn" title="Administración" aria-label="Administración"><i class="fa-solid fa-user-shield" aria-hidden="true"></i><span class="sidebar-btn-label">Administración</span></button>
@@ -4067,11 +4130,17 @@ body.carga-bloqueada { overflow: hidden; }
         <div class="toolbar cg-nov-bit-toolbar">
           <div class="cg-nov-q-wrap form-group">
             <label for="filtroNovedad">Buscar</label>
-            <input type="search" id="filtroNovedad" placeholder="Texto, conserje, # o correlativo…" autocomplete="off" />
+            <input type="search" id="filtroNovedad" placeholder="Texto, conserje, unidad, # o correlativo…" autocomplete="off" />
           </div>
           <div class="cg-nov-cor-wrap form-group">
             <label for="filtroCorrelativo">Nº correlativo</label>
             <input type="number" id="filtroCorrelativo" min="1" step="1" inputmode="numeric" placeholder="Ej. 2673" autocomplete="off" title="Filtra por el número correlativo de la novedad o por el Nº visible (#) en la bitácora." />
+          </div>
+          <div class="cg-nov-cat-wrap form-group">
+            <label for="filtroPeriodo">Período</label>
+            <select id="filtroPeriodo" title="Automático muestra el mes actual y busca en todo el historial al escribir o filtrar.">
+              <option value="auto">Automático</option>
+            </select>
           </div>
           <div class="cg-nov-date-wrap form-group">
             <label for="filtroFechaDesde">Desde</label>
@@ -4111,11 +4180,17 @@ body.carga-bloqueada { overflow: hidden; }
               <option value="minimizada">Novedades minimizadas</option>
             </select>
           </div>
+          <div class="cg-nov-cat-wrap form-group">
+            <label for="filtroConserje">Conserje</label>
+            <select id="filtroConserje"><option value="">Todos</option></select>
+          </div>
           <div class="cg-nov-presets">
-            <button type="button" class="btn btn-secondary btn-sm" id="flt-nov-today" title="Solo entradas de hoy" aria-label="Hoy"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i><span class="btn-txt">Hoy</span></button>
-            <button type="button" class="btn btn-secondary btn-sm" id="flt-nov-week" title="Últimos 7 días" aria-label="Últimos 7 días"><i class="fa-solid fa-calendar-week" aria-hidden="true"></i><span class="btn-txt">7 días</span></button>
-            <button type="button" class="btn btn-secondary btn-sm" id="flt-nov-month" title="Desde el día 1 del mes" aria-label="Mes"><i class="fa-solid fa-calendar" aria-hidden="true"></i><span class="btn-txt">Mes</span></button>
-            <button type="button" class="btn btn-secondary btn-sm" id="flt-nov-clear" title="Limpiar filtros" aria-label="Limpiar filtros"><i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i><span class="btn-txt">Limpiar</span></button>
+            <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="flt-nov-today" title="Solo entradas de hoy" aria-label="Hoy"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i><span class="btn-txt">Hoy</span></button>
+            <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="flt-nov-week" title="Últimos 7 días" aria-label="Últimos 7 días"><i class="fa-solid fa-calendar-week" aria-hidden="true"></i><span class="btn-txt">7 días</span></button>
+            <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="flt-nov-month" title="Desde el día 1 del mes" aria-label="Mes"><i class="fa-solid fa-calendar" aria-hidden="true"></i><span class="btn-txt">Este mes</span></button>
+            <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="flt-nov-prev" title="Mes anterior completo" aria-label="Mes anterior"><i class="fa-solid fa-calendar-minus" aria-hidden="true"></i><span class="btn-txt">Mes anterior</span></button>
+            <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="flt-nov-all" title="Todas las novedades registradas" aria-label="Todo el historial"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span class="btn-txt">Todo el historial</span></button>
+            <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="flt-nov-clear" title="Limpiar filtros" aria-label="Limpiar filtros"><i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i><span class="btn-txt">Limpiar</span></button>
           </div>
         </div>
       </div>
@@ -6525,6 +6600,98 @@ body.carga-bloqueada { overflow: hidden; }
     </div>
   </div>
 
+  <div id="tabAsistencia" class="pcsh-fabrica-panel" style="display:none;">
+    <nav class="cg-asi-subnav" role="tablist" aria-label="Secciones de Control de Asistencia">
+      <button type="button" class="btn btn-secondary btn-sm btn-keep-txt cg-asi-sub-tab active" data-asi-sub="marcar" role="tab" aria-selected="true"><i class="fa-solid fa-camera" aria-hidden="true"></i><span class="btn-txt">Marcar</span></button>
+      <button type="button" class="btn btn-secondary btn-sm btn-keep-txt cg-asi-sub-tab" data-asi-sub="hist" role="tab" aria-selected="false"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span class="btn-txt">Historial</span></button>
+      <button type="button" class="btn btn-secondary btn-sm btn-keep-txt cg-asi-sub-tab" data-asi-sub="personal" role="tab" aria-selected="false" hidden><i class="fa-solid fa-id-badge" aria-hidden="true"></i><span class="btn-txt">Personal</span></button>
+    </nav>
+    <div id="cg-asi-aviso"></div>
+    <div data-asi-page="marcar">
+      <div class="cg-module-stats" id="cg-asi-stats" aria-live="polite"></div>
+      <div class="card cg-card-accent--asi">
+        <div class="card-h"><h3><i class="fa-solid fa-user-check" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Registrar asistencia</h3></div>
+        <div class="card-b">
+          <form id="cg-asi-form" class="cg-asi-marca" action="#" novalidate>
+            <div class="cg-asi-campos">
+              <div class="cg-asi-reloj" id="cg-asi-reloj"></div>
+              <div class="form-group"><label for="cg-asi-emp">Empleado</label><select id="cg-asi-emp"><option value="">Seleccione su nombre</option></select></div>
+              <p class="cg-asi-estado" id="cg-asi-estado"></p>
+              <div class="cg-asi-tipos" role="group" aria-label="Tipo de marca">
+                <button type="button" class="btn btn-secondary btn-keep-txt cg-asi-tipo" data-asi-tipo="entrada" aria-pressed="true"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i><span class="btn-txt">Entrada</span></button>
+                <button type="button" class="btn btn-secondary btn-keep-txt cg-asi-tipo" data-asi-tipo="salida" aria-pressed="false"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span class="btn-txt">Salida</span></button>
+              </div>
+              <div class="form-group"><label for="cg-asi-obs">Observación (opcional)</label><input type="text" id="cg-asi-obs" maxlength="160" autocomplete="off" placeholder="Ej: reemplazo de turno"></div>
+            </div>
+            <div class="cg-asi-camcol">
+              <div class="cg-asi-cam">
+                <video id="cg-asi-video" autoplay playsinline muted hidden></video>
+                <img id="cg-asi-foto" alt="Fotografía capturada" hidden>
+                <div class="cg-asi-cam-msg" id="cg-asi-cam-msg"><i class="fa-solid fa-camera" aria-hidden="true"></i><span>Active la cámara para tomar la fotografía.</span></div>
+              </div>
+              <div class="cg-asi-acciones">
+                <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="cg-asi-cam-on"><i class="fa-solid fa-video" aria-hidden="true"></i><span class="btn-txt">Activar cámara</span></button>
+                <button type="button" class="btn btn-primary btn-sm btn-keep-txt" id="cg-asi-capturar" hidden><i class="fa-solid fa-camera" aria-hidden="true"></i><span class="btn-txt">Tomar foto</span></button>
+                <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="cg-asi-repetir" hidden><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span class="btn-txt">Repetir foto</span></button>
+                <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="cg-asi-archivo-btn" hidden><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i><span class="btn-txt">Usar cámara del equipo</span></button>
+                <input type="file" id="cg-asi-archivo" accept="image/*" capture="user" hidden>
+              </div>
+            </div>
+            <div><button type="submit" class="btn btn-primary btn-keep-txt" id="cg-asi-guardar"><i class="fa-solid fa-check" aria-hidden="true"></i><span class="btn-txt">Registrar asistencia</span></button></div>
+          </form>
+        </div>
+      </div>
+      <div class="card cg-card-accent--asi">
+        <div class="card-h"><h3><i class="fa-solid fa-calendar-day" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Marcas de hoy</h3></div>
+        <div class="card-b"><div class="cg-asi-tbl-wrap" id="cg-asi-hoy"></div></div>
+      </div>
+    </div>
+    <div data-asi-page="hist" hidden>
+      <div class="card cg-card-accent--asi">
+        <div class="card-h">
+          <h3><i class="fa-solid fa-list-ul" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Historial de asistencia</h3>
+          <div class="cg-asi-filters">
+            <div class="form-group"><label for="cg-asi-f-mes">Mes</label><input type="month" id="cg-asi-f-mes"></div>
+            <div class="form-group"><label for="cg-asi-f-emp">Empleado</label><select id="cg-asi-f-emp"><option value="">Todos</option></select></div>
+            <div class="form-group"><label for="cg-asi-f-tipo">Tipo</label><select id="cg-asi-f-tipo"><option value="">Todos</option><option value="entrada">Entrada</option><option value="salida">Salida</option></select></div>
+          </div>
+        </div>
+        <div class="card-b">
+          <p id="cg-asi-hist-count" class="page-desc" style="margin:0 0 0.5rem;"></p>
+          <div class="cg-asi-tbl-wrap" id="cg-asi-hist"></div>
+        </div>
+      </div>
+    </div>
+    <div data-asi-page="personal" hidden>
+      <div class="card cg-card-accent--asi">
+        <div class="card-h"><h3><i class="fa-solid fa-id-badge" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i><span id="cg-asi-p-titulo">Agregar empleado</span></h3></div>
+        <div class="card-b">
+          <form id="cg-asi-p-form" action="#" novalidate>
+            <div class="cg-asi-cfg-grid">
+              <div class="form-group"><label for="cg-asi-p-nombre">Nombre</label><input type="text" id="cg-asi-p-nombre" maxlength="80" list="cg-asi-p-sugeridos" autocomplete="off"><datalist id="cg-asi-p-sugeridos"></datalist></div>
+              <div class="form-group"><label for="cg-asi-p-cargo">Cargo</label><input type="text" id="cg-asi-p-cargo" maxlength="60" placeholder="Ej: Conserje"></div>
+              <div class="form-group"><label for="cg-asi-p-correo">Correo del empleado</label><input type="email" id="cg-asi-p-correo" maxlength="120" autocomplete="off"></div>
+            </div>
+            <div class="cg-asi-acciones">
+              <button type="submit" class="btn btn-primary btn-sm btn-keep-txt"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span class="btn-txt">Guardar empleado</span></button>
+              <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="cg-asi-p-cancelar" hidden><i class="fa-solid fa-xmark" aria-hidden="true"></i><span class="btn-txt">Cancelar</span></button>
+            </div>
+          </form>
+          <div class="cg-asi-tbl-wrap" id="cg-asi-personal" style="margin-top:0.8rem;"></div>
+        </div>
+      </div>
+      <div class="card cg-card-accent--asi">
+        <div class="card-h"><h3><i class="fa-solid fa-envelope" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Correo de administración</h3></div>
+        <div class="card-b">
+          <form id="cg-asi-cfg-form" class="cg-asi-filters" action="#" novalidate>
+            <div class="form-group" style="flex:1 1 18rem;"><label for="cg-asi-c-admin">Destinatario de administración</label><input type="text" id="cg-asi-c-admin" maxlength="240" placeholder="Uno o más correos separados por coma"></div>
+            <button type="submit" class="btn btn-primary btn-sm btn-keep-txt"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span class="btn-txt">Guardar</span></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="tabAusencia" class="pcsh-fabrica-panel cg-aus-page" style="display:none;">
     <div class="cg-module-intro">
       <p class="page-desc" id="cg-aus-intro" style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.45;"></p>
@@ -6769,11 +6936,17 @@ body.carga-bloqueada { overflow: hidden; }
         <div class="toolbar cg-nov-bit-toolbar pcsh-gestion-filtros" role="search" aria-label="Filtrar tabla de gestión">
           <div class="cg-nov-q-wrap form-group">
             <label for="filtroNovedadGestion">Buscar</label>
-            <input type="search" id="filtroNovedadGestion" placeholder="Texto, conserje, # o correlativo…" autocomplete="off" />
+            <input type="search" id="filtroNovedadGestion" placeholder="Texto, conserje, unidad, # o correlativo…" autocomplete="off" />
           </div>
           <div class="cg-nov-cor-wrap form-group">
             <label for="filtroCorrelativoGestion">Nº correlativo</label>
             <input type="number" id="filtroCorrelativoGestion" min="1" step="1" inputmode="numeric" placeholder="Ej. 2673" autocomplete="off" title="Filtra por el número correlativo de la novedad o por el Nº visible (#) en la tabla." />
+          </div>
+          <div class="cg-nov-cat-wrap form-group">
+            <label for="filtroPeriodoGestion">Período</label>
+            <select id="filtroPeriodoGestion" title="Automático muestra el mes actual y busca en todo el historial al escribir o filtrar.">
+              <option value="auto">Automático</option>
+            </select>
           </div>
           <div class="cg-nov-date-wrap form-group">
             <label for="filtroFechaDesdeGestion">Desde</label>
@@ -6813,11 +6986,17 @@ body.carga-bloqueada { overflow: hidden; }
               <option value="minimizada">Novedades minimizadas</option>
             </select>
           </div>
+          <div class="cg-nov-cat-wrap form-group">
+            <label for="filtroConserjeGestion">Conserje</label>
+            <select id="filtroConserjeGestion"><option value="">Todos</option></select>
+          </div>
           <div class="cg-nov-presets">
-            <button type="button" class="btn btn-secondary btn-sm" id="flt-gestion-today" title="Solo entradas de hoy" aria-label="Hoy"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i><span class="btn-txt">Hoy</span></button>
-            <button type="button" class="btn btn-secondary btn-sm" id="flt-gestion-week" title="Últimos 7 días" aria-label="Últimos 7 días"><i class="fa-solid fa-calendar-week" aria-hidden="true"></i><span class="btn-txt">7 días</span></button>
-            <button type="button" class="btn btn-secondary btn-sm" id="flt-gestion-month" title="Desde el día 1 del mes" aria-label="Mes"><i class="fa-solid fa-calendar" aria-hidden="true"></i><span class="btn-txt">Mes</span></button>
-            <button type="button" class="btn btn-secondary btn-sm" id="flt-gestion-clear" title="Limpiar filtros" aria-label="Limpiar filtros"><i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i><span class="btn-txt">Limpiar</span></button>
+            <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="flt-gestion-today" title="Solo entradas de hoy" aria-label="Hoy"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i><span class="btn-txt">Hoy</span></button>
+            <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="flt-gestion-week" title="Últimos 7 días" aria-label="Últimos 7 días"><i class="fa-solid fa-calendar-week" aria-hidden="true"></i><span class="btn-txt">7 días</span></button>
+            <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="flt-gestion-month" title="Desde el día 1 del mes" aria-label="Mes"><i class="fa-solid fa-calendar" aria-hidden="true"></i><span class="btn-txt">Este mes</span></button>
+            <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="flt-gestion-prev" title="Mes anterior completo" aria-label="Mes anterior"><i class="fa-solid fa-calendar-minus" aria-hidden="true"></i><span class="btn-txt">Mes anterior</span></button>
+            <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="flt-gestion-all" title="Todas las novedades registradas" aria-label="Todo el historial"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span class="btn-txt">Todo el historial</span></button>
+            <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="flt-gestion-clear" title="Limpiar filtros" aria-label="Limpiar filtros"><i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i><span class="btn-txt">Limpiar</span></button>
           </div>
         </div>
         <p id="pcshGestionContador" class="page-desc" style="margin:0 0 0.5rem;" aria-live="polite"></p>
@@ -17839,6 +18018,7 @@ var PCSH_MODULOS = [
   { id: 'tabProveedores', nombre: 'Proveedores', icono: 'fa-truck' },
   { id: 'tabReservas', nombre: 'Reservas', icono: 'fa-calendar-check' },
   { id: 'tabLavanderia', nombre: 'Lavandería', icono: 'fa-soap' },
+  { id: 'tabAsistencia', nombre: 'Control de Asistencia', icono: 'fa-user-check' },
   { id: 'tabAusencia', nombre: 'Ausencia', icono: 'fa-bullhorn' },
   { id: 'chat', nombre: 'Chat interno', icono: 'fa-comments' },
   { id: 'tabPersonal', nombre: 'Administración', icono: 'fa-user-shield', fijo: 'Siempre disponible' }
@@ -18038,6 +18218,14 @@ function showTab(tab) {
     bLav.classList.toggle('active', tab === 'tabLavanderia');
     bLav.setAttribute('aria-current', tab === 'tabLavanderia' ? 'page' : 'false');
   }
+  var tabAsi = document.getElementById('tabAsistencia');
+  var bAsi = document.getElementById('tabAsistenciaBtn');
+  if (tabAsi) tabAsi.style.display = tab === 'tabAsistencia' ? '' : 'none';
+  if (bAsi) {
+    bAsi.classList.toggle('active', tab === 'tabAsistencia');
+    bAsi.setAttribute('aria-current', tab === 'tabAsistencia' ? 'page' : 'false');
+  }
+  if (tab !== 'tabAsistencia' && typeof window.pcshAsiCerrar === 'function') window.pcshAsiCerrar();
   if (tabBodega) tabBodega.style.display = tab === 'tabBodega' ? '' : 'none';
   if (tabBodegaSalidas) tabBodegaSalidas.style.display = tab === 'tabBodegaSalidas' ? '' : 'none';
   if (tabBodegaPedido) tabBodegaPedido.style.display = tab === 'tabBodegaPedido' ? '' : 'none';
@@ -18128,6 +18316,10 @@ function showTab(tab) {
     pd.textContent = '';
     if (typeof pcshEnsureConserjeriaDeptDataSynced === 'function') cargasMini.push(pcshEnsureConserjeriaDeptDataSynced());
     if (typeof window.pcshLavAbrir === 'function') window.pcshLavAbrir();
+  } else if (tab === 'tabAsistencia') {
+    pcshApplyModulePageTitle('fa-user-check', 'Control de Asistencia');
+    pd.textContent = '';
+    if (typeof window.pcshAsiAbrir === 'function') cargasMini.push(window.pcshAsiAbrir());
   } else if (tab === 'tabBodega') {
     pcshApplyModulePageTitle('fa-warehouse', 'Bodega');
     pd.textContent = '';
@@ -18169,6 +18361,7 @@ function showTab(tab) {
   on('tabReservasBtn', function () { showTab('tabReservas'); });
   on('tabAusenciaBtn', function () { showTab('tabAusencia'); });
   on('tabLavanderiaBtn', function () { showTab('tabLavanderia'); });
+  on('tabAsistenciaBtn', function () { showTab('tabAsistencia'); });
   on('tabBodegaBtn', function () { showTab('tabBodega'); });
   on('tabPersonalBtn', function () {
     if (esModoAdmin()) showTab('tabPersonal');
@@ -18453,6 +18646,10 @@ function pcshLimpiarFiltrosParaVerDestacada() {
   if (fCor) fCor.value = '';
   var fCorG = document.getElementById('filtroCorrelativoGestion');
   if (fCorG) fCorG.value = '';
+  var fPer = document.getElementById('filtroPeriodo');
+  var fCon = document.getElementById('filtroConserje');
+  if (fPer) fPer.value = 'mes';
+  if (fCon) fCon.value = '';
   if (typeof syncFiltrosMainToGestion === 'function') syncFiltrosMainToGestion();
 }
 
@@ -18467,6 +18664,8 @@ function pcshPrepararFiltroNovedadPorCorrelativo(cor) {
   if (fCat) fCat.value = '';
   if (fQ) fQ.value = '';
   if (fCor) fCor.value = String(cor);
+  var fCon = document.getElementById('filtroConserje');
+  if (fCon) fCon.value = '';
   var fCorG = document.getElementById('filtroCorrelativoGestion');
   if (fCorG) fCorG.value = String(cor);
   if (typeof syncFiltrosMainToGestion === 'function') syncFiltrosMainToGestion();
@@ -21302,23 +21501,145 @@ function renderConserjeSelect(list) {
   updateTurnoUiState();
 }
 
+var PCSH_FILTROS_NOV = ['filtroNovedad', 'filtroCorrelativo', 'filtroPeriodo', 'filtroFechaDesde', 'filtroFechaHasta', 'filtroCategoria', 'filtroTipo', 'filtroConserje'];
+var PCSH_MESES_NOV = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+
+function pcshNovMesLabel(mes) {
+  var p = String(mes || '').split('-');
+  return (PCSH_MESES_NOV[parseInt(p[1], 10) - 1] || '') + ' ' + p[0];
+}
+function pcshNovMesDe(n) {
+  if (!n) return '';
+  var m = pcshMesClaveDesdeFechaNovedad(n.fecha);
+  if (m) return m;
+  var alt = String(n.mes || '').trim();
+  return /^\d{4}-\d{2}$/.test(alt) ? alt : '';
+}
+function pcshNovSumarDias(ymd, dias) {
+  var d = new Date(ymd + 'T12:00:00Z');
+  d.setUTCDate(d.getUTCDate() + dias);
+  return d.toISOString().slice(0, 10);
+}
+function pcshNovMesAnterior(mes) {
+  return pcshNovSumarDias(mes + '-01', -1).slice(0, 7);
+}
+function pcshNovRangoMes(mes) {
+  var p = mes.split('-');
+  var ult = new Date(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10), 0)).getUTCDate();
+  return { desde: mes + '-01', hasta: mes + '-' + pad(ult) };
+}
+function pcshNovRangoPeriodo(per, hayCriterio) {
+  var hoy = ymdSantiagoFromDate(new Date());
+  var mes = hoy.slice(0, 7);
+  if (per === 'auto') return hayCriterio ? { desde: '', hasta: '' } : { desde: mes + '-01', hasta: '' };
+  if (per === 'hoy') return { desde: hoy, hasta: hoy };
+  if (per === '7d') return { desde: pcshNovSumarDias(hoy, -6), hasta: hoy };
+  if (per === '30d') return { desde: pcshNovSumarDias(hoy, -29), hasta: hoy };
+  if (per === 'mes') return pcshNovRangoMes(mes);
+  if (per === 'mes-ant') return pcshNovRangoMes(pcshNovMesAnterior(mes));
+  if (/^\d{4}-\d{2}$/.test(per)) return pcshNovRangoMes(per);
+  return { desde: '', hasta: '' };
+}
+
+function pcshNovLlenarOpcionesFiltro() {
+  var src = novedades || [];
+  if (window._pcshNovOpcSrc === src && window._pcshNovOpcMes === pcshMesCalendarioChile()) return;
+  window._pcshNovOpcSrc = src;
+  var actual = window._pcshNovOpcMes = pcshMesCalendarioChile();
+  var anterior = pcshNovMesAnterior(actual);
+  var meses = {};
+  var gente = {};
+  src.forEach(function (n) {
+    if (!n || n.turnoSep || n.tipo === 'resumen_diario') return;
+    var m = pcshNovMesDe(n);
+    if (m) meses[m] = (meses[m] || 0) + 1;
+    var c = String(n.conserje || '').trim();
+    if (c) gente[c] = 1;
+  });
+  var opt = function (v, t) { return '<option value="' + escapeHtml(v) + '">' + escapeHtml(t) + '</option>'; };
+  var hist = Object.keys(meses).filter(function (m) { return m !== actual && m !== anterior; }).sort().reverse();
+  var htmlPer = opt('auto', 'Automático') + opt('hoy', 'Hoy') + opt('7d', 'Últimos 7 días') + opt('30d', 'Últimos 30 días') +
+    opt('mes', pcshNovMesLabel(actual) + ' (actual)') + opt('mes-ant', pcshNovMesLabel(anterior) + ' (anterior)') +
+    opt('todo', 'Todo el historial') + opt('rango', 'Rango personalizado') +
+    (hist.length ? '<optgroup label="Por mes">' + hist.map(function (m) { return opt(m, pcshNovMesLabel(m) + ' (' + meses[m] + ')'); }).join('') + '</optgroup>' : '');
+  var htmlGen = opt('', 'Todos') + Object.keys(gente).sort(function (a, b) { return a.localeCompare(b, 'es'); }).map(function (c) { return opt(c, c); }).join('');
+  [['filtroPeriodo', htmlPer, 'auto'], ['filtroConserje', htmlGen, '']].forEach(function (cfg) {
+    [cfg[0], cfg[0] + 'Gestion'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el || el._html === cfg[1]) return;
+      var keep = el.value || cfg[2];
+      el.innerHTML = cfg[1];
+      el._html = cfg[1];
+      el.value = keep;
+      if (el.selectedIndex < 0) el.value = cfg[2];
+    });
+  });
+}
+
+function pcshNovPeriodoTexto(f) {
+  if (f.correlativo || f.numTexto) return 'todo el historial';
+  if (!f.fechaDesde && !f.fechaHasta) return 'todo el historial';
+  var per = f.periodo === 'auto' ? 'mes' : f.periodo;
+  if (per === 'mes') return pcshNovMesLabel(pcshMesCalendarioChile());
+  if (per === 'mes-ant') return pcshNovMesLabel(pcshNovMesAnterior(pcshMesCalendarioChile()));
+  if (/^\d{4}-\d{2}$/.test(per)) return pcshNovMesLabel(per);
+  var a = fechaDdMmYyyyDesdeInput(f.fechaDesde), b = fechaDdMmYyyyDesdeInput(f.fechaHasta);
+  if (a && b) return a === b ? a : a + ' al ' + b;
+  return a ? 'desde ' + a : 'hasta ' + b;
+}
+
 function readFiltrosNovedades() {
-  var q = document.getElementById('filtroNovedad');
-  var t = document.getElementById('filtroTipo');
-  var d1 = document.getElementById('filtroFechaDesde');
-  var d2 = document.getElementById('filtroFechaHasta');
-  var cat = document.getElementById('filtroCategoria');
-  var corEl = document.getElementById('filtroCorrelativo');
-  var corRaw = corEl && corEl.value != null ? String(corEl.value).trim() : '';
+  var val = function (id) { var el = document.getElementById(id); return el && el.value != null ? String(el.value) : ''; };
+  var corRaw = val('filtroCorrelativo').trim();
   var corNum = corRaw ? parseInt(corRaw, 10) : 0;
-  return {
-    texto: (q && q.value) ? q.value.trim().toLowerCase() : '',
-    tipo: (t && t.value) || '',
-    fechaDesde: (d1 && d1.value) || '',
-    fechaHasta: (d2 && d2.value) || '',
-    categoria: (cat && cat.value) || '',
+  var f = {
+    texto: val('filtroNovedad').trim().toLowerCase(),
+    tipo: val('filtroTipo'),
+    periodo: val('filtroPeriodo') || 'auto',
+    fechaDesde: val('filtroFechaDesde'),
+    fechaHasta: val('filtroFechaHasta'),
+    categoria: val('filtroCategoria'),
+    conserje: val('filtroConserje'),
     correlativo: isFinite(corNum) && corNum > 0 ? corNum : 0
   };
+  f.numTexto = pcshParseFiltroNumeroNovedad(f.texto);
+  f.hayCriterio = !!(f.texto || f.tipo || f.categoria || f.conserje || f.correlativo);
+  if (f.periodo !== 'rango') {
+    var r = pcshNovRangoPeriodo(f.periodo, f.hayCriterio);
+    f.fechaDesde = r.desde;
+    f.fechaHasta = r.hasta;
+  } else if (f.fechaDesde && f.fechaHasta && f.fechaDesde > f.fechaHasta) {
+    var tmp = f.fechaDesde; f.fechaDesde = f.fechaHasta; f.fechaHasta = tmp;
+  }
+  return f;
+}
+
+function pcshNovPintarEstadoFiltros(f) {
+  ['', 'Gestion'].forEach(function (suf) {
+    var d1 = document.getElementById('filtroFechaDesde' + suf);
+    var d2 = document.getElementById('filtroFechaHasta' + suf);
+    if (f.periodo !== 'rango') {
+      var hasta = f.fechaHasta || (f.periodo === 'auto' && f.fechaDesde ? ymdSantiagoFromDate(new Date()) : '');
+      if (d1 && d1.value !== f.fechaDesde) d1.value = f.fechaDesde;
+      if (d2 && d2.value !== hasta) d2.value = hasta;
+    }
+  });
+  ['flt-nov', 'flt-gestion'].forEach(function (pre) {
+    [['today', 'hoy'], ['week', '7d'], ['month', 'mes'], ['prev', 'mes-ant'], ['all', 'todo']].forEach(function (b) {
+      var el = document.getElementById(pre + '-' + b[0]);
+      if (!el) return;
+      var on = f.periodo === b[1];
+      el.classList.toggle('is-on', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+}
+
+function pcshNovSetPeriodo(per) {
+  pcshNovLlenarOpcionesFiltro();
+  var el = document.getElementById('filtroPeriodo');
+  if (el) el.value = per;
+  aplicarFiltros();
 }
 
 function setFiltrosFechaDesdeHasta(desde, hasta) {
@@ -21326,42 +21647,22 @@ function setFiltrosFechaDesdeHasta(desde, hasta) {
   var d2 = document.getElementById('filtroFechaHasta');
   if (d1) d1.value = desde || '';
   if (d2) d2.value = hasta || '';
-  var g1 = document.getElementById('filtroFechaDesdeGestion');
-  var g2 = document.getElementById('filtroFechaHastaGestion');
-  if (g1) g1.value = desde || '';
-  if (g2) g2.value = hasta || '';
-  aplicarFiltros();
+  pcshNovSetPeriodo(desde || hasta ? 'rango' : 'todo');
 }
 
 function syncFiltrosMainToGestion() {
-  var pairs = [
-    ['filtroNovedad', 'filtroNovedadGestion'],
-    ['filtroCorrelativo', 'filtroCorrelativoGestion'],
-    ['filtroFechaDesde', 'filtroFechaDesdeGestion'],
-    ['filtroFechaHasta', 'filtroFechaHastaGestion'],
-    ['filtroCategoria', 'filtroCategoriaGestion'],
-    ['filtroTipo', 'filtroTipoGestion']
-  ];
-  pairs.forEach(function (p) {
-    var a = document.getElementById(p[0]);
-    var b = document.getElementById(p[1]);
-    if (a && b) b.value = a.value;
+  PCSH_FILTROS_NOV.forEach(function (id) {
+    var a = document.getElementById(id);
+    var b = document.getElementById(id + 'Gestion');
+    if (a && b && b.value !== a.value) b.value = a.value;
   });
 }
 
 function syncFiltrosGestionToMain() {
-  var pairs = [
-    ['filtroNovedadGestion', 'filtroNovedad'],
-    ['filtroCorrelativoGestion', 'filtroCorrelativo'],
-    ['filtroFechaDesdeGestion', 'filtroFechaDesde'],
-    ['filtroFechaHastaGestion', 'filtroFechaHasta'],
-    ['filtroCategoriaGestion', 'filtroCategoria'],
-    ['filtroTipoGestion', 'filtroTipo']
-  ];
-  pairs.forEach(function (p) {
-    var a = document.getElementById(p[0]);
-    var b = document.getElementById(p[1]);
-    if (a && b) b.value = a.value;
+  PCSH_FILTROS_NOV.forEach(function (id) {
+    var a = document.getElementById(id + 'Gestion');
+    var b = document.getElementById(id);
+    if (a && b && b.value !== a.value) b.value = a.value;
   });
 }
 
@@ -21441,30 +21742,72 @@ function pcshNovedadCoincideNumero(n, num, numeros) {
   return false;
 }
 
+function pcshNovNormBusqueda(s) {
+  return String(s == null ? '' : s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+function pcshNovTerminos(texto) {
+  if (window._pcshNovTermSrc === texto) return window._pcshNovTerm;
+  var out = [];
+  pcshNovNormBusqueda(texto).replace(/"([^"]+)"|(\S+)/g, function (_, frase, palabra) {
+    var t = String(frase || palabra || '').replace(/^"+|"+$/g, '').trim();
+    if (t) out.push(t);
+    return '';
+  });
+  window._pcshNovTermSrc = texto;
+  window._pcshNovTerm = out;
+  return out;
+}
+function pcshNovNotasPorCor() {
+  var src = (typeof notas !== 'undefined' && notas) || [];
+  var c = window._pcshNovNotasIdx;
+  if (c && c.src === src && c.len === src.length) return c.map;
+  var map = {};
+  src.forEach(function (x) {
+    if (!x || x.novedadCorrelativo == null) return;
+    (map[x.novedadCorrelativo] = map[x.novedadCorrelativo] || []).push(x);
+  });
+  window._pcshNovNotasIdx = { src: src, len: src.length, map: map };
+  return map;
+}
+var _pcshNovHayCache = typeof WeakMap === 'function' ? new WeakMap() : null;
+function pcshNovTextoBuscable(n) {
+  var nn = pcshNovNotasPorCor()[n.correlativo] || [];
+  var firma = [n.texto, n.conserje, n.fecha, n.categoria, n.notaInterna, n.depto, nn.length].join('|');
+  var hit = _pcshNovHayCache && _pcshNovHayCache.get(n);
+  if (hit && hit.firma === firma) return hit.txt;
+  var ymd = pcshFechaNovedadAYmd(n.fecha);
+  var dmy = ymd ? fechaDdMmYyyyDesdeInput(ymd) : String(n.fecha || '');
+  var mes = pcshNovMesDe(n);
+  var cat = typeof pcshCategoriaLabelCatalogo === 'function' ? pcshCategoriaLabelCatalogo(n.categoria, n.esAdmin) : (n.categoria || '');
+  var nota = typeof pcshNotaInternaVisibleNovedad === 'function' ? pcshNotaInternaVisibleNovedad(n.notaInterna) : (n.notaInterna || '');
+  var partes = [n.texto, n.conserje, n.fecha, dmy, dmy.replace(/-/g, '/'), ymd, mes ? pcshNovMesLabel(mes) : '', n.hora,
+    cat, n.categoria, n.depto, n.patente, n.parkingCode, nota, n.correlativo];
+  nn.forEach(function (x) { partes.push(x.texto, x.autor); });
+  var txt = pcshNovNormBusqueda(partes.filter(function (v) { return v != null && v !== ''; }).join(' \n '));
+  if (_pcshNovHayCache) _pcshNovHayCache.set(n, { firma: firma, txt: txt });
+  return txt;
+}
+function pcshNovYmdFiltro(n) {
+  var ymd = pcshFechaNovedadAYmd(n.fecha);
+  if (ymd) return ymd;
+  var m = pcshNovMesDe(n);
+  return m ? m + '-01' : '';
+}
+
 function pasaFiltros(n, f, numeros) {
-  var numBusca = (f && f.correlativo) || pcshParseFiltroNumeroNovedad(f && f.texto);
-  if (n && n.turnoSep) {
-    if (f.tipo || f.categoria || (f && f.correlativo) || (f.texto && String(f.texto).trim())) return false;
-    var ymdSep = fechaParaInput(n.fecha);
+  if (!n) return false;
+  var numTexto = f && f.texto ? pcshParseFiltroNumeroNovedad(f.texto) : 0;
+  if (n.turnoSep) {
+    if (f.tipo || f.categoria || f.conserje || f.correlativo || (f.texto && String(f.texto).trim())) return false;
+    var ymdSep = pcshNovYmdFiltro(n);
     if (f.fechaDesde && (!ymdSep || ymdSep < f.fechaDesde)) return false;
     if (f.fechaHasta && (!ymdSep || ymdSep > f.fechaHasta)) return false;
     return true;
   }
-  if (numBusca && f && f.correlativo) {
+  if (f.correlativo) {
     if (window._pcshFocusNovCor && Number(window._pcshFocusNovCor) === Number(f.correlativo)) {
       if (Number(n.correlativo) !== Number(f.correlativo)) return false;
     } else if (!pcshNovedadCoincideNumero(n, f.correlativo, numeros)) return false;
-  } else if (f.texto) {
-    var tt = f.texto;
-    var corStr = String(n.correlativo != null ? n.correlativo : '');
-    var visStr = numeros && numeros[n.correlativo] != null ? String(numeros[n.correlativo]) : '';
-    var hitNumTexto = numBusca ? pcshNovedadCoincideNumero(n, numBusca, numeros) : false;
-    if (!hitNumTexto &&
-        !((n.conserje || '').toLowerCase().indexOf(tt) >= 0) &&
-        !((n.texto || '').toLowerCase().indexOf(tt) >= 0) &&
-        !((n.fecha || '').indexOf(f.texto) >= 0) &&
-        !(corStr.toLowerCase().indexOf(tt) >= 0) &&
-        !(visStr && visStr.indexOf(tt.replace(/^#/, '')) >= 0)) return false;
   }
   if (f.tipo) {
     if (f.tipo === 'normal' && (n.esAdmin || n.minimizada)) return false;
@@ -21472,11 +21815,24 @@ function pasaFiltros(n, f, numeros) {
     if (f.tipo === 'destacada' && !novedadEstaDestacada(n)) return false;
     if (f.tipo === 'minimizada' && !n.minimizada) return false;
   }
-  var ymd = fechaParaInput(n.fecha);
-  var saltarFechas = !!(f && f.correlativo);
-  if (!saltarFechas) {
-    if (f.fechaDesde && (!ymd || ymd < f.fechaDesde)) return false;
-    if (f.fechaHasta && (!ymd || ymd > f.fechaHasta)) return false;
+  if (f.conserje && String(n.conserje || '').trim() !== f.conserje) return false;
+  if (!f.correlativo && !numTexto && (f.fechaDesde || f.fechaHasta)) {
+    var ymd = pcshNovYmdFiltro(n);
+    if (!ymd) return false;
+    if (f.fechaDesde && ymd < f.fechaDesde) return false;
+    if (f.fechaHasta && ymd > f.fechaHasta) return false;
+  }
+  if (f.texto) {
+    if (numTexto) {
+      if (!pcshNovedadCoincideNumero(n, numTexto, numeros)) return false;
+    } else {
+      var hay = pcshNovTextoBuscable(n);
+      var vis = numeros && numeros[n.correlativo] != null ? String(numeros[n.correlativo]) : '';
+      var terms = pcshNovTerminos(f.texto);
+      for (var i = 0; i < terms.length; i++) {
+        if (hay.indexOf(terms[i]) < 0 && !(vis && vis === terms[i])) return false;
+      }
+    }
   }
   if (f.categoria) {
     if (f.categoria === '__admin') {
@@ -21492,8 +21848,40 @@ function pasaFiltros(n, f, numeros) {
   return true;
 }
 
+function pcshNovFueraDePeriodo(lista, f, numeros) {
+  if (!f.hayCriterio || f.correlativo || f.numTexto || (!f.fechaDesde && !f.fechaHasta)) return 0;
+  var amplio = Object.assign({}, f, { fechaDesde: '', fechaHasta: '' });
+  var total = 0;
+  lista.forEach(function (n) {
+    if (!n || n.turnoSep) return;
+    if (n.minimizada && f.tipo !== 'minimizada') return;
+    if (pasaFiltros(n, amplio, numeros) && !pasaFiltros(n, f, numeros)) total++;
+  });
+  return total;
+}
+
+function pcshNovResumenFiltro(el, f, mostradas, coinciden, fuera, onMas) {
+  if (!el) return;
+  el.classList.add('cg-nov-alcance');
+  var txt = coinciden
+    ? (mostradas < coinciden ? 'Mostrando ' + mostradas + ' de ' + coinciden : 'Mostrando ' + coinciden) + (coinciden === 1 ? ' novedad' : ' novedades')
+    : 'Sin resultados';
+  txt += ' · ' + pcshNovPeriodoTexto(f);
+  if (f.periodo === 'auto' && !f.hayCriterio) txt += ' (al buscar o filtrar se revisa todo el historial)';
+  var html = '<span>' + escapeHtml(txt) + '</span>';
+  if (mostradas < coinciden) html += '<button type="button" class="btn btn-secondary btn-sm" data-nov-mas>Mostrar más</button>';
+  if (fuera) html += '<button type="button" class="btn btn-secondary btn-sm" data-nov-todo>Ver ' + fuera + ' coincidencia' + (fuera === 1 ? '' : 's') + ' en otras fechas</button>';
+  el.innerHTML = html;
+  var mas = el.querySelector('[data-nov-mas]');
+  if (mas) mas.onclick = onMas;
+  var todo = el.querySelector('[data-nov-todo]');
+  if (todo) todo.onclick = function () { pcshNovSetPeriodo('todo'); };
+}
+
 function renderNovedades() {
+  pcshNovLlenarOpcionesFiltro();
   var f = readFiltrosNovedades();
+  pcshNovPintarEstadoFiltros(f);
   var tbody = document.querySelector('#tablaNovedades tbody');
   var tlHost = document.getElementById('tl-nov');
   if (!tlHost) return;
@@ -21505,8 +21893,8 @@ function renderNovedades() {
     window._pcshNovFiltroSig = filtroSig;
     window._pcshNovRenderMax = PCSH_NOV_RENDER_MAX_DEFAULT;
   }
-  var hayBusquedaFina = !!(f && (f.correlativo || f.fechaDesde || f.fechaHasta || (f.texto && String(f.texto).trim()) || window._pcshFocusNovCor));
-  var cap = hayBusquedaFina ? 400 : (window._pcshNovRenderMax || PCSH_NOV_RENDER_MAX_DEFAULT);
+  var cap = fillPdf ? Infinity : (window._pcshNovRenderMax || PCSH_NOV_RENDER_MAX_DEFAULT);
+  var notasIdx = pcshNovNotasPorCor();
   var reorganizadas = reorganizarNovedadesConCierres(novedades.slice());
   var numeros = {};
   var num = reorganizadas.filter(function (n) {
@@ -21519,28 +21907,32 @@ function renderNovedades() {
   });
   var mostradas = 0;
   var coinciden = 0;
-  var cortada = false;
   var idxAnim = 0;
+  var variosMeses = !f.fechaDesde || !f.fechaHasta || f.fechaDesde.slice(0, 7) !== f.fechaHasta.slice(0, 7);
+  if (f.periodo === 'auto' && !f.hayCriterio) variosMeses = false;
+  var mesPintado = '';
+  var frag = document.createDocumentFragment();
   reorganizadas.forEach(function (n) {
-    if (n.minimizada && !(f && f.correlativo)) return;
+    if (n.minimizada && !(f.correlativo || f.numTexto || f.tipo === 'minimizada')) return;
     if (!pasaFiltros(n, f, numeros)) return;
-    coinciden++;
-    var forzarFocus = window._pcshFocusNovCor && Number(n.correlativo) === Number(window._pcshFocusNovCor);
-    var forzarDest = novedadEstaDestacada(n) && !n.turnoSep && n.tipo !== 'resumen_diario';
-    if (forzarDest && !(f && f.tipo === 'destacada') && !forzarFocus) {
-      var hayRango = !!(f && (f.fechaDesde || f.fechaHasta));
-      if (!hayRango) {
-        var mesVista = typeof pcshMesCalendarioChile === 'function' ? pcshMesCalendarioChile() : '';
-        if (mesVista && typeof pcshNovedadPerteneceAlMes === 'function' && !pcshNovedadPerteneceAlMes(n, mesVista)) {
-          forzarDest = false;
-        }
+    if (n.turnoSep) {
+      if (mostradas >= cap) return;
+    } else {
+      coinciden++;
+      var forzarFocus = window._pcshFocusNovCor && Number(n.correlativo) === Number(window._pcshFocusNovCor);
+      if (mostradas >= cap && !forzarFocus) return;
+      mostradas++;
+    }
+    if (variosMeses) {
+      var mesN = pcshNovMesDe(n);
+      if (mesN && mesN !== mesPintado) {
+        mesPintado = mesN;
+        var sepM = document.createElement('div');
+        sepM.className = 'tl-mes-sep';
+        sepM.textContent = pcshNovMesLabel(mesN);
+        frag.appendChild(sepM);
       }
     }
-    if (mostradas >= cap && !forzarDest && !forzarFocus && !n.turnoSep) {
-      cortada = true;
-      return;
-    }
-    mostradas++;
     if (n.turnoSep) {
       var item = document.createElement('div');
       item.className = 'tl-item tl-turno-item';
@@ -21551,7 +21943,7 @@ function renderNovedades() {
       card.className = 'tl-card tl-turno-card';
       card.innerHTML = '<div class="tl-turno-ribbon">Cierre de turno</div><p style="margin:0;font-size:0.88rem;">Marcador de cierre · ' + escapeHtml(normalizarFecha(n.fecha)) + ' · ' + escapeHtml(n.hora) + '</p>';
       item.appendChild(card);
-      tlHost.appendChild(item);
+      frag.appendChild(item);
       if (fillPdf) {
         var tr = document.createElement('tr');
         tr.innerHTML = '<td colspan="7" class="turno-sep">--- CIERRE DE TURNO ---</td>';
@@ -21569,7 +21961,7 @@ function renderNovedades() {
       card2.className = 'tl-card tl-card-nov-default';
       card2.innerHTML = '<div class="tl-meta">#' + escapeHtml(String(numeros[n.correlativo] || '')) + ' · ' + escapeHtml(normalizarFecha(n.fecha)) + ' · ' + escapeHtml(n.hora) + ' · Resumen</div><p>' + escapeHtml(n.texto).replace(/\n/g, '<br>') + '</p>';
       item2.appendChild(card2);
-      tlHost.appendChild(item2);
+      frag.appendChild(item2);
       if (fillPdf) {
         var tr2 = document.createElement('tr');
         tr2.innerHTML = '<td>' + (numeros[n.correlativo] || '') + '</td><td>' + escapeHtml(normalizarFecha(n.fecha)) + '</td><td>' + escapeHtml(n.hora) + '</td><td>—</td><td>Resumen</td><td>' + escapeHtml(n.texto) + '</td><td></td>';
@@ -21577,8 +21969,7 @@ function renderNovedades() {
       }
       return;
     }
-    mostradas++;
-    var notasDeNov = notas.filter(function (x) { return x.novedadCorrelativo === n.correlativo; });
+    var notasDeNov = notasIdx[n.correlativo] || [];
     var notasHtml = notasDeNov.length
       ? '<span class="nota-badge" data-c="' +
         n.correlativo +
@@ -21659,7 +22050,7 @@ function renderNovedades() {
     if (cardStyle) card3.setAttribute('style', cardStyle);
     card3.innerHTML = '<div class="tl-meta">' + meta + '</div>' + pcshNovedadCuerpoHtml(n) + notaInternaHtml + reclamoObsHtml + '<div class="tl-actions">' + notasHtml + ' ' + btnNota + ' ' + btnEdit + ' ' + btnDest + '</div>';
     item3.appendChild(card3);
-    tlHost.appendChild(item3);
+    frag.appendChild(item3);
     if (fillPdf) {
       var tr3 = document.createElement('tr');
       if (n.esAdmin) tr3.className = 'novedad-admin';
@@ -21668,31 +22059,45 @@ function renderNovedades() {
       tbody.appendChild(tr3);
     }
   });
+  tlHost.appendChild(frag);
   if (!tlHost.children.length) {
     tlHost.innerHTML = '<p class="page-desc" style="color:var(--text-secondary);margin:0;">No hay novedades que coincidan con los filtros.</p>';
   }
-  var contEl = document.getElementById('contadorResultados');
-  if (contEl) {
-    var nDest = pcshCountNovedadesDestacadas();
-    var extra = cortada
-      ? ' Mostrando las ' + mostradas + ' más recientes. <button type="button" class="btn btn-secondary btn-sm" id="pcshNovMostrarMas">Mostrar más</button>'
-      : '';
-    contEl.innerHTML =
-      'Mostrando ' +
-      mostradas +
-      (cortada ? ' de ' + coinciden : '') +
-      ' novedad(es).' +
-      (nDest ? ' · ' + nDest + ' destacada(s).' : '') +
-      extra;
-    var btnMas = document.getElementById('pcshNovMostrarMas');
-    if (btnMas) {
-      btnMas.onclick = function () {
-        window._pcshNovRenderMax = (window._pcshNovRenderMax || PCSH_NOV_RENDER_MAX_DEFAULT) + PCSH_NOV_RENDER_MAX_STEP;
-        window._pcshNovSkipAnim = true;
-        renderNovedades();
-        window._pcshNovSkipAnim = false;
-      };
-    }
+  pcshNovResumenFiltro(document.getElementById('contadorResultados'), f, mostradas, coinciden, pcshNovFueraDePeriodo(reorganizadas, f, numeros), function () {
+    window._pcshNovRenderMax = (window._pcshNovRenderMax || PCSH_NOV_RENDER_MAX_DEFAULT) + PCSH_NOV_RENDER_MAX_STEP;
+    window._pcshNovSkipAnim = true;
+    renderNovedades();
+    window._pcshNovSkipAnim = false;
+  });
+  var pie = document.getElementById('pcshNovPie');
+  if (!pie) {
+    pie = document.createElement('div');
+    pie.id = 'pcshNovPie';
+    pie.style.cssText = 'display:flex;justify-content:center;margin-top:0.6rem;';
+    var shell = tlHost.parentElement;
+    shell.parentElement.insertBefore(pie, shell.nextSibling);
+  }
+  pie.innerHTML = '';
+  if (mostradas < coinciden) {
+    var masPie = document.createElement('button');
+    masPie.type = 'button';
+    masPie.className = 'btn btn-secondary btn-sm';
+    masPie.textContent = 'Mostrar más (' + (coinciden - mostradas) + ' restantes)';
+    masPie.onclick = document.querySelector('#contadorResultados [data-nov-mas]').onclick;
+    pie.appendChild(masPie);
+  } else if (f.periodo === 'auto' && !f.hayCriterio && novedades.some(function (n) { var m = pcshNovMesDe(n); return m && m < pcshMesCalendarioChile(); })) {
+    var antPie = document.createElement('button');
+    antPie.type = 'button';
+    antPie.className = 'btn btn-secondary btn-sm';
+    antPie.textContent = 'Ver meses anteriores';
+    antPie.onclick = function () {
+      pcshNovSetPeriodo('todo');
+      window._pcshNovRenderMax = mostradas + PCSH_NOV_RENDER_MAX_STEP;
+      window._pcshNovSkipAnim = true;
+      renderNovedades();
+      window._pcshNovSkipAnim = false;
+    };
+    pie.appendChild(antPie);
   }
   updateTurnoUiState();
   if (typeof renderNovedadesDestacadasPanel === 'function') renderNovedadesDestacadasPanel();
@@ -21755,7 +22160,12 @@ function renderNovedades() {
 }
 
 function renderNovedadesGestion() {
+  pcshNovLlenarOpcionesFiltro();
   var f = readFiltrosNovedades();
+  pcshNovPintarEstadoFiltros(f);
+  var notasIdxG = pcshNovNotasPorCor();
+  var sigG = JSON.stringify(f);
+  if (window._pcshNovGSig !== sigG) { window._pcshNovGSig = sigG; window._pcshNovGMax = 180; }
   var tbody = document.querySelector('#tablaNovedadesGestion tbody');
   var cont = document.getElementById('pcshGestionContador');
   if (!tbody) return;
@@ -21771,17 +22181,19 @@ function renderNovedadesGestion() {
     numeros[n.correlativo] = num--;
   });
   var mostradas = 0;
-  var cortadaG = false;
-  var capG = (f && (f.correlativo || f.fechaDesde || (f.texto && String(f.texto).trim()))) ? 500 : 180;
+  var coincidenG = 0;
+  var capG = window._pcshNovGMax || 180;
   reorganizadas.forEach(function (n) {
-    if (n.minimizada && f.tipo !== 'minimizada') return;
+    if (n.minimizada && !(f.tipo === 'minimizada' || f.correlativo || f.numTexto)) return;
     if (n.tipo === 'resumen_diario') return;
     if (!pasaFiltros(n, f, numeros)) return;
-    if (mostradas >= capG) {
-      cortadaG = true;
-      return;
+    if (n.turnoSep) {
+      if (mostradas >= capG) return;
+    } else {
+      coincidenG++;
+      if (mostradas >= capG) return;
+      mostradas++;
     }
-    mostradas++;
     if (n.turnoSep) {
       var tr = document.createElement('tr');
       tr.innerHTML =
@@ -21796,7 +22208,7 @@ function renderNovedadesGestion() {
       };
       return;
     }
-    var nn = notas.filter(function (x) { return x.novedadCorrelativo === n.correlativo; });
+    var nn = notasIdxG[n.correlativo] || [];
     var tr2 = document.createElement('tr');
     if (n.esAdmin) tr2.className = 'novedad-admin';
     var marcaChkG = pcshChecklistMarcaNovedad(n);
@@ -21871,11 +22283,10 @@ function renderNovedadesGestion() {
   if (!mostradas) {
     tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--text-secondary);padding:1.25rem;">No hay registros con los filtros actuales.</td></tr>';
   }
-  if (cont) {
-    cont.textContent = mostradas
-      ? ('Mostrando ' + mostradas + ' fila(s).' + (cortadaG ? ' Use filtros o busque por # para ver anteriores.' : ''))
-      : 'Sin resultados.';
-  }
+  pcshNovResumenFiltro(cont, f, mostradas, coincidenG, pcshNovFueraDePeriodo(reorganizadas.filter(function (n) { return n.tipo !== 'resumen_diario'; }), f, numeros), function () {
+    window._pcshNovGMax = (window._pcshNovGMax || 180) + 180;
+    renderNovedadesGestion();
+  });
 }
 
 function verNota(cor) {
@@ -22857,7 +23268,11 @@ document.getElementById('cerrarTurnoBtn').onclick = function () {
   });
 };
 
+var _pcshFiltroDebounce = null;
 function aplicarFiltros() {
+  clearTimeout(_pcshFiltroDebounce);
+  pcshNovLlenarOpcionesFiltro();
+  syncFiltrosMainToGestion();
   renderNovedades();
   if (esModoAdmin()) renderNovedadesGestion();
   pcshAsegurarNovedadDeFiltroCorrelativo();
@@ -22882,77 +23297,55 @@ function pcshAsegurarNovedadDeFiltroCorrelativo() {
     });
   }, 280);
 }
-['filtroNovedad', 'filtroCorrelativo', 'filtroTipo', 'filtroFechaDesde', 'filtroFechaHasta', 'filtroCategoria'].forEach(function (id) {
-  var el = document.getElementById(id);
-  if (!el) return;
-  el.addEventListener(id === 'filtroNovedad' || id === 'filtroCorrelativo' ? 'input' : 'change', aplicarFiltros);
-});
-document.getElementById('flt-nov-today').onclick = function () {
-  var d = getSantiagoTime();
-  setFiltrosFechaDesdeHasta(ymdSantiagoFromDate(d), ymdSantiagoFromDate(d));
-};
-document.getElementById('flt-nov-week').onclick = function () {
-  var end = getSantiagoTime();
-  var start = new Date(end.getTime());
-  start.setDate(start.getDate() - 6);
-  setFiltrosFechaDesdeHasta(ymdSantiagoFromDate(start), ymdSantiagoFromDate(end));
-};
-document.getElementById('flt-nov-month').onclick = function () {
-  var p = pcshZonedParts(Date.now());
-  var startStr = p.year + '-' + pad(p.month) + '-01T00:00';
-  var start = pcshInstantFromSantiagoDatetimeLocal(startStr, Date.now());
-  var end = new Date();
-  setFiltrosFechaDesdeHasta(ymdSantiagoFromDate(start), ymdSantiagoFromDate(end));
-};
-document.getElementById('flt-nov-clear').onclick = function () {
-  document.getElementById('filtroNovedad').value = '';
-  var fCor = document.getElementById('filtroCorrelativo');
-  if (fCor) fCor.value = '';
-  document.getElementById('filtroFechaDesde').value = '';
-  document.getElementById('filtroFechaHasta').value = '';
-  document.getElementById('filtroCategoria').value = '';
-  document.getElementById('filtroTipo').value = '';
-  var gq = document.getElementById('filtroNovedadGestion');
-  var gcor = document.getElementById('filtroCorrelativoGestion');
-  var gd1 = document.getElementById('filtroFechaDesdeGestion');
-  var gd2 = document.getElementById('filtroFechaHastaGestion');
-  var gc = document.getElementById('filtroCategoriaGestion');
-  var gt = document.getElementById('filtroTipoGestion');
-  if (gq) gq.value = '';
-  if (gcor) gcor.value = '';
-  if (gd1) gd1.value = '';
-  if (gd2) gd2.value = '';
-  if (gc) gc.value = '';
-  if (gt) gt.value = '';
-  aplicarFiltros();
-};
-
-document.getElementById('flt-gestion-today').onclick = function () {
-  var d = getSantiagoTime();
-  setFiltrosFechaDesdeHasta(ymdSantiagoFromDate(d), ymdSantiagoFromDate(d));
-};
-document.getElementById('flt-gestion-week').onclick = function () {
-  var end = getSantiagoTime();
-  var start = new Date(end.getTime());
-  start.setDate(start.getDate() - 6);
-  setFiltrosFechaDesdeHasta(ymdSantiagoFromDate(start), ymdSantiagoFromDate(end));
-};
-document.getElementById('flt-gestion-month').onclick = function () {
-  var p = pcshZonedParts(Date.now());
-  var startStr = p.year + '-' + pad(p.month) + '-01T00:00';
-  var start = pcshInstantFromSantiagoDatetimeLocal(startStr, Date.now());
-  var end = new Date();
-  setFiltrosFechaDesdeHasta(ymdSantiagoFromDate(start), ymdSantiagoFromDate(end));
-};
-document.getElementById('flt-gestion-clear').onclick = function () {
-  document.getElementById('flt-nov-clear').click();
-};
-
-['filtroNovedadGestion', 'filtroCorrelativoGestion', 'filtroFechaDesdeGestion', 'filtroFechaHastaGestion', 'filtroCategoriaGestion', 'filtroTipoGestion'].forEach(function (id) {
-  var el = document.getElementById(id);
-  if (!el) return;
-  el.addEventListener(id === 'filtroNovedadGestion' || id === 'filtroCorrelativoGestion' ? 'input' : 'change', aplicarFiltrosDesdeGestion);
-});
+function pcshNovBindFiltros(suf, pre) {
+  PCSH_FILTROS_NOV.forEach(function (id) {
+    var el = document.getElementById(id + suf);
+    if (!el) return;
+    var texto = id === 'filtroNovedad' || id === 'filtroCorrelativo';
+    var copiar = function () { if (suf) document.getElementById(id).value = el.value; };
+    el.addEventListener(texto ? 'input' : 'change', function () {
+      copiar();
+      var per = document.getElementById('filtroPeriodo');
+      if (id === 'filtroFechaDesde' || id === 'filtroFechaHasta') {
+        var d1 = document.getElementById('filtroFechaDesde').value;
+        var d2 = document.getElementById('filtroFechaHasta').value;
+        per.value = d1 || d2 ? 'rango' : 'todo';
+      } else if (id === 'filtroPeriodo' && per.value === 'rango') {
+        var d1r = document.getElementById('filtroFechaDesde');
+        var d2r = document.getElementById('filtroFechaHasta');
+        if (!d1r.value && !d2r.value) {
+          d1r.value = pcshMesCalendarioChile() + '-01';
+          d2r.value = ymdSantiagoFromDate(new Date());
+        }
+      }
+      if (texto) {
+        clearTimeout(_pcshFiltroDebounce);
+        _pcshFiltroDebounce = setTimeout(aplicarFiltros, 220);
+        return;
+      }
+      aplicarFiltros();
+    });
+    if (texto) el.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { copiar(); aplicarFiltros(); } });
+  });
+  [['today', 'hoy'], ['week', '7d'], ['month', 'mes'], ['prev', 'mes-ant'], ['all', 'todo']].forEach(function (b) {
+    var el = document.getElementById(pre + '-' + b[0]);
+    if (el) el.onclick = function () {
+      var per = document.getElementById('filtroPeriodo');
+      pcshNovSetPeriodo(per && per.value === b[1] ? 'auto' : b[1]);
+    };
+  });
+  document.getElementById(pre + '-clear').onclick = function () {
+    PCSH_FILTROS_NOV.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.value = id === 'filtroPeriodo' ? 'auto' : '';
+    });
+    window._pcshFocusNovCor = 0;
+    aplicarFiltros();
+  };
+}
+pcshNovLlenarOpcionesFiltro();
+pcshNovBindFiltros('', 'flt-nov');
+pcshNovBindFiltros('Gestion', 'flt-gestion');
 
 document.getElementById('pcshCerrarSesionAdmin').onclick = function () {
   localStorage.removeItem('pcsh_admin_session');
@@ -24695,7 +25088,13 @@ function descargarTablaPdf(tableId, title) {
       });
   });
 }
-document.getElementById('descargarVistaGestion').onclick = function () { descargarTablaPdf('tablaNovedadesGestion', 'Gestión - prueba'); };
+document.getElementById('descargarVistaGestion').onclick = function () {
+  var prev = window._pcshNovGMax;
+  window._pcshNovGMax = Math.max(prev || 180, 1000);
+  renderNovedadesGestion();
+  descargarTablaPdf('tablaNovedadesGestion', 'Gestión - prueba');
+  window._pcshNovGMax = prev;
+};
 
 (function seedIfEmpty() {
   setTimeout(function () {
@@ -24745,22 +25144,6 @@ listenNovedades(function (ns) {
   pcshBootCargaLista();
   _pcshNovedadesRecientes = ns || [];
   pcshFusionarNovedadesParaUi();
-  if (!window._pcshNovFiltroMesInit) {
-    window._pcshNovFiltroMesInit = true;
-    var d1 = document.getElementById('filtroFechaDesde');
-    var d2 = document.getElementById('filtroFechaHasta');
-    if (d1 && d2 && !d1.value && !d2.value && typeof pcshZonedParts === 'function') {
-      var pMes = pcshZonedParts(Date.now());
-      var startStr = pMes.year + '-' + pad(pMes.month) + '-01';
-      var endStr = typeof ymdSantiagoFromDate === 'function' ? ymdSantiagoFromDate(new Date()) : (pMes.year + '-' + pad(pMes.month) + '-' + pad(pMes.day));
-      d1.value = startStr;
-      d2.value = endStr;
-      var g1 = document.getElementById('filtroFechaDesdeGestion');
-      var g2 = document.getElementById('filtroFechaHastaGestion');
-      if (g1) g1.value = startStr;
-      if (g2) g2.value = endStr;
-    }
-  }
   pcshProgramarUiNovedades();
   if (typeof pcshBackfillReclamosDesdeNovedades === 'function') pcshBackfillReclamosDesdeNovedades();
 });
@@ -25238,6 +25621,7 @@ async function pcshEncolarCorreoOperativoGestion(job) {
     refId: job.refId || '',
     fase: job.fase || ''
   };
+  if (job.fotoAsistencia) item.fotoAsistencia = String(job.fotoAsistencia);
   await ref.firestore.runTransaction(function (tx) {
     return tx.get(ref).then(function (snap) {
       var data = snap && snap.exists ? snap.data() || {} : {};
@@ -25436,6 +25820,14 @@ async function pcshEnviarCorreoPorGestion(opts) {
     origen: opts.origen || 'conserjeria-operativo'
   };
   if (opts.cc) mailData.cc = opts.cc;
+  if (opts.fotoAsistencia && /^data:image\/jpeg;base64,/.test(String(opts.fotoAsistencia.data || ''))) {
+    mailData.message.attachments = [{
+      filename: 'asistencia-' + String(opts.fotoAsistencia.id || 'foto').replace(/[^A-Za-z0-9_-]/g, '') + '.jpg',
+      content: String(opts.fotoAsistencia.data).split(',')[1],
+      contentType: 'image/jpeg',
+      encoding: 'base64'
+    }];
+  }
   try {
     try {
       var idToken = await pcshIdTokenCorreoGestion();
@@ -25459,6 +25851,7 @@ async function pcshEnviarCorreoPorGestion(opts) {
       refId: opts.refId || '',
       fase: opts.fase || ''
     };
+    if (opts.fotoAsistencia && opts.fotoAsistencia.id) jobCola.fotoAsistencia = String(opts.fotoAsistencia.id);
     var errCola = null;
     for (var intento = 0; intento < 3; intento++) {
       try {
@@ -40710,6 +41103,584 @@ pcshInitModulosOcultos();
     if (fsOk()) iniciar();
     if (st.iniciado || ++arranqueLavN > 80) clearInterval(arranqueLav);
   }, 1500);
+})();
+</script>
+<script>
+/* ---------- Control de Asistencia: marcas de entrada y salida con fotografía y aviso por correo ---------- */
+(function pcshAsistenciaModulo() {
+  var COL_CFG = 'pcsh_asistencia';
+  var COL_PER = 'pcsh_asistencia_personal';
+  var COL_REG = 'pcsh_asistencia_registros';
+  var COL_FOTO = 'pcsh_asistencia_fotos';
+  var ADMIN_BASE = 'edificio.wm815@gmail.com';
+  var MAX_TURNO_MS = 20 * 3600000;
+  var CORREO_TXT = { pendiente: 'Pendiente', enviado: 'Enviado', encolado: 'En cola', sin_correo: 'Sin correo', error: 'Error' };
+
+  var st = {
+    ui: false, iniciado: false, sub: 'marcar',
+    personal: [], correoAdmin: ADMIN_BASE,
+    hoy: [], mesHoy: '', unsubHoy: null,
+    hist: [], mesHist: '', unsubHist: null,
+    tipo: 'entrada', stream: null, foto: null, abriendoCam: false,
+    guardando: false, editando: '', reloj: null, carga: null
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function fsOk() { return window.pcshDbBackend === 'firestore' && typeof db !== 'undefined' && db && typeof db.runTransaction === 'function'; }
+  function esc(s) { return escapeHtml(s == null ? '' : String(s)); }
+  function attr(s) { return pcshEscapeAttr(s); }
+  function esAdmin() { return typeof esModoAdmin === 'function' && esModoAdmin(); }
+  function quien() { try { return conserjeNombreVis(); } catch (e) { return 'Conserjería'; } }
+  function dos(n) { return (n < 10 ? '0' : '') + n; }
+  function partes(ms) {
+    var p = pcshZonedParts(ms);
+    var fecha = p.year + '-' + dos(p.month) + '-' + dos(p.day);
+    return { fecha: fecha, mes: fecha.slice(0, 7), hora: dos(p.hour) + ':' + dos(p.minute), seg: dos(p.second || 0), vis: dos(p.day) + '-' + dos(p.month) + '-' + p.year };
+  }
+  function fechaVis(f) { var p = String(f || '').split('-'); return p.length === 3 ? p[2] + '-' + p[1] + '-' + p[0] : (f || '—'); }
+  function durTxt(min) {
+    min = Math.max(0, Math.round(Number(min) || 0));
+    var h = Math.floor(min / 60), m = min % 60;
+    return h ? h + ' h ' + dos(m) + ' min' : m + ' min';
+  }
+  function tipoTxt(t) { return t === 'salida' ? 'Salida' : 'Entrada'; }
+  function correoValido(c) { return /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(String(c || '').trim()); }
+  function listaCorreos(s) { return String(s || '').split(/[,;]/).map(function (x) { return x.trim(); }).filter(Boolean); }
+  function imgSegura(s) { return /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(String(s || '')) ? s : ''; }
+  function empleado(id) { for (var i = 0; i < st.personal.length; i++) if (st.personal[i].id === id) return st.personal[i]; return null; }
+  function enTurno(p) { return !!p && p.ultimaMarca === 'entrada' && (Date.now() - (Number(p.ultimaMarcaMs) || 0)) < MAX_TURNO_MS; }
+  function aviso(msg) { $('cg-asi-aviso').innerHTML = msg ? '<div class="cg-asi-warn">' + esc(msg) + '</div>' : ''; }
+  function fallo(e, base) { console.warn('[asistencia]', e); showMsg(base + (e && e.message ? ': ' + e.message : '.'), 'error'); }
+
+  /* ---------- Datos ---------- */
+  function leerLista(snap) {
+    var out = [];
+    snap.forEach(function (d) { var x = d.data() || {}; x.id = d.id; out.push(x); });
+    return out;
+  }
+  function escucharMes(mes, cb) {
+    var listo;
+    var p = new Promise(function (r) { listo = r; });
+    var unsub = db.collection(COL_REG).where('mes', '==', mes).onSnapshot(function (snap) {
+      var l = leerLista(snap).filter(function (r) { return r.mes === mes; });
+      l.sort(function (a, b) { return (Number(b.ms) || 0) - (Number(a.ms) || 0); });
+      cb(l);
+      listo();
+    }, function (e) { console.warn('[asistencia] registros', e); aviso('No se pudieron leer las marcas de asistencia.'); listo(); });
+    return { unsub: unsub, listo: p };
+  }
+  function escucharHoy() {
+    var mes = partes(Date.now()).mes;
+    if (st.unsubHoy && st.mesHoy === mes) return Promise.resolve();
+    if (st.unsubHoy) st.unsubHoy();
+    st.mesHoy = mes;
+    var s = escucharMes(mes, function (l) { st.hoy = l; renderHoy(); });
+    st.unsubHoy = s.unsub;
+    return s.listo;
+  }
+  function escucharHist() {
+    var mes = $('cg-asi-f-mes').value || partes(Date.now()).mes;
+    if (st.unsubHist && st.mesHist === mes) { renderHist(); return; }
+    if (st.unsubHist) st.unsubHist();
+    st.mesHist = mes;
+    st.hist = [];
+    $('cg-asi-hist').innerHTML = '<p class="page-desc" style="margin:0">Cargando marcas…</p>';
+    st.unsubHist = escucharMes(mes, function (l) { st.hist = l; renderHist(); }).unsub;
+  }
+  function iniciar() {
+    if (st.iniciado) return st.carga;
+    st.iniciado = true;
+    var per = new Promise(function (ok) {
+      db.collection(COL_PER).onSnapshot(function (snap) {
+        st.personal = leerLista(snap).sort(function (a, b) { return String(a.nombre || '').localeCompare(String(b.nombre || ''), 'es'); });
+        renderPersonal();
+        ok();
+      }, function (e) { console.warn('[asistencia] personal', e); aviso('No se pudo leer la lista de personal.'); ok(); });
+    });
+    db.collection(COL_CFG).doc('config').onSnapshot(function (snap) {
+      var d = snap.exists ? snap.data() || {} : {};
+      st.correoAdmin = d.correoAdmin || ADMIN_BASE;
+      var inp = $('cg-asi-c-admin');
+      if (document.activeElement !== inp) inp.value = st.correoAdmin;
+    }, function (e) { console.warn('[asistencia] config', e); });
+    st.carga = Promise.all([per, escucharHoy()]);
+    return st.carga;
+  }
+
+  /* ---------- Cámara ---------- */
+  function vistaCam(modo, msg) {
+    $('cg-asi-video').hidden = modo !== 'vivo';
+    $('cg-asi-foto').hidden = modo !== 'foto';
+    $('cg-asi-cam-msg').hidden = modo === 'vivo' || modo === 'foto';
+    if (msg) $('cg-asi-cam-msg').querySelector('span').textContent = msg;
+    $('cg-asi-cam-on').hidden = modo === 'vivo' || modo === 'foto';
+    $('cg-asi-capturar').hidden = modo !== 'vivo';
+    $('cg-asi-repetir').hidden = modo !== 'foto';
+    $('cg-asi-archivo-btn').hidden = modo !== 'error';
+  }
+  function apagarCam() {
+    if (st.stream) st.stream.getTracks().forEach(function (t) { t.stop(); });
+    st.stream = null;
+    var v = $('cg-asi-video');
+    if (v) v.srcObject = null;
+    if (!st.foto) vistaCam('off', 'Active la cámara para tomar la fotografía.');
+  }
+  function encenderCam() {
+    if (st.stream || st.abriendoCam) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      vistaCam('error', 'Este navegador no permite usar la cámara en vivo.');
+      return;
+    }
+    st.abriendoCam = true;
+    vistaCam('off', 'Abriendo la cámara…');
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false }).then(function (s) {
+      st.abriendoCam = false;
+      if ($('tabAsistencia').style.display === 'none' || st.sub !== 'marcar') { s.getTracks().forEach(function (t) { t.stop(); }); apagarCam(); return; }
+      st.stream = s;
+      var v = $('cg-asi-video');
+      v.srcObject = s;
+      var pl = v.play();
+      if (pl && pl.catch) pl.catch(function () {});
+      vistaCam('vivo');
+    }).catch(function (e) {
+      st.abriendoCam = false;
+      console.warn('[asistencia] cámara', e);
+      vistaCam('error', e && e.name === 'NotAllowedError'
+        ? 'Permita el acceso a la cámara en el navegador e intente de nuevo.'
+        : 'No se encontró una cámara disponible.');
+    });
+  }
+  function lienzo(src, w, h, max) {
+    var k = Math.min(1, max / Math.max(w, h));
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * k));
+    c.height = Math.max(1, Math.round(h * k));
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    return c;
+  }
+  function usarFoto(src, w, h) {
+    var grande = lienzo(src, w, h, 480);
+    var ctx = grande.getContext('2d');
+    var p = partes(Date.now());
+    var emp = empleado($('cg-asi-emp').value);
+    var alto = Math.round(grande.height * 0.1);
+    ctx.fillStyle = 'rgba(0,0,0,0.6)';
+    ctx.fillRect(0, grande.height - alto, grande.width, alto);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold ' + Math.max(11, Math.round(alto * 0.45)) + 'px Arial, sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.fillText((emp ? emp.nombre + ' · ' : '') + p.vis + ' ' + p.hora + ':' + p.seg, 8, grande.height - alto / 2, grande.width - 16);
+    var q = 0.7, data = grande.toDataURL('image/jpeg', q);
+    while (data.length > 90000 && q > 0.35) { q -= 0.1; data = grande.toDataURL('image/jpeg', q); }
+    st.foto = { data: data, mini: lienzo(src, w, h, 96).toDataURL('image/jpeg', 0.6), ms: Date.now() };
+    $('cg-asi-foto').src = data;
+    apagarCam();
+    vistaCam('foto');
+  }
+  function capturar() {
+    var v = $('cg-asi-video');
+    if (!st.stream || !v.videoWidth) { showMsg('La cámara aún se está iniciando.', 'info'); return; }
+    usarFoto(v, v.videoWidth, v.videoHeight);
+  }
+  function limpiarFoto() {
+    st.foto = null;
+    $('cg-asi-foto').removeAttribute('src');
+    apagarCam();
+  }
+  function desdeArchivo(ev) {
+    var f = ev.target.files && ev.target.files[0];
+    ev.target.value = '';
+    if (!f) return;
+    var url = URL.createObjectURL(f);
+    var img = new Image();
+    img.onload = function () { usarFoto(img, img.naturalWidth, img.naturalHeight); URL.revokeObjectURL(url); };
+    img.onerror = function () { URL.revokeObjectURL(url); showMsg('No se pudo leer la fotografía.', 'error'); };
+    img.src = url;
+  }
+
+  /* ---------- Marca ---------- */
+  function fijarTipo(t) {
+    st.tipo = t === 'salida' ? 'salida' : 'entrada';
+    Array.prototype.forEach.call(document.querySelectorAll('#tabAsistencia [data-asi-tipo]'), function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-asi-tipo') === st.tipo ? 'true' : 'false');
+    });
+    $('cg-asi-guardar').querySelector('.btn-txt').textContent = 'Registrar ' + tipoTxt(st.tipo).toLowerCase();
+  }
+  function pintarEstadoEmp() {
+    var p = empleado($('cg-asi-emp').value);
+    var el = $('cg-asi-estado');
+    if (!p) { el.textContent = ''; return; }
+    if (!p.ultimaMarcaMs) { el.textContent = 'Primera marca de este empleado.'; return; }
+    var u = partes(Number(p.ultimaMarcaMs));
+    el.textContent = (enTurno(p) ? 'En turno. ' : '') + 'Última marca: ' + tipoTxt(p.ultimaMarca) + ' el ' + u.vis + ' a las ' + u.hora + '.';
+  }
+  function alElegirEmp() {
+    var p = empleado($('cg-asi-emp').value);
+    limpiarFoto();
+    fijarTipo(enTurno(p) ? 'salida' : 'entrada');
+    pintarEstadoEmp();
+    if (p) encenderCam();
+  }
+  function registrar(ev) {
+    ev.preventDefault();
+    if (st.guardando) return;
+    if (!fsOk()) { showMsg('El control de asistencia necesita conexión a la nube.', 'error'); return; }
+    var emp = empleado($('cg-asi-emp').value);
+    if (!emp) { showMsg('Seleccione el empleado.', 'warn'); $('cg-asi-emp').focus(); return; }
+    if (!st.foto) { showMsg('Tome la fotografía antes de registrar.', 'warn'); if (!st.stream) encenderCam(); return; }
+    if (Date.now() - st.foto.ms > 5 * 60000) { showMsg('La fotografía venció. Tome una nueva.', 'warn'); limpiarFoto(); encenderCam(); return; }
+    var tipo = st.tipo;
+    var foto = st.foto;
+    var obs = $('cg-asi-obs').value.trim();
+    var ms = Date.now();
+    var t = partes(ms);
+    var refPer = db.collection(COL_PER).doc(emp.id);
+    var refReg = db.collection(COL_REG).doc();
+    var refFoto = db.collection(COL_FOTO).doc(refReg.id);
+    var reg = null;
+    st.guardando = true;
+    $('cg-asi-guardar').disabled = true;
+    db.runTransaction(function (tx) {
+      return tx.get(refPer).then(function (snap) {
+        if (!snap.exists) throw new Error('el empleado ya no existe');
+        var p = snap.data() || {};
+        if (p.activo === false) throw new Error('el empleado está inactivo');
+        var prevMs = Number(p.ultimaMarcaMs) || 0;
+        if (p.ultimaMarca === tipo && ms - prevMs < 2 * 60000) throw new Error('ya se registró esta ' + tipoTxt(tipo).toLowerCase() + ' hace un momento');
+        reg = {
+          personalId: emp.id, nombre: p.nombre || '', cargo: p.cargo || '',
+          tipo: tipo, ms: ms, iso: new Date(ms).toISOString(), fecha: t.fecha, hora: t.hora, mes: t.mes,
+          mini: foto.mini, observacion: obs, registradoPor: quien(),
+          correoAdmin: st.correoAdmin, correoEmpleado: p.correo || '',
+          correoAdminEstado: 'pendiente', correoEmpleadoEstado: p.correo ? 'pendiente' : 'sin_correo',
+          correoIntento: 0
+        };
+        if (tipo === 'salida' && p.ultimaMarca === 'entrada' && ms - prevMs < MAX_TURNO_MS) reg.duracionMin = Math.round((ms - prevMs) / 60000);
+        tx.set(refReg, reg);
+        tx.set(refFoto, { data: foto.data, mes: t.mes, ms: ms });
+        tx.update(refPer, { ultimaMarca: tipo, ultimaMarcaMs: ms, ultimaMarcaId: refReg.id });
+      });
+    }).then(function () {
+      reg.id = refReg.id;
+      showMsg(tipoTxt(tipo) + ' de ' + reg.nombre + ' registrada a las ' + reg.hora + '.', 'success');
+      $('cg-asi-emp').value = '';
+      $('cg-asi-obs').value = '';
+      limpiarFoto();
+      fijarTipo('entrada');
+      pintarEstadoEmp();
+      ArturoCarga.enFondo(enviarCorreos)(reg, foto.data);
+    }).catch(function (e) {
+      fallo(e, 'No se registró la asistencia');
+    }).then(function () {
+      st.guardando = false;
+      $('cg-asi-guardar').disabled = false;
+    });
+  }
+
+  /* ---------- Correo ---------- */
+  function correoMarca(r, destino, fotoData) {
+    var esEmp = destino === 'empleado';
+    var to = esEmp ? r.correoEmpleado : r.correoAdmin;
+    if (!to) return Promise.resolve('sin_correo');
+    var tipo = tipoTxt(r.tipo);
+    var filas = [
+      { k: 'Empleado', v: r.nombre },
+      { k: 'Cargo', v: r.cargo || '—' },
+      { k: 'Marca', v: tipo },
+      { k: 'Fecha', v: fechaVis(r.fecha) },
+      { k: 'Hora', v: r.hora }
+    ];
+    if (r.duracionMin != null) filas.push({ k: 'Tiempo trabajado', v: durTxt(r.duracionMin) });
+    if (r.observacion) filas.push({ k: 'Observación', v: r.observacion });
+    var saludo = esEmp ? 'Estimado/a ' + r.nombre + ':' : 'Estimada Administración:';
+    var mensaje = esEmp
+      ? 'Le confirmamos el registro de su ' + tipo.toLowerCase() + ' en el Control de Asistencia del Edificio WM 815.'
+      : r.nombre + ' registró su ' + tipo.toLowerCase() + ' en el Control de Asistencia del Edificio WM 815.';
+    var cierre = (fotoData ? 'La fotografía del registro se adjunta a este correo. ' : '') +
+      (esEmp ? 'Si no reconoce esta marca, comuníquese con administración.' : 'Puede revisar el historial completo en la app de Gestión.');
+    var fase = destino + (r.correoIntento ? '-r' + r.correoIntento : '');
+    return pcshEnviarCorreoPorGestion({
+      to: to,
+      asunto: 'Asistencia — ' + tipo + ' de ' + r.nombre + ' · ' + fechaVis(r.fecha) + ' ' + r.hora,
+      texto: saludo + '\n\n' + mensaje + '\n\n' + filas.map(function (f) { return f.k + ': ' + f.v; }).join('\n') + '\n\n' + cierre,
+      html: pcshHtmlAvisoOperativo({ tono: r.tipo === 'salida' ? '#2563eb' : '#16a34a', titulo: 'Control de Asistencia · ' + tipo, saludo: saludo, mensaje: mensaje, filas: filas, cierre: cierre }),
+      origen: 'conserjeria-asistencia',
+      refId: r.id,
+      fase: fase,
+      fotoAsistencia: fotoData ? { id: r.id, data: fotoData } : null
+    }).then(function (res) {
+      if (res && res.exito) return res.via === 'mail' ? 'enviado' : 'encolado';
+      return 'error';
+    }).catch(function () { return 'error'; });
+  }
+  function enviarCorreos(r, fotoData) {
+    return Promise.all([correoMarca(r, 'admin', fotoData), correoMarca(r, 'empleado', fotoData)]).then(function (res) {
+      if (res[0] === 'error' || res[1] === 'error') showMsg('La marca quedó guardada, pero un correo no se pudo enviar. Reinténtelo desde el historial.', 'warn');
+      var ref = db.collection(COL_REG).doc(r.id);
+      return db.runTransaction(function (tx) {
+        return tx.get(ref).then(function (s) {
+          if (!s.exists) return;
+          var d = s.data() || {};
+          var fin = function (nuevo, actual) { return nuevo === 'encolado' && actual === 'enviado' ? 'enviado' : nuevo; };
+          tx.update(ref, { correoAdminEstado: fin(res[0], d.correoAdminEstado), correoEmpleadoEstado: fin(res[1], d.correoEmpleadoEstado), correoIntento: r.correoIntento || 0 });
+        });
+      });
+    }).catch(function (e) { console.warn('[asistencia] correo', e); });
+  }
+  function leerFoto(id) {
+    return db.collection(COL_FOTO).doc(id).get().then(function (s) { return s.exists ? imgSegura((s.data() || {}).data) : ''; });
+  }
+  function buscarReg(id) {
+    var l = st.hist.concat(st.hoy);
+    for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i];
+    return null;
+  }
+  function reenviar(id) {
+    var r = buscarReg(id);
+    if (!r) return;
+    var copia = Object.assign({}, r, { correoIntento: (Number(r.correoIntento) || 0) + 1 });
+    var emp = empleado(r.personalId);
+    if (!copia.correoEmpleado && emp && emp.correo) copia.correoEmpleado = emp.correo;
+    return leerFoto(id).then(function (f) {
+      return db.collection(COL_REG).doc(id).update({ correoEmpleado: copia.correoEmpleado || '', correoIntento: copia.correoIntento, correoAdminEstado: 'pendiente', correoEmpleadoEstado: 'pendiente' }).then(function () {
+        return enviarCorreos(copia, f);
+      });
+    }).then(function () { showMsg('Reenvío de correos procesado.', 'info'); }).catch(function (e) { fallo(e, 'No se pudo reenviar'); });
+  }
+
+  /* ---------- Vistas ---------- */
+  function badgeCorreo(est) {
+    var cls = est === 'enviado' || est === 'encolado' ? 'b-ok' : est === 'error' ? 'b-err' : est === 'sin_correo' ? 'b-warn' : '';
+    return '<span class="cg-asi-badge ' + cls + '">' + esc(CORREO_TXT[est] || 'Pendiente') + '</span>';
+  }
+  function tablaRegistros(lista, vacio, conFecha) {
+    if (!lista.length) return '<p class="page-desc" style="margin:0">' + esc(vacio) + '</p>';
+    var admin = esAdmin();
+    return '<table><thead><tr><th>Foto</th>' + (conFecha ? '<th>Fecha</th>' : '') + '<th>Hora</th><th>Empleado</th><th>Marca</th><th>Correo admin</th><th>Correo empleado</th><th>Observación</th>' + (admin ? '<th>Acciones</th>' : '') + '</tr></thead><tbody>' +
+      lista.map(function (r) {
+        var mini = imgSegura(r.mini);
+        var trabado = (r.correoAdminEstado === 'pendiente' || r.correoEmpleadoEstado === 'pendiente') && Date.now() - (Number(r.ms) || 0) > 3 * 60000;
+        var reint = trabado || r.correoAdminEstado === 'error' || r.correoEmpleadoEstado === 'error' || (admin && r.correoEmpleadoEstado === 'sin_correo');
+        return '<tr><td>' + (mini ? '<img class="cg-asi-thumb" src="' + mini + '" alt="Ver foto de ' + attr(r.nombre) + '" data-asi-act="foto" data-id="' + attr(r.id) + '" tabindex="0" role="button">' : '—') + '</td>' +
+          (conFecha ? '<td>' + esc(fechaVis(r.fecha)) + '</td>' : '') +
+          '<td><strong>' + esc(r.hora) + '</strong></td>' +
+          '<td>' + esc(r.nombre) + (r.cargo ? '<span class="cg-asi-sub">' + esc(r.cargo) + '</span>' : '') + '</td>' +
+          '<td><span class="cg-asi-badge ' + (r.tipo === 'salida' ? 'b-info' : 'b-ok') + '">' + tipoTxt(r.tipo) + '</span>' + (r.duracionMin != null ? '<span class="cg-asi-sub">' + esc(durTxt(r.duracionMin)) + '</span>' : '') + '</td>' +
+          '<td>' + badgeCorreo(r.correoAdminEstado) + '</td>' +
+          '<td>' + badgeCorreo(r.correoEmpleadoEstado) + (reint ? ' <button type="button" class="btn btn-secondary btn-sm" data-asi-act="reenviar" data-id="' + attr(r.id) + '" title="Reenviar correos" aria-label="Reenviar correos"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>' : '') + '</td>' +
+          '<td>' + esc(r.observacion || '—') + '</td>' +
+          (admin ? '<td><button type="button" class="btn btn-secondary btn-sm" data-asi-act="borrar" data-id="' + attr(r.id) + '" title="Eliminar marca" aria-label="Eliminar marca"><i class="fa-solid fa-trash" aria-hidden="true"></i></button></td>' : '') +
+          '</tr>';
+      }).join('') + '</tbody></table>';
+  }
+  function renderHoy() {
+    var hoy = partes(Date.now()).fecha;
+    var l = st.hoy.filter(function (r) { return r.fecha === hoy; });
+    var activos = st.personal.filter(function (p) { return p.activo !== false; });
+    var chip = function (v, lbl, c) { return '<div class="cg-stat-chip ' + c + '"><span class="cg-stat-chip-val">' + v + '</span><span class="cg-stat-chip-lbl">' + lbl + '</span></div>'; };
+    $('cg-asi-stats').innerHTML =
+      chip(activos.filter(enTurno).length, 'En turno', 'cg-stat-chip--ok') +
+      chip(l.filter(function (r) { return r.tipo === 'entrada'; }).length, 'Entradas hoy', 'cg-stat-chip--info') +
+      chip(l.filter(function (r) { return r.tipo === 'salida'; }).length, 'Salidas hoy', 'cg-stat-chip--info') +
+      chip(activos.length, 'Personal activo', '');
+    $('cg-asi-hoy').innerHTML = tablaRegistros(l, 'Aún no hay marcas registradas hoy.', false);
+  }
+  function renderHist() {
+    var emp = $('cg-asi-f-emp').value, tipo = $('cg-asi-f-tipo').value;
+    var l = st.hist.filter(function (r) { return (!emp || r.personalId === emp) && (!tipo || r.tipo === tipo); });
+    $('cg-asi-hist-count').textContent = l.length + (l.length === 1 ? ' marca' : ' marcas');
+    $('cg-asi-hist').innerHTML = tablaRegistros(l, 'No hay marcas para este filtro.', true);
+  }
+  function llenarSelect(sel, lista, vacio) {
+    var v = sel.value;
+    sel.innerHTML = '<option value="">' + esc(vacio) + '</option>' + lista.map(function (p) {
+      return '<option value="' + attr(p.id) + '">' + esc(p.nombre + (p.cargo ? ' · ' + p.cargo : '')) + '</option>';
+    }).join('');
+    sel.value = v;
+    if (sel.value !== v) sel.value = '';
+  }
+  function renderPersonal() {
+    var activos = st.personal.filter(function (p) { return p.activo !== false; });
+    llenarSelect($('cg-asi-emp'), activos, 'Seleccione su nombre');
+    llenarSelect($('cg-asi-f-emp'), st.personal, 'Todos');
+    pintarEstadoEmp();
+    if (!activos.length) aviso(esAdmin() ? 'Agregue al personal en la sección Personal para comenzar a registrar asistencia.' : 'Administración aún no ha registrado personal para el control de asistencia.');
+    else aviso('');
+    var nombres = {};
+    st.personal.forEach(function (p) { nombres[String(p.nombre || '').toLowerCase()] = 1; });
+    var sug = (typeof conserjes !== 'undefined' && Array.isArray(conserjes)) ? conserjes : [];
+    $('cg-asi-p-sugeridos').innerHTML = sug.filter(function (n) { return n && !nombres[String(n).toLowerCase()]; }).map(function (n) { return '<option value="' + attr(n) + '"></option>'; }).join('');
+    $('cg-asi-personal').innerHTML = !st.personal.length ? '<p class="page-desc" style="margin:0">Sin personal registrado.</p>' :
+      '<table><thead><tr><th>Nombre</th><th>Cargo</th><th>Correo</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>' +
+      st.personal.map(function (p) {
+        var act = p.activo !== false;
+        return '<tr><td>' + esc(p.nombre) + '</td><td>' + esc(p.cargo || '—') + '</td><td>' + esc(p.correo || '—') + '</td>' +
+          '<td><span class="cg-asi-badge ' + (act ? 'b-ok' : '') + '">' + (act ? 'Activo' : 'Inactivo') + '</span></td>' +
+          '<td><button type="button" class="btn btn-secondary btn-sm" data-asi-act="editar" data-id="' + attr(p.id) + '" title="Editar" aria-label="Editar"><i class="fa-solid fa-pen" aria-hidden="true"></i></button> ' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-asi-act="alternar" data-id="' + attr(p.id) + '" title="' + (act ? 'Desactivar' : 'Activar') + '" aria-label="' + (act ? 'Desactivar' : 'Activar') + '"><i class="fa-solid ' + (act ? 'fa-user-slash' : 'fa-user-check') + '" aria-hidden="true"></i></button></td></tr>';
+      }).join('') + '</tbody></table>';
+    renderHoy();
+  }
+  function verFoto(id) {
+    var r = buscarReg(id);
+    if (!r) return;
+    var visor = $('cg-asi-visor');
+    if (!visor) {
+      visor = document.createElement('div');
+      visor.id = 'cg-asi-visor';
+      visor.className = 'cg-asi-visor';
+      visor.setAttribute('role', 'dialog');
+      visor.setAttribute('aria-modal', 'true');
+      visor.innerHTML = '<figure><img alt="Fotografía de asistencia"><figcaption></figcaption><button type="button" class="btn btn-secondary">Cerrar</button></figure>';
+      visor.addEventListener('click', function (e) { if (e.target === visor || e.target.tagName === 'BUTTON') visor.hidden = true; });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') visor.hidden = true; });
+      document.body.appendChild(visor);
+    }
+    var img = visor.querySelector('img');
+    img.src = imgSegura(r.mini);
+    visor.querySelector('figcaption').textContent = r.nombre + ' · ' + tipoTxt(r.tipo) + ' · ' + fechaVis(r.fecha) + ' ' + r.hora;
+    visor.hidden = false;
+    visor.setAttribute('data-id', id);
+    return leerFoto(id).then(function (f) { if (f && visor.getAttribute('data-id') === id) img.src = f; }).catch(function () {});
+  }
+  function borrarReg(id) {
+    var r = buscarReg(id);
+    if (!r || !esAdmin()) return;
+    showConfirmDialog('¿Eliminar la ' + tipoTxt(r.tipo).toLowerCase() + ' de ' + r.nombre + ' del ' + fechaVis(r.fecha) + ' a las ' + r.hora + '?', function () {
+      var b = db.batch();
+      b.delete(db.collection(COL_REG).doc(id));
+      b.delete(db.collection(COL_FOTO).doc(id));
+      return b.commit().then(function () {
+        var p = empleado(r.personalId);
+        if (!p || p.ultimaMarcaId !== id) return null;
+        return db.collection(COL_REG).where('personalId', '==', r.personalId).get().then(function (snap) {
+          var prev = leerLista(snap).filter(function (x) { return x.personalId === r.personalId && x.id !== id; })
+            .sort(function (a, c) { return (Number(c.ms) || 0) - (Number(a.ms) || 0); })[0];
+          return db.collection(COL_PER).doc(r.personalId).update(prev
+            ? { ultimaMarca: prev.tipo, ultimaMarcaMs: prev.ms, ultimaMarcaId: prev.id }
+            : { ultimaMarca: '', ultimaMarcaMs: 0, ultimaMarcaId: '' });
+        });
+      }).then(function () { showMsg('Marca eliminada.', 'success'); }).catch(function (e) { fallo(e, 'No se pudo eliminar'); });
+    }, 'Eliminar marca', 'Eliminar');
+  }
+
+  /* ---------- Personal ---------- */
+  function editarEmp(id) {
+    var p = id ? empleado(id) : null;
+    st.editando = p ? p.id : '';
+    $('cg-asi-p-titulo').textContent = p ? 'Editar empleado' : 'Agregar empleado';
+    $('cg-asi-p-nombre').value = p ? p.nombre || '' : '';
+    $('cg-asi-p-cargo').value = p ? p.cargo || '' : '';
+    $('cg-asi-p-correo').value = p ? p.correo || '' : '';
+    $('cg-asi-p-cancelar').hidden = !p;
+    if (p) $('cg-asi-p-nombre').focus();
+  }
+  function guardarEmp(ev) {
+    ev.preventDefault();
+    if (!esAdmin()) return;
+    var nombre = $('cg-asi-p-nombre').value.trim().replace(/\s+/g, ' ');
+    var cargo = $('cg-asi-p-cargo').value.trim();
+    var correo = $('cg-asi-p-correo').value.trim();
+    if (!nombre) { showMsg('Ingrese el nombre del empleado.', 'warn'); return; }
+    if (!correoValido(correo)) { showMsg('Ingrese un correo válido para el empleado.', 'warn'); return; }
+    if (st.personal.some(function (p) { return p.id !== st.editando && String(p.nombre || '').toLowerCase() === nombre.toLowerCase(); })) {
+      showMsg('Ya existe un empleado con ese nombre.', 'warn'); return;
+    }
+    var datos = { nombre: nombre, cargo: cargo, correo: correo, actualizadoAt: new Date().toISOString() };
+    var op;
+    if (st.editando) op = db.collection(COL_PER).doc(st.editando).update(datos);
+    else op = db.collection(COL_PER).doc().set(Object.assign({ activo: true, creadoAt: datos.actualizadoAt }, datos));
+    return op.then(function () { editarEmp(''); showMsg('Empleado guardado.', 'success'); }).catch(function (e) { fallo(e, 'No se pudo guardar'); });
+  }
+  function alternarEmp(id) {
+    var p = empleado(id);
+    if (!p || !esAdmin()) return;
+    return db.collection(COL_PER).doc(id).update({ activo: p.activo === false }).catch(function (e) { fallo(e, 'No se pudo actualizar'); });
+  }
+  function guardarCfg(ev) {
+    ev.preventDefault();
+    if (!esAdmin()) return;
+    var l = listaCorreos($('cg-asi-c-admin').value);
+    if (!l.length || !l.every(correoValido)) { showMsg('Ingrese un correo de administración válido.', 'warn'); return; }
+    return db.collection(COL_CFG).doc('config').set({ correoAdmin: l.join(', '), actualizadoAt: new Date().toISOString() }, { merge: true })
+      .then(function () { showMsg('Correo de administración guardado.', 'success'); }).catch(function (e) { fallo(e, 'No se pudo guardar'); });
+  }
+
+  /* ---------- Interfaz ---------- */
+  function mostrarSub(sub) {
+    if (sub === 'personal' && !esAdmin()) sub = 'marcar';
+    st.sub = sub;
+    Array.prototype.forEach.call(document.querySelectorAll('#tabAsistencia [data-asi-sub]'), function (b) {
+      var on = b.getAttribute('data-asi-sub') === sub;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (b.getAttribute('data-asi-sub') === 'personal') b.hidden = !esAdmin();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('#tabAsistencia [data-asi-page]'), function (p) { p.hidden = p.getAttribute('data-asi-page') !== sub; });
+    if (sub !== 'marcar') apagarCam();
+    if (!st.iniciado) return;
+    if (sub === 'hist') escucharHist();
+    if (sub === 'marcar') renderHoy();
+    if (sub === 'personal') { $('cg-asi-c-admin').value = st.correoAdmin; renderPersonal(); }
+  }
+  function tic() {
+    var p = partes(Date.now());
+    $('cg-asi-reloj').innerHTML = esc(p.hora + ':' + p.seg) + '<small>' + esc(p.vis) + '</small>';
+    if (st.iniciado && st.mesHoy !== p.mes) escucharHoy();
+  }
+  function prepararUi() {
+    if (st.ui) return;
+    st.ui = true;
+    var raiz = $('tabAsistencia');
+    $('cg-asi-f-mes').value = partes(Date.now()).mes;
+    raiz.addEventListener('click', function (e) {
+      var s = e.target.closest('[data-asi-sub]');
+      if (s) { mostrarSub(s.getAttribute('data-asi-sub')); return; }
+      var t = e.target.closest('[data-asi-tipo]');
+      if (t) { fijarTipo(t.getAttribute('data-asi-tipo')); return; }
+      var a = e.target.closest('[data-asi-act]');
+      if (!a) return;
+      var id = a.getAttribute('data-id'), act = a.getAttribute('data-asi-act');
+      if (act === 'foto') return verFoto(id);
+      if (act === 'reenviar') return reenviar(id);
+      if (act === 'borrar') borrarReg(id);
+      else if (act === 'editar') editarEmp(id);
+      else if (act === 'alternar') return alternarEmp(id);
+    });
+    raiz.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.cg-asi-thumb')) { e.preventDefault(); verFoto(e.target.getAttribute('data-id')); }
+    });
+    $('cg-asi-emp').addEventListener('change', alElegirEmp);
+    $('cg-asi-form').addEventListener('submit', registrar);
+    $('cg-asi-cam-on').addEventListener('click', encenderCam);
+    $('cg-asi-capturar').addEventListener('click', capturar);
+    $('cg-asi-repetir').addEventListener('click', function () { limpiarFoto(); encenderCam(); });
+    $('cg-asi-archivo-btn').addEventListener('click', function () { $('cg-asi-archivo').click(); });
+    $('cg-asi-archivo').addEventListener('change', desdeArchivo);
+    $('cg-asi-f-mes').addEventListener('change', function () { if (st.iniciado) escucharHist(); });
+    $('cg-asi-f-emp').addEventListener('change', renderHist);
+    $('cg-asi-f-tipo').addEventListener('change', renderHist);
+    $('cg-asi-p-form').addEventListener('submit', guardarEmp);
+    $('cg-asi-p-cancelar').addEventListener('click', function () { editarEmp(''); });
+    $('cg-asi-cfg-form').addEventListener('submit', guardarCfg);
+    document.addEventListener('visibilitychange', function () { if (document.hidden && st.stream) apagarCam(); });
+    fijarTipo('entrada');
+  }
+  window.pcshAsiAbrir = function () {
+    prepararUi();
+    tic();
+    if (!st.reloj) st.reloj = setInterval(tic, 1000);
+    if (!fsOk()) { aviso('El control de asistencia necesita la base de datos en la nube (Firestore).'); return Promise.resolve(); }
+    var carga = iniciar();
+    mostrarSub(st.sub);
+    if (st.personal.length || st.hoy.length) renderPersonal();
+    return carga;
+  };
+  window.pcshAsiCerrar = function () {
+    if (!st.ui) return;
+    apagarCam();
+    if (st.reloj) { clearInterval(st.reloj); st.reloj = null; }
+  };
 })();
 </script>
 <div id="pcshAlarmaOverlay" class="pcsh-alarma-overlay" hidden>
