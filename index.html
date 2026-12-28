@@ -3650,7 +3650,9 @@
     .modulo-carga {
       position: fixed;
       inset: 0;
-      z-index: 12000;
+      z-index: 50000;
+      cursor: wait;
+      touch-action: none;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -3661,6 +3663,12 @@
       animation: miniOverlayIn 0.28s ease both;
     }
     .modulo-carga.is-out { animation: miniOverlayOut 0.28s ease forwards; }
+
+.modulo-carga.is-out { pointer-events: none; }
+.modulo-carga .carga-barra.carga-barra--fija span { left: 0; animation: none; transition: width .25s ease; }
+.modulo-carga .carga-salir { margin-top: 1rem; padding: .45rem .9rem; border-radius: 999px; border: 1px solid rgba(159,224,74,.55); background: rgba(15,23,42,.85); color: #e2e8f0; font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; }
+.modulo-carga .carga-salir[hidden] { display: none; }
+body.carga-bloqueada { overflow: hidden; }
     @keyframes miniOverlayIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes miniOverlayOut { to { opacity: 0; } }
     .modulo-carga-card { width: min(16rem, 88vw); text-align: center; }
@@ -7584,6 +7592,674 @@
 <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore-compat.js"></script>
 <script>
+window.ARTURO_CARGA_CFG = {
+  fondo: ["pcshEnviarCorreoPorGestion", "pcshEncolarCorreoOperativoGestion", "pcshVisAvisarCorreoFase", "pcshVisNotificarCorreccionUnidad", "pcshVisNotificarIngresoParticular", "pcshResumenAsegurarHoy", "pcshArrancarModulosSecundarios", "pcshRenderDashboard", "enviarCorreoBienvenidaSiResidentesNuevos", "pcshRefrescarEstadoBienvenida", "pcshIniciarEscuchaHuellasBienvenida", "pcshCorregirFechaNovedadMultaVisita", "pcshVisRevisarMultasEstacionamientoPendientes"],
+  excluir: '#chatDock, #chatBtn',
+  rechazo: function (err) {
+    if (typeof pcshIsFirestoreInternalAssertion === 'function' && pcshIsFirestoreInternalAssertion(err)) {
+      if (typeof pcshRecoverFirestoreInternalError === 'function') pcshRecoverFirestoreInternalError();
+      return true;
+    }
+    return false;
+  },
+  error: function (m) {
+    var res = document.getElementById('tabResidentes');
+    if (res && res.style.display !== 'none' && res.offsetParent !== null && typeof showNotification === 'function') showNotification('error', m);
+    else if (typeof showMsg === 'function') showMsg(m, 'error');
+  }
+};
+(function () {
+  'use strict';
+  var CFG = window.ARTURO_CARGA_CFG || {};
+  var origThen = Promise.prototype.then;
+  var origAdd = EventTarget.prototype.addEventListener;
+  var origRemove = EventTarget.prototype.removeEventListener;
+  var origTimeout = window.setTimeout;
+  var nativos = {};
+  Object.getOwnPropertyNames(window).forEach(function (k) { nativos[k] = 1; });
+  var fondo = {};
+  (CFG.fondo || []).forEach(function (k) { fondo[k] = 1; });
+
+  var ctx = null;
+  var acciones = [];
+  var gesto = null;
+  var velo = null;
+  var tMostrar = 0;
+  var tOcultar = 0;
+  var tLento = 0;
+  var visible = false;
+  var ultimoTexto = '';
+  var deFondo = new WeakSet();
+  var LIBS = /^(firebase|html2pdf|html2canvas|jsPDF|jspdf|XLSX|ExcelJS|Chart|pdfjsLib|heic2any|define|require|google|gapi|__)/;
+
+  function esPromesa(p) { return !!p && (typeof p === 'object' || typeof p === 'function') && typeof p.then === 'function'; }
+  function correr(acc, fn, self, args) {
+    var prev = ctx;
+    ctx = acc;
+    try { return fn.apply(self, args); } finally { ctx = prev; }
+  }
+
+  function nueva(titulo, sub, manual) {
+    var acc = { n: 0, fin: false, pausa: 0, titulo: titulo || 'Cargando', sub: sub || 'Arturito ordena tus fichas…', vistas: new WeakSet(), manual: !!manual, pct: null, desde: Date.now(), cierre: 0 };
+    acciones.push(acc);
+    return acc;
+  }
+  function retener(acc) { acc.n++; if (acc.cierre) { clearTimeout(acc.cierre); acc.cierre = 0; } pintar(); }
+  function soltar(acc) {
+    acc.n--;
+    if (acc.n <= 0 && !acc.fin && !acc.cierre) {
+      acc.cierre = origTimeout.call(window, function () {
+        acc.cierre = 0;
+        if (acc.n <= 0) terminar(acc);
+      }, 30);
+    }
+  }
+  function terminar(acc) {
+    if (acc.fin) return;
+    acc.fin = true;
+    if (acc.cierre) clearTimeout(acc.cierre);
+    if (acc.limite) clearTimeout(acc.limite);
+    acciones = acciones.filter(function (a) { return a !== acc; });
+    pintar();
+  }
+  function seguir(acc, p, avisar) {
+    if (!acc || acc.fin || !esPromesa(p)) return;
+    if (deFondo.has(p) || acc.vistas.has(p)) return;
+    acc.vistas.add(p);
+    retener(acc);
+    var ok = function () { soltar(acc); };
+    var ko = function (err) {
+      soltar(acc);
+      if (CFG.rechazo && CFG.rechazo(err)) return;
+      if (avisar) {
+        console.error('[carga]', err);
+        if (CFG.error) CFG.error('No se pudo completar la operación. ' + ((err && err.message) || 'Revise la conexión e intente de nuevo.'));
+      }
+    };
+    try {
+      if (p instanceof Promise) origThen.call(p, ok, ko);
+      else correr(null, p.then, p, [ok, ko]);
+    } catch (e) { soltar(acc); }
+  }
+
+  Promise.prototype.then = function (ok, ko) {
+    var acc = ctx;
+    if (!acc || acc.fin) return origThen.apply(this, arguments);
+    if (deFondo.has(this)) {
+      var fb = origThen.apply(this, arguments);
+      deFondo.add(fb);
+      return fb;
+    }
+    retener(acc);
+    var hecho = false;
+    function fin() { if (!hecho) { hecho = true; soltar(acc); } }
+    function paso(cb, v, falla) {
+      try {
+        if (typeof cb !== 'function') { if (falla) throw v; return v; }
+        var out = correr(acc, cb, undefined, [v]);
+        if (esPromesa(out)) seguir(acc, out);
+        return out;
+      } finally { fin(); }
+    }
+    try {
+      return origThen.call(this, function (v) { return paso(ok, v, false); }, function (e) { return paso(ko, e, true); });
+    } catch (err) { fin(); throw err; }
+  };
+
+  ['race', 'any'].forEach(function (m) {
+    var orig = Promise[m];
+    if (typeof orig !== 'function') return;
+    Promise[m] = function () {
+      var acc = ctx;
+      var out = correr(null, orig, this, arguments);
+      if (acc && !acc.fin) seguir(acc, out);
+      return out;
+    };
+  });
+
+  function activas() { return acciones.filter(function (a) { return !a.fin && a.n > 0 && a.pausa <= 0; }); }
+  function bloqueado() { return activas().length > 0; }
+
+  function html(acc) {
+    var barra = acc.pct == null
+      ? '<div class="carga-barra" aria-hidden="true"><span></span></div>'
+      : '<div class="carga-barra carga-barra--fija" aria-hidden="true"><span style="width:' + acc.pct + '%"></span></div>';
+    return '<div class="modulo-carga-card">' +
+      '<div class="mini-carga" aria-hidden="true"><span class="mini-ficha"></span><span class="mini-ficha mini-ficha--2"></span><span class="mini-ficha mini-ficha--3"></span>' +
+      '<div class="mini-arturito"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
+      '<line x1="32" y1="12" x2="32" y2="5" stroke="#5a8501" stroke-width="2.4"/>' +
+      '<circle class="mini-antena" cx="32" cy="4.5" r="3.2" fill="#FFD700"/>' +
+      '<rect x="10" y="14" width="44" height="42" rx="12" fill="#7FBA02"/>' +
+      '<rect x="15" y="20" width="34" height="24" rx="6" fill="#1a1a1a"/>' +
+      '<ellipse class="mini-ojo" cx="26" cy="31" rx="3.1" ry="3.1" fill="#7FBA02"/>' +
+      '<ellipse class="mini-ojo" cx="38" cy="31" rx="3.1" ry="3.1" fill="#7FBA02"/>' +
+      '<path d="M26 39 Q32 44 38 39" stroke="#7FBA02" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
+      '</svg></div></div>' +
+      '<p class="carga-titulo"><span class="carga-titulo-txt"></span><span class="carga-puntos" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>' +
+      '<p class="carga-sub"></p>' + barra +
+      '<button type="button" class="carga-salir" hidden>Seguir en segundo plano</button>' +
+      '</div>';
+  }
+  function texto(acc) {
+    var clave = acc.titulo + '|' + acc.sub + '|' + acc.pct;
+    if (clave === ultimoTexto) return;
+    ultimoTexto = clave;
+    velo.querySelector('.carga-titulo-txt').textContent = String(acc.titulo).replace(/[.…\s]+$/, '');
+    velo.querySelector('.carga-sub').textContent = acc.sub;
+    var b = velo.querySelector('.carga-barra');
+    if (acc.pct == null) { b.classList.remove('carga-barra--fija'); b.firstChild.style.width = ''; }
+    else { b.classList.add('carga-barra--fija'); b.firstChild.style.width = acc.pct + '%'; }
+  }
+  function mostrar() {
+    tMostrar = 0;
+    var lista = activas();
+    if (!lista.length || !document.body) return;
+    if (CFG.suprimir && CFG.suprimir()) { ocultar(); tMostrar = origTimeout.call(window, mostrar, 300); return; }
+    clearTimeout(tOcultar);
+    if (!velo || !velo.parentNode) {
+      velo = document.createElement('div');
+      velo.id = 'cargaBloqueante';
+      velo.className = 'modulo-carga';
+      velo.setAttribute('role', 'alertdialog');
+      velo.setAttribute('aria-modal', 'true');
+      velo.setAttribute('aria-busy', 'true');
+      velo.setAttribute('aria-label', 'Espere, hay un proceso en curso');
+      velo.innerHTML = html(lista[lista.length - 1]);
+      ultimoTexto = '';
+      var salir = velo.querySelector('.carga-salir');
+      salir._ac = true;
+      origAdd.call(salir, 'click', function () { acciones.slice().forEach(terminar); });
+      document.body.appendChild(velo);
+    }
+    velo.classList.remove('is-out');
+    texto(lista[lista.length - 1]);
+    document.body.classList.add('carga-bloqueada');
+    if (!visible) {
+      visible = true;
+      clearTimeout(tLento);
+      tLento = origTimeout.call(window, function () {
+        if (!visible || !velo) return;
+        velo.querySelector('.carga-salir').hidden = false;
+        if (navigator.onLine === false) velo.querySelector('.carga-sub').textContent = 'Sin conexión a internet. Revise la red…';
+      }, 20000);
+    }
+  }
+  function ocultar() {
+    clearTimeout(tMostrar); tMostrar = 0;
+    clearTimeout(tLento);
+    if (!visible) return;
+    visible = false;
+    if (document.body) document.body.classList.remove('carga-bloqueada');
+    if (!velo) return;
+    var v = velo;
+    v.classList.add('is-out');
+    tOcultar = origTimeout.call(window, function () {
+      if (visible) return;
+      if (v.parentNode) v.remove();
+      if (velo === v) velo = null;
+    }, 220);
+  }
+  function pintar() {
+    var lista = activas();
+    if (!lista.length) { ocultar(); return; }
+    var acc = lista[lista.length - 1];
+    if (visible) { if (CFG.suprimir && CFG.suprimir()) { ocultar(); tMostrar = origTimeout.call(window, mostrar, 300); return; } texto(acc); return; }
+    if (acc.manual) { clearTimeout(tMostrar); mostrar(); return; }
+    if (!tMostrar) tMostrar = origTimeout.call(window, mostrar, acc.inmediata ? 60 : 220);
+  }
+
+  function etiqueta(ev) {
+    var t = ev.target && ev.target.nodeType === 1 ? ev.target : null;
+    var el = t && t.closest ? t.closest('button, a, [role="button"], input[type="submit"], input[type="button"]') : null;
+    var s = '';
+    if (t && t.id === 'loginForm') return ['Ingresando', 'Arturito revisa tus credenciales…'];
+    if (ev.type === 'submit' && t) el = ev.submitter || t.querySelector('button[type="submit"], input[type="submit"]');
+    if (el) s = ((el.textContent || '') + ' ' + (el.value || '') + ' ' + (el.getAttribute('title') || '') + ' ' + (el.getAttribute('aria-label') || '') + ' ' + (el.id || '')).toLowerCase();
+    if (t && (t.id === 'confirmYes' || t.classList.contains('confirm-yes'))) {
+      var dlg = t.closest('.modal, [role="dialog"]') || t.parentNode.parentNode;
+      s += ' ' + ((dlg && dlg.textContent) || '').toLowerCase();
+    }
+    if (t && t.closest && t.closest('#modalConfirm')) {
+      var mc = document.getElementById('modalConfirm');
+      s += ' ' + ((mc && mc.textContent) || '').toLowerCase();
+    }
+    if (/elimin|borr|delete|remove/.test(s)) return ['Eliminando', 'Arturito retira la ficha…'];
+    if (/envi|send|reenvi/.test(s)) return ['Enviando', 'Arturito despacha el mensaje…'];
+    if (/descarg|export|generar|previsualiz|imprim/.test(s)) return ['Generando', 'Arturito prepara el documento…'];
+    if (/import|subir|upload/.test(s)) return ['Importando', 'Arturito revisa el archivo…'];
+    if (ev.type === 'submit' || /guard|registr|save|asign|aplic/.test(s)) return ['Guardando', 'Arturito archiva la ficha…'];
+    return ['Cargando', 'Arturito ordena tus fichas…'];
+  }
+
+  function excluido(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return false;
+    return !!t.closest(CFG.excluir || '#chatDock, #chatBtn');
+  }
+  function accionDe(ev) {
+    if (!ev) return null;
+    if (ev._acAcc !== undefined) return ev._acAcc;
+    var acc = null;
+    if (ctx && !ctx.fin) acc = ctx;
+    else if (!excluido(ev) && (ev.isTrusted || (gesto && !gesto.fin) || window.__arturoCargaPrueba)) {
+      if (gesto && !gesto.fin) acc = gesto;
+      else {
+        var e = etiqueta(ev);
+        acc = nueva(e[0], e[1]);
+        acc.inmediata = ev.type === 'submit';
+        acc.origen = ev.type;
+        gesto = acc;
+        var g = acc;
+        origTimeout.call(window, function () {
+          if (gesto === g) gesto = null;
+          if (g.n <= 0 && !g.cierre) terminar(g);
+        }, 0);
+      }
+      if (ev.type === 'submit' && !acc.manual) { acc.inmediata = true; var e2 = etiqueta(ev); acc.titulo = e2[0]; acc.sub = e2[1]; }
+    }
+    try { ev._acAcc = acc; } catch (x) {}
+    return acc;
+  }
+
+  var TIPOS = { click: 1, submit: 1, change: 1, keydown: 1, keypress: 1 };
+  function rastreable(ev) {
+    if (!ev || !TIPOS[ev.type]) return false;
+    if (ev.type === 'keydown' || ev.type === 'keypress') return ev.key === 'Enter' || (ev.key === ' ' && ev.target && ev.target.getAttribute && ev.target.getAttribute('role') === 'button');
+    if (ev.type === 'change') {
+      var t = ev.target;
+      if (!t || t.nodeType !== 1) return false;
+      var tipo = (t.type || '').toLowerCase();
+      return t.tagName === 'SELECT' || tipo === 'file' || tipo === 'checkbox' || tipo === 'radio' || tipo === 'date' || tipo === 'month' || tipo === 'number';
+    }
+    return true;
+  }
+  function invocar(fn, self, args) {
+    var ev = args[0];
+    if (!rastreable(ev)) return fn.apply(self, args);
+    var acc = accionDe(ev);
+    if (!acc || acc.fin) return fn.apply(self, args);
+    var r = correr(acc, fn, self, args);
+    if (esPromesa(r)) seguir(acc, r, true);
+    return r;
+  }
+  var oyentes = new WeakMap();
+  function envolverOyente(fn) {
+    var w = oyentes.get(fn);
+    if (!w) {
+      w = function () { return invocar(fn, this, arguments); };
+      w._ac = true;
+      oyentes.set(fn, w);
+    }
+    return w;
+  }
+  EventTarget.prototype.addEventListener = function (tipo, fn, opts) {
+    if (TIPOS[tipo] && typeof fn === 'function' && !fn._ac && (this instanceof Node || this === window)) {
+      return origAdd.call(this, tipo, envolverOyente(fn), opts);
+    }
+    return origAdd.call(this, tipo, fn, opts);
+  };
+  EventTarget.prototype.removeEventListener = function (tipo, fn, opts) {
+    if (TIPOS[tipo] && typeof fn === 'function' && oyentes.has(fn) && (this instanceof Node || this === window)) {
+      origRemove.call(this, tipo, oyentes.get(fn), opts);
+    }
+    return origRemove.call(this, tipo, fn, opts);
+  };
+
+  var props = {};
+  Object.keys(TIPOS).forEach(function (tipo) {
+    var nombre = 'on' + tipo;
+    var proto = HTMLElement.prototype;
+    while (proto && !Object.getOwnPropertyDescriptor(proto, nombre)) proto = Object.getPrototypeOf(proto);
+    if (!proto) return;
+    var d = Object.getOwnPropertyDescriptor(proto, nombre);
+    if (!d || !d.set) return;
+    props[tipo] = d;
+    Object.defineProperty(proto, nombre, {
+      configurable: true, enumerable: d.enumerable,
+      get: function () { var f = d.get.call(this); return f && f._orig ? f._orig : f; },
+      set: function (f) { d.set.call(this, typeof f === 'function' && !f._ac ? envolverProp(f) : f); }
+    });
+  });
+  function envolverProp(f) {
+    var w = function () { return invocar(f, this, arguments); };
+    w._ac = true; w._orig = f;
+    return w;
+  }
+
+  function captura(ev) {
+    var t = ev.target;
+    if (t && t._ac) return;
+    if ((ev.isTrusted || window.__arturoCargaPrueba) && bloqueado() && !ctx && !(CFG.suprimir && CFG.suprimir())) {
+      var mismo = gesto && !gesto.fin && (ev.type === 'submit' || ev.type === 'change' || ev.type === 'keypress' || (ev.type === 'click' && (gesto.origen === 'keydown' || gesto.origen === 'keypress')));
+      if (!mismo) {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        return;
+      }
+    }
+    if (!rastreable(ev)) return;
+    envolverGlobales();
+    var d = props[ev.type];
+    if (!d || !ev.composedPath) return;
+    var ruta = ev.composedPath();
+    for (var i = 0; i < ruta.length; i++) {
+      var n = ruta[i];
+      if (!n || !n.hasAttribute || !n.hasAttribute('on' + ev.type)) continue;
+      var h = d.get.call(n);
+      if (typeof h === 'function' && !h._ac) d.set.call(n, envolverProp(h));
+    }
+  }
+  Object.keys(TIPOS).forEach(function (tipo) { origAdd.call(window, tipo, captura, true); });
+  ['pointerdown', 'mousedown', 'touchstart', 'dblclick'].forEach(function (tipo) {
+    origAdd.call(window, tipo, function (ev) {
+      if (ev.target && ev.target._ac) return;
+      if (bloqueado() && !ctx && ev.isTrusted && !(CFG.suprimir && CFG.suprimir())) { ev.stopImmediatePropagation(); if (ev.cancelable) ev.preventDefault(); }
+    }, { capture: true, passive: false });
+  });
+
+  var ultimoScan = 0;
+  function esFondo(k) { return !!fondo[k] || /^(pcshChat|iniciarChat|setChatOpen)/.test(k); }
+  function envolverGlobal(k, fn) {
+    var w;
+    if (esFondo(k)) {
+      w = function () {
+        if (new.target) return Reflect.construct(fn, arguments, new.target === w ? fn : new.target);
+        var r = correr(null, fn, this, arguments);
+        if (esPromesa(r)) deFondo.add(r);
+        return r;
+      };
+    } else {
+      w = function () {
+        if (new.target) return Reflect.construct(fn, arguments, new.target === w ? fn : new.target);
+        var acc = ctx;
+        var r = fn.apply(this, arguments);
+        if (acc && !acc.fin && esPromesa(r)) seguir(acc, r);
+        return r;
+      };
+    }
+    if (fn.prototype) w.prototype = fn.prototype;
+    try { Object.defineProperty(w, 'name', { value: fn.name }); } catch (eN) {}
+    try {
+      Object.getOwnPropertyNames(fn).forEach(function (p) {
+        if (p === 'length' || p === 'name' || p === 'prototype' || p === 'arguments' || p === 'caller') return;
+        Object.defineProperty(w, p, { configurable: true, enumerable: true, get: function () { return fn[p]; }, set: function (v) { fn[p] = v; } });
+      });
+    } catch (e) {}
+    w._acG = true;
+    w._orig = fn;
+    w.toString = function () { return fn.toString(); };
+    return w;
+  }
+  function envolverGlobales(forzar) {
+    var ahora = Date.now();
+    if (!forzar && ahora - ultimoScan < 1500) return;
+    ultimoScan = ahora;
+    var claves = Object.getOwnPropertyNames(window);
+    for (var i = 0; i < claves.length; i++) {
+      var k = claves[i];
+      if (nativos[k] || LIBS.test(k)) continue;
+      var desc = Object.getOwnPropertyDescriptor(window, k);
+      if (!desc || !desc.writable || typeof desc.value !== 'function') continue;
+      var fn = desc.value;
+      if (fn._acG || fn._acNo) continue;
+      var src = '';
+      try { src = Function.prototype.toString.call(fn); } catch (e) {}
+      var asinc = fn.constructor && fn.constructor.name === 'AsyncFunction';
+      if (!esFondo(k) && !asinc && !(/return/.test(src) && /\.then\(|Promise|return\s+[\w$.]+\(/.test(src))) { try { fn._acNo = true; } catch (e2) {} continue; }
+      if (/^class\s/.test(src) || /\[native code\]/.test(src)) { try { fn._acNo = true; } catch (e3) {} continue; }
+      try { window[k] = envolverGlobal(k, fn); } catch (e4) {}
+    }
+  }
+
+  function parcharMetodo(obj, nombre) {
+    var p = obj;
+    while (p && !Object.prototype.hasOwnProperty.call(p, nombre)) p = Object.getPrototypeOf(p);
+    if (!p || typeof p[nombre] !== 'function' || p[nombre]._acM) return;
+    var orig = p[nombre];
+    var w = function () {
+      var acc = ctx;
+      var r = correr(null, orig, this, arguments);
+      if (acc && !acc.fin && esPromesa(r)) {
+        if (!acc.manual && !acc.fija && acc.titulo === 'Cargando' && /^(set|update|add|commit|put|putString)$/.test(nombre)) {
+          acc.titulo = 'Guardando'; acc.sub = 'Arturito archiva la ficha…';
+        } else if (!acc.manual && !acc.fija && acc.titulo === 'Cargando' && nombre === 'delete') {
+          acc.titulo = 'Eliminando'; acc.sub = 'Arturito retira la ficha…';
+        }
+        seguir(acc, r);
+      }
+      return r;
+    };
+    w._acM = true;
+    p[nombre] = w;
+  }
+  function silenciar(obj, nombre) {
+    var p = obj;
+    while (p && !Object.prototype.hasOwnProperty.call(p, nombre)) p = Object.getPrototypeOf(p);
+    if (!p || typeof p[nombre] !== 'function' || p[nombre]._acM) return;
+    var orig = p[nombre];
+    var w = function () { return correr(null, orig, this, arguments); };
+    w._acM = true;
+    p[nombre] = w;
+  }
+  function parcharFirebase() {
+    var fb = window.firebase;
+    if (!fb) return;
+    try {
+      var fs = fb.firestore;
+      if (fs && fs.DocumentReference) {
+        ['get', 'set', 'update', 'delete'].forEach(function (m) { parcharMetodo(fs.DocumentReference.prototype, m); });
+        silenciar(fs.DocumentReference.prototype, 'onSnapshot');
+      }
+      if (fs && fs.Query) { parcharMetodo(fs.Query.prototype, 'get'); silenciar(fs.Query.prototype, 'onSnapshot'); }
+      if (fs && fs.CollectionReference) parcharMetodo(fs.CollectionReference.prototype, 'add');
+      if (fs && fs.WriteBatch) parcharMetodo(fs.WriteBatch.prototype, 'commit');
+      if (fs && fs.Firestore) parcharMetodo(fs.Firestore.prototype, 'runTransaction');
+      var st = fb.storage;
+      if (st && st.Reference) ['put', 'putString', 'getDownloadURL', 'delete', 'getMetadata'].forEach(function (m) { parcharMetodo(st.Reference.prototype, m); });
+      var au = fb.auth;
+      if (au && au.Auth) ['signInWithEmailAndPassword', 'signOut', 'sendPasswordResetEmail', 'signInAnonymously'].forEach(function (m) { parcharMetodo(au.Auth.prototype, m); });
+    } catch (e) { console.warn('[carga] firebase', e); }
+  }
+  if (window.fetch) {
+    var origFetch = window.fetch;
+    window.fetch = function () {
+      var acc = ctx;
+      var r = correr(null, origFetch, this, arguments);
+      if (acc && !acc.fin && esPromesa(r)) seguir(acc, r);
+      return r;
+    };
+  }
+  function propagarCarga(proto, metodos, eventos) {
+    if (!proto) return;
+    metodos.forEach(function (m) {
+      var orig = proto[m];
+      if (typeof orig !== 'function') return;
+      proto[m] = function () {
+        var acc = ctx;
+        if (acc && !acc.fin) {
+          var self = this;
+          retener(acc);
+          eventos.forEach(function (e) {
+            var cb = self[e];
+            if (typeof cb === 'function' && !cb._ac) {
+              var w = function () {
+                var r = correr(acc, cb, this, arguments);
+                if (esPromesa(r)) seguir(acc, r);
+                return r;
+              };
+              w._ac = true;
+              self[e] = w;
+            }
+          });
+          var listo = false;
+          var fin = function () { if (!listo) { listo = true; soltar(acc); } };
+          origAdd.call(self, 'loadend', fin);
+          origAdd.call(self, 'load', function () { origTimeout.call(window, fin, 0); });
+          origAdd.call(self, 'error', function () { origTimeout.call(window, fin, 0); });
+        }
+        return orig.apply(this, arguments);
+      };
+    });
+  }
+  if (window.FileReader) propagarCarga(FileReader.prototype, ['readAsText', 'readAsDataURL', 'readAsArrayBuffer', 'readAsBinaryString'], ['onload', 'onloadend', 'onerror']);
+  if (window.HTMLImageElement) {
+    var dsrc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+    if (dsrc && dsrc.set) Object.defineProperty(HTMLImageElement.prototype, 'src', {
+      configurable: true, enumerable: dsrc.enumerable, get: dsrc.get,
+      set: function (v) {
+        var acc = ctx;
+        var cb = this.onload;
+        if (acc && !acc.fin && typeof cb === 'function' && !cb._ac) {
+          var w = function () { var r = correr(acc, cb, this, arguments); if (esPromesa(r)) seguir(acc, r); return r; };
+          w._ac = true;
+          this.onload = w;
+          retener(acc);
+          var listo = false;
+          var fin = function () { if (!listo) { listo = true; soltar(acc); } };
+          origAdd.call(this, 'load', function () { origTimeout.call(window, fin, 0); });
+          origAdd.call(this, 'error', function () { origTimeout.call(window, fin, 0); });
+          origTimeout.call(window, fin, 15000);
+        }
+        dsrc.set.call(this, v);
+      }
+    });
+  }
+
+  function iniciar(sub, titulo) {
+    var acc = ctx && !ctx.fin ? ctx : null;
+    var cerrado = false;
+    if (acc) {
+      var previo = acc;
+      previo.titulo = titulo || tituloDe(sub) || previo.titulo;
+      previo.sub = sub || previo.sub;
+      previo.manual = true;
+      retener(previo);
+      return function () { if (cerrado) return; cerrado = true; soltar(previo); };
+    }
+    acc = nueva(titulo || tituloDe(sub) || 'Cargando', sub, true);
+    retener(acc);
+    return function () { if (cerrado) return; cerrado = true; terminar(acc); };
+  }
+  function tituloDe(sub) {
+    var m = /^(Enviando|Guardando|Actualizando|Eliminando|Cargando|Generando)/.exec(String(sub || ''));
+    return m ? m[1] : '';
+  }
+  function esperar(promesas, titulo, sub, limite) {
+    var lista = (promesas || []).filter(esPromesa);
+    if (!lista.length) return;
+    var acc = ctx && !ctx.fin ? ctx : nueva(titulo, sub);
+    if (titulo) acc.titulo = titulo;
+    if (sub) acc.sub = sub;
+    acc.fija = true;
+    lista.forEach(function (p) { seguir(acc, p); });
+    if (acc.n <= 0) { terminar(acc); return; }
+    if (limite && !acc.limite) {
+      acc.limite = origTimeout.call(window, function () {
+        if (acc.fin) return;
+        terminar(acc);
+        if (CFG.error) CFG.error('La carga está tardando más de lo normal. Revise la conexión y vuelva a abrir el módulo si faltan datos.');
+      }, limite);
+    }
+    pintar();
+  }
+  function pausar() {
+    var lista = acciones.filter(function (a) { return !a.fin; });
+    lista.forEach(function (a) { a.pausa++; });
+    pintar();
+    var hecho = false;
+    return function () { if (hecho) return; hecho = true; lista.forEach(function (a) { a.pausa--; }); pintar(); };
+  }
+  function esperarUsuario(p) {
+    var fin = pausar();
+    origThen.call(Promise.resolve(p), fin, fin);
+    return p;
+  }
+  function diferir(fn, ms) {
+    var acc = ctx && !ctx.fin ? ctx : null;
+    if (!acc) return origTimeout.call(window, fn, ms);
+    var cb = ligar(fn);
+    var id = origTimeout.call(window, function () { delete diferidos[id]; cb(); }, ms);
+    diferidos[id] = cb;
+    return id;
+  }
+  var diferidos = {};
+  function cancelarDiferido(id) {
+    clearTimeout(id);
+    var cb = diferidos[id];
+    if (cb) { delete diferidos[id]; cb.liberar(); }
+  }
+  function ligar(cb) {
+    var acc = ctx;
+    if (!acc || acc.fin || typeof cb !== 'function') return cb;
+    retener(acc);
+    var hecho = false;
+    var w = function () {
+      try { var r = correr(acc, cb, this, arguments); if (esPromesa(r)) seguir(acc, r); return r; }
+      finally { w.liberar(); }
+    };
+    w.liberar = function () { if (!hecho) { hecho = true; soltar(acc); } };
+    return w;
+  }
+  var prog = null;
+  function cerrarProgreso() {
+    if (!prog) return;
+    var p = prog;
+    prog = null;
+    p.acc.pct = null;
+    if (p.propia) terminar(p.acc); else pintar();
+  }
+  function progreso(titulo, sub) {
+    var acc = ctx && !ctx.fin ? ctx : activas().slice(-1)[0];
+    var propia = false;
+    if (prog && prog.acc === acc && !acc.fin) propia = prog.propia;
+    else {
+      cerrarProgreso();
+      if (!acc) { acc = nueva(titulo, sub, true); retener(acc); propia = true; }
+    }
+    prog = { acc: acc, propia: propia };
+    acc.titulo = titulo || acc.titulo;
+    acc.sub = sub || 'Arturito está trabajando en ello…';
+    acc.pct = null;
+    acc.manual = true;
+    pintar();
+    var mio = prog;
+    return {
+      actualizar: function (pct, msg) { if (prog !== mio) return; acc.pct = Math.max(0, Math.min(100, pct)); if (msg) acc.sub = msg; pintar(); },
+      cerrar: function () { if (prog === mio) cerrarProgreso(); }
+    };
+  }
+  function seguirActual(p) {
+    if (ctx && !ctx.fin) seguir(ctx, p);
+    return p;
+  }
+  function enFondo(fn) {
+    return function () {
+      var r = correr(null, fn, this, arguments);
+      if (esPromesa(r)) deFondo.add(r);
+      return r;
+    };
+  }
+  function rastrear(fn) {
+    return function () {
+      var acc = ctx;
+      var r = fn.apply(this, arguments);
+      if (acc && !acc.fin && esPromesa(r)) seguir(acc, r);
+      return r;
+    };
+  }
+
+  window.ArturoCarga = {
+    iniciar: iniciar, esperar: esperar, esperarUsuario: esperarUsuario, pausar: pausar, ligar: ligar, progreso: progreso,
+    cerrarProgreso: cerrarProgreso, seguir: seguirActual, enFondo: enFondo, rastrear: rastrear, diferir: diferir, cancelarDiferido: cancelarDiferido,
+    ocupado: bloqueado, parcharFirebase: parcharFirebase, parcharMetodo: parcharMetodo, silenciar: silenciar,
+    envolverGlobales: function () { envolverGlobales(true); },
+    _acciones: function () { return acciones; }
+  };
+  origAdd.call(document, 'DOMContentLoaded', function () { parcharFirebase(); envolverGlobales(true); });
+  origAdd.call(window, 'load', function () { parcharFirebase(); envolverGlobales(true); });
+})();
+</script>
+<script>
 /** Firestore (nube) o LocalKvStore (localStorage) según window.__PCSH_FIREBASE_CONFIG__. */
 var db;
 
@@ -7844,11 +8520,11 @@ function pcshPushMirrorSettingsToCloud() {
     _pcshMirrorPushQueued = true;
     return;
   }
-  clearTimeout(_pcshSettingsPushTimer);
-  _pcshSettingsPushTimer = setTimeout(function () {
+  ArturoCarga.cancelarDiferido(_pcshSettingsPushTimer);
+  _pcshSettingsPushTimer = ArturoCarga.diferir(function () {
     try {
       var ref = db.collection('pcsh_settings').doc('global');
-      ref
+      return ref
         .get()
         .then(function (snap) {
           var cloudM = snap.exists && snap.data() ? snap.data().mirror : null;
@@ -11556,7 +12232,7 @@ function pcshVisTrafficAlertsTick() {
       pcshVisPuedeAutogenerarNovedadMulta(v) &&
       typeof pcshVisAsegurarNovedadMultaEstacionamiento === 'function'
     ) {
-      pcshVisAsegurarNovedadMultaEstacionamiento(v);
+      ArturoCarga.enFondo(pcshVisAsegurarNovedadMultaEstacionamiento)(v);
     }
   }
   for (id in snap) {
@@ -15332,11 +16008,11 @@ function showConfirmDialog(message, onConfirm, title, btnText, onCancel) {
   }
   function ok() {
     close();
-    if (typeof onConfirm === 'function') onConfirm();
+    if (typeof onConfirm === 'function') return onConfirm();
   }
   function no() {
     close();
-    if (typeof onCancel === 'function') onCancel();
+    if (typeof onCancel === 'function') return onCancel();
   }
   document.getElementById('confirmYes').addEventListener('click', ok, { once: true });
   document.getElementById('confirmNo').addEventListener('click', no, { once: true });
@@ -15367,11 +16043,11 @@ function showPromptDialog(message, defaultValue, onResult, title) {
   }
   function ok() {
     close();
-    onResult(ta.value);
+    return onResult(ta.value);
   }
   function cancel() {
     close();
-    onResult(null);
+    return onResult(null);
   }
   function onKey(ev) {
     if (ev.key === 'Escape') {
@@ -17063,51 +17739,10 @@ function pcshApplyModulePageTitle(faIconClass, titleText) {
   }
 }
 
-function pcshCargaMiniHtml(textos) {
+function pcshCargaMiniSiTarda(clave, promesas, textos) {
   var titulo = (textos && textos.titulo) || 'Cargando';
   var sub = (textos && textos.sub) || 'Arturito ordena tus fichas…';
-  return '<div class="mini-carga" aria-hidden="true">' +
-    '<span class="mini-ficha"></span>' +
-    '<span class="mini-ficha mini-ficha--2"></span>' +
-    '<span class="mini-ficha mini-ficha--3"></span>' +
-    '<div class="mini-arturito"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
-      '<line x1="32" y1="12" x2="32" y2="5" stroke="#5a8501" stroke-width="2.4"/>' +
-      '<circle class="mini-antena" cx="32" cy="4.5" r="3.2" fill="#FFD700"/>' +
-      '<rect x="10" y="14" width="44" height="42" rx="12" fill="#7FBA02"/>' +
-      '<rect x="15" y="20" width="34" height="24" rx="6" fill="#1a1a1a"/>' +
-      '<ellipse class="mini-ojo" cx="26" cy="31" rx="3.1" ry="3.1" fill="#7FBA02"/>' +
-      '<ellipse class="mini-ojo" cx="38" cy="31" rx="3.1" ry="3.1" fill="#7FBA02"/>' +
-      '<path d="M26 39 Q32 44 38 39" stroke="#7FBA02" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-    '</svg></div></div>' +
-    '<p class="carga-titulo">' + titulo + '<span class="carga-puntos" aria-hidden="true"><i>.</i><i>.</i><i>.</i></span></p>' +
-    '<p class="carga-sub">' + sub + '</p>' +
-    '<div class="carga-barra" aria-hidden="true"><span></span></div>';
-}
-
-function pcshCargaMiniSiTarda(clave, promesas, textos) {
-  var lista = (promesas || []).filter(function (p) { return p && typeof p.then === 'function'; });
-  if (!lista.length) return;
-  var token = (window._pcshCargaToken || 0) + 1;
-  window._pcshCargaToken = token;
-  document.querySelectorAll('.modulo-carga').forEach(function (n) { n.remove(); });
-  var timer = setTimeout(function () {
-    if (window._pcshCargaToken !== token) return;
-    var velo = document.createElement('div');
-    velo.className = 'modulo-carga';
-    velo.setAttribute('data-carga', clave || '');
-    velo.setAttribute('role', 'status');
-    velo.setAttribute('aria-live', 'polite');
-    velo.innerHTML = '<div class="modulo-carga-card">' + pcshCargaMiniHtml(textos) + '</div>';
-    document.body.appendChild(velo);
-  }, 380);
-  Promise.all(lista.map(function (p) { return Promise.resolve(p).catch(function () {}); })).then(function () {
-    clearTimeout(timer);
-    if (window._pcshCargaToken !== token) return;
-    var velo = document.querySelector('.modulo-carga');
-    if (!velo) return;
-    velo.classList.add('is-out');
-    setTimeout(function () { if (velo.parentNode) velo.remove(); }, 280);
-  });
+  ArturoCarga.esperar(promesas, titulo, sub, clave === 'guardar-unidad' ? 0 : 45000);
 }
 
 var PCSH_SIDEBAR_COLLAPSE_LS = 'pcsh_sidebar_collapsed_v1';
@@ -20148,7 +20783,7 @@ function pcshResumenBindUi() {
   }
   if (inp) {
     inp.addEventListener('change', function () {
-      cargarFecha(inp.value, false);
+      return cargarFecha(inp.value, false);
     });
   }
   if (btnG) btnG.addEventListener('click', function () { cargarFecha((inp && inp.value) || pcshResumenHoyYmd(), false).then(function () {
@@ -23930,6 +24565,7 @@ function pcshLoadHtml2pdf(callback) {
     callback();
     return;
   }
+  callback = ArturoCarga.ligar(callback);
   if (__pcshHtml2pdfLoadCallbacks) {
     __pcshHtml2pdfLoadCallbacks.push(callback);
     return;
@@ -23949,6 +24585,7 @@ function pcshLoadHtml2pdf(callback) {
     }
   };
   s.onerror = function () {
+    (__pcshHtml2pdfLoadCallbacks || []).forEach(function (cb) { if (cb && cb.liberar) cb.liberar(); });
     __pcshHtml2pdfLoadCallbacks = null;
     showMsg('No se pudo cargar la librería PDF (compruebe la conexión).', 'error');
   };
@@ -23956,6 +24593,7 @@ function pcshLoadHtml2pdf(callback) {
 }
 
 function pcshLoadCdnScript(src, isReady, onDone) {
+  if (typeof onDone === 'function' && !(typeof isReady === 'function' && isReady())) onDone = ArturoCarga.ligar(onDone);
   if (typeof isReady === 'function' && isReady()) {
     if (typeof onDone === 'function') onDone();
     return;
@@ -24041,7 +24679,7 @@ function descargarTablaPdf(tableId, title) {
       h2c.useCORS = false;
       h2c.allowTaint = true;
     }
-    html2pdf()
+    return html2pdf()
       .set({ margin: 10, filename: 'prueba-conserjeria.pdf', html2canvas: h2c, jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' } })
       .from(w)
       .save()
@@ -24842,6 +25480,10 @@ async function pcshEnviarCorreoPorGestion(opts) {
   }
 }
 function pcshEncEnviarAvisoAutomatico(e, kind, reenvio) {
+  if (!reenvio) return ArturoCarga.enFondo(pcshEncEnviarAvisoAutomaticoInterno)(e, kind, reenvio);
+  return pcshEncEnviarAvisoAutomaticoInterno(e, kind, reenvio);
+}
+function pcshEncEnviarAvisoAutomaticoInterno(e, kind, reenvio) {
   if (!e || !e.id) return;
   var inf = pcshEncEmailsForNotify(e);
   var mail = String((inf && inf.email) || '').trim();
@@ -31246,7 +31888,7 @@ pcshInitModulosOcultos();
                 if (password === ADMIN_PASSWORD) {
                     modal.remove();
                     showNotification('success', '✅ Autorización exitosa');
-                    callback();
+                    return callback();
                 } else {
                     showNotification('error', '❌ Clave de administrador incorrecta');
                     passwordInput.value = '';
@@ -31300,7 +31942,7 @@ pcshInitModulosOcultos();
 
             modal.querySelector('.confirm-yes').onclick = () => {
                 modal.remove();
-                onConfirm();
+                return onConfirm();
             };
 
             modal.querySelector('.confirm-no').onclick = () => {
@@ -32496,7 +33138,7 @@ pcshInitModulosOcultos();
 
 
         function pcshConfirmarBienvenida(mensajeHtml, titulo) {
-            return new Promise(function (resolve) {
+            return ArturoCarga.esperarUsuario(new Promise(function (resolve) {
                 var modal = document.createElement('div');
                 modal.className = 'modal pcsh-vlcom-body-modal';
                 modal.innerHTML =
@@ -32518,7 +33160,7 @@ pcshInitModulosOcultos();
                 modal.querySelector('.confirm-yes').onclick = function () { finish(true); };
                 modal.querySelector('.confirm-no').onclick = function () { finish(false); };
                 modal.onclick = function (e) { if (e.target === modal) finish(false); };
-            });
+            }));
         }
 
         function pcshEtiquetaEstadoBienvenida(est) {
@@ -32528,7 +33170,7 @@ pcshInitModulosOcultos();
         }
 
         function pcshElegirDestinatariosBienvenida(unit, correoUnico) {
-            return new Promise(function (resolve) {
+            return ArturoCarga.esperarUsuario(new Promise(function (resolve) {
                 var unidad = String((unit && unit.unitNumber) || '').trim();
                 var dest = pcshDestinatariosDetalleBienvenida(unit);
                 var filtro = String(correoUnico || '').trim().toLowerCase();
@@ -32636,7 +33278,7 @@ pcshInitModulosOcultos();
                 };
                 modal.querySelector('.confirm-no').onclick = function () { finish(null); };
                 modal.onclick = function (e) { if (e.target === modal) finish(null); };
-            });
+            }));
         }
 
         function pcshMostrarProgresoBienvenida(titulo, detalle) {
