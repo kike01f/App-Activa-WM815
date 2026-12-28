@@ -8460,13 +8460,14 @@ function pcshConfigureFirestoreSettings(fs) {
   if (fs.__pcshSettingsApplied || _pcshFsSettingsByApp[name]) return;
   var base = {
     ignoreUndefinedProperties: true,
-    experimentalForceLongPolling: true
+    experimentalForceLongPolling: true,
+    merge: true
   };
   try {
     fs.settings(base);
   } catch (eTry) {
     try {
-      fs.settings({ ignoreUndefinedProperties: true });
+      fs.settings({ ignoreUndefinedProperties: true, merge: true });
     } catch (e2) {
       console.warn('[pcsh] Firestore settings:', e2 && e2.message ? e2.message : e2);
     }
@@ -41251,15 +41252,115 @@ pcshInitModulosOcultos();
     $('cg-asi-capturar').hidden = modo !== 'vivo';
     $('cg-asi-repetir').hidden = modo !== 'foto';
   }
+  /* En páginas incrustadas (Google Sites) el marco bloquea la cámara; una ventana propia sí puede usarla. */
+  function camBloqueada() {
+    if (st.camExterna) return true;
+    try {
+      var pol = document.permissionsPolicy || document.featurePolicy;
+      if (pol && typeof pol.allowsFeature === 'function') return !pol.allowsFeature('camera');
+    } catch (e) {}
+    return false;
+  }
+  function msgCamOff() {
+    return camBloqueada() ? 'Pulse «Activar cámara». La cámara se abrirá en una ventana aparte.' : 'Active la cámara para tomar la fotografía.';
+  }
+  function cerrarVentanaCam() {
+    var vc = st.ventanaCam;
+    if (!vc) return;
+    st.ventanaCam = null;
+    clearInterval(vc.vigia);
+    if (vc.stream) vc.stream.getTracks().forEach(function (t) { t.stop(); });
+    try { if (!vc.win.closed) vc.win.close(); } catch (e) {}
+  }
   function apagarCam() {
+    cerrarVentanaCam();
     if (st.stream) st.stream.getTracks().forEach(function (t) { t.stop(); });
     st.stream = null;
     var v = $('cg-asi-video');
     if (v) v.srcObject = null;
-    if (!st.foto) vistaCam('off', 'Active la cámara para tomar la fotografía.');
+    if (!st.foto) vistaCam('off', msgCamOff());
+  }
+  function abrirVentanaCam() {
+    if (st.ventanaCam && !st.ventanaCam.win.closed) { try { st.ventanaCam.win.focus(); } catch (e) {} return; }
+    cerrarVentanaCam();
+    var win = null, doc = null;
+    try {
+      win = window.open('', 'pcshCamaraAsistencia', 'popup=yes,width=680,height=640,left=' + Math.max(0, Math.round(((screen.availWidth || 1000) - 680) / 2)) + ',top=80');
+      doc = win && win.document;
+    } catch (e) { doc = null; }
+    if (!doc) {
+      vistaCam('error', 'Permita las ventanas emergentes para este sitio y vuelva a pulsar «Activar cámara».');
+      return;
+    }
+    var vc = st.ventanaCam = { win: win, stream: null, vigia: 0 };
+    doc.open();
+    doc.write('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cámara · Control de Asistencia</title>' +
+      '<style>html,body{margin:0;height:100%;background:#0f172a;color:#e2e8f0;font-family:system-ui,-apple-system,Arial,sans-serif}' +
+      'body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;box-sizing:border-box;text-align:center}' +
+      'h1{margin:0;font-size:18px}p{margin:0;font-size:14px;color:#cbd5e1;max-width:520px}' +
+      'video{width:100%;max-width:640px;flex:0 1 auto;min-height:0;max-height:70vh;object-fit:contain;border-radius:12px;background:#000;transform:scaleX(-1)}' +
+      'div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}' +
+      'button{font:600 15px system-ui,Arial,sans-serif;border:0;border-radius:10px;padding:12px 22px;cursor:pointer;background:#334155;color:#fff}' +
+      'button.p{background:#74bd20;color:#0b1302}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}</style></head>' +
+      '<body><h1 id="t">Control de Asistencia</h1><p id="m">Abriendo la cámara…</p><video id="v" autoplay playsinline muted hidden></video>' +
+      '<div><button class="p" id="c" disabled>Tomar foto</button><button id="r" hidden>Reintentar</button><button id="x">Cancelar</button></div></body></html>');
+    doc.close();
+    var emp = empleado($('cg-asi-emp').value);
+    if (emp) doc.getElementById('t').textContent = emp.nombre + ' · ' + tipoTxt(st.tipo);
+    var v = doc.getElementById('v'), m = doc.getElementById('m'), c = doc.getElementById('c'), rb = doc.getElementById('r');
+    vistaCam('off', 'Use la ventana de la cámara para tomar la fotografía.');
+    function iniciarVideo() {
+      rb.hidden = true;
+      m.textContent = 'Abriendo la cámara…';
+      var md = win.navigator.mediaDevices;
+      if (!md || !md.getUserMedia) { m.textContent = 'Este navegador no permite usar la cámara en esta ventana.'; return; }
+      md.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: false }).then(function (s) {
+        if (st.ventanaCam !== vc) { s.getTracks().forEach(function (t) { t.stop(); }); return; }
+        vc.stream = s;
+        v.srcObject = s;
+        v.hidden = false;
+        var pl = v.play();
+        if (pl && pl.catch) pl.catch(function () {});
+        c.disabled = false;
+        m.textContent = 'Mire a la cámara y pulse «Tomar foto».';
+        c.focus();
+      }).catch(function (e) {
+        if (st.ventanaCam !== vc) return;
+        console.warn('[asistencia] cámara externa', e);
+        m.textContent = errorCam(e);
+        rb.hidden = false;
+      });
+    }
+    c.onclick = function () {
+      if (!vc.stream || !v.videoWidth) { m.textContent = 'La cámara aún se está iniciando.'; return; }
+      var lienzoV = doc.createElement('canvas');
+      var k = Math.min(1, 640 / Math.max(v.videoWidth, v.videoHeight));
+      lienzoV.width = Math.round(v.videoWidth * k);
+      lienzoV.height = Math.round(v.videoHeight * k);
+      lienzoV.getContext('2d').drawImage(v, 0, 0, lienzoV.width, lienzoV.height);
+      var src = lienzoV.toDataURL('image/jpeg', 0.9);
+      c.disabled = true;
+      var im = new Image();
+      im.onload = function () { usarFoto(im, im.naturalWidth, im.naturalHeight); try { window.focus(); } catch (e) {} };
+      im.onerror = function () { vistaCam('error', 'No se pudo procesar la fotografía. Intente de nuevo.'); };
+      cerrarVentanaCam();
+      im.src = src;
+    };
+    rb.onclick = iniciarVideo;
+    doc.getElementById('x').onclick = apagarCam;
+    vc.vigia = setInterval(function () { if (st.ventanaCam === vc && win.closed) apagarCam(); }, 500);
+    try { win.focus(); } catch (e) {}
+    iniciarVideo();
+  }
+  function errorCam(e) {
+    var n = e && e.name;
+    if (n === 'NotAllowedError' || n === 'SecurityError') return 'Permita el acceso a la cámara en el navegador e intente de nuevo.';
+    if (n === 'NotReadableError' || n === 'AbortError') return 'La cámara está siendo usada por otra aplicación. Ciérrela e intente de nuevo.';
+    return 'No se encontró una cámara disponible. Conecte una cámara e intente de nuevo.';
   }
   function encenderCam() {
     if (st.stream || st.abriendoCam) return;
+    if (camBloqueada()) { abrirVentanaCam(); return; }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       vistaCam('error', 'Este navegador no permite usar la cámara en vivo.');
       return;
@@ -41278,9 +41379,14 @@ pcshInitModulosOcultos();
     }).catch(function (e) {
       st.abriendoCam = false;
       console.warn('[asistencia] cámara', e);
-      vistaCam('error', e && e.name === 'NotAllowedError'
-        ? 'Permita el acceso a la cámara en el navegador e intente de nuevo.'
-        : 'No se encontró una cámara disponible. Conecte una cámara e intente de nuevo.');
+      var enMarco = false;
+      try { enMarco = window.self !== window.top; } catch (eM) { enMarco = true; }
+      if (enMarco && e && (e.name === 'NotAllowedError' || e.name === 'SecurityError') && !(document.permissionsPolicy || document.featurePolicy)) {
+        st.camExterna = true;
+        vistaCam('off', msgCamOff());
+        return;
+      }
+      vistaCam('error', errorCam(e));
     });
   }
   function lienzo(src, w, h, max) {
@@ -41342,7 +41448,7 @@ pcshInitModulosOcultos();
     limpiarFoto();
     fijarTipo(enTurno(p) ? 'salida' : 'entrada');
     pintarEstadoEmp();
-    if (p) encenderCam();
+    if (p && !camBloqueada()) encenderCam();
   }
   function registrar(ev) {
     ev.preventDefault();
@@ -41706,6 +41812,8 @@ pcshInitModulosOcultos();
     $('cg-asi-emp').addEventListener('change', alElegirEmp);
     $('cg-asi-form').addEventListener('submit', registrar);
     $('cg-asi-cam-on').addEventListener('click', encenderCam);
+    vistaCam('off', msgCamOff());
+    window.addEventListener('pagehide', cerrarVentanaCam);
     $('cg-asi-capturar').addEventListener('click', capturar);
     $('cg-asi-repetir').addEventListener('click', function () { limpiarFoto(); encenderCam(); });
     $('cg-asi-f-mes').addEventListener('change', function () { if (st.iniciado) escucharHist(); });
