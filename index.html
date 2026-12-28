@@ -41604,7 +41604,7 @@ pcshInitModulosOcultos();
         var reint = trabado || r.correoAdminEstado === 'error' || r.correoEmpleadoEstado === 'error' || r.correoEmpleadoEstado === 'sin_correo';
         return '<tr><td>' + (mini ? '<img class="cg-asi-thumb" src="' + mini + '" alt="Ver foto de ' + attr(r.nombre) + '" data-asi-act="foto" data-id="' + attr(r.id) + '" tabindex="0" role="button">' : '—') + '</td>' +
           (conFecha ? '<td>' + esc(fechaVis(r.fecha)) + '</td>' : '') +
-          '<td><strong>' + esc(r.hora) + '</strong></td>' +
+          '<td><strong>' + esc(r.hora) + '</strong>' + (r.editado ? '<span class="cg-asi-sub" title="' + attr('Hora original: ' + (r.horaOriginal || '')) + '">Editada</span>' : '') + '</td>' +
           '<td>' + esc(r.nombre) + (r.cargo ? '<span class="cg-asi-sub">' + esc(r.cargo) + '</span>' : '') + '</td>' +
           '<td><span class="cg-asi-badge ' + (r.tipo === 'salida' ? 'b-info' : 'b-ok') + '">' + tipoTxt(r.tipo) + '</span>' + (r.duracionMin != null ? '<span class="cg-asi-sub">' + esc(durTxt(r.duracionMin)) + '</span>' : '') + '</td>' +
           '<td>' + badgeCorreo(r.correoAdminEstado) + '</td>' +
