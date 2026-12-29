@@ -70,8 +70,10 @@
         messagingSenderId: '884674976934',
         appId: '1:884674976934:web:e8b0d09a3621d14fa6e867'
       },
-      /** El proyecto administracion-41391 no admite altas anónimas (signUp 400). El envío va por conserjeriawm2. */
-      useAnonymousAuth: false
+      /** El proyecto administracion-41391 no admite altas anónimas (signUp 400). */
+      useAnonymousAuth: false,
+      /** Función en Firebase (correo-conserjeria-servidor) que envía la cola sin abrir Gestión. */
+      relayUrl: 'https://us-central1-administracion-41391.cloudfunctions.net/enviarCorreosConserjeria'
     };
   </script>
   <style>
@@ -7761,7 +7763,7 @@ body.carga-bloqueada { overflow: hidden; }
 <script src="https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore-compat.js"></script>
 <script>
 window.ARTURO_CARGA_CFG = {
-  fondo: ["pcshEnviarCorreoPorGestion", "pcshEncolarCorreoOperativoGestion", "pcshVisAvisarCorreoFase", "pcshVisNotificarCorreccionUnidad", "pcshVisNotificarIngresoParticular", "pcshResumenAsegurarHoy", "pcshArrancarModulosSecundarios", "pcshRenderDashboard", "enviarCorreoBienvenidaSiResidentesNuevos", "pcshRefrescarEstadoBienvenida", "pcshIniciarEscuchaHuellasBienvenida", "pcshCorregirFechaNovedadMultaVisita", "pcshVisRevisarMultasEstacionamientoPendientes"],
+  fondo: ["pcshEnviarCorreoPorGestion", "pcshEncolarCorreoOperativoGestion", "pcshActivarEnvioCorreo", "pcshVisAvisarCorreoFase", "pcshVisNotificarCorreccionUnidad", "pcshVisNotificarIngresoParticular", "pcshResumenAsegurarHoy", "pcshArrancarModulosSecundarios", "pcshRenderDashboard", "enviarCorreoBienvenidaSiResidentesNuevos", "pcshRefrescarEstadoBienvenida", "pcshIniciarEscuchaHuellasBienvenida", "pcshCorregirFechaNovedadMultaVisita", "pcshVisRevisarMultasEstacionamientoPendientes"],
   excluir: '#chatDock, #chatBtn',
   rechazo: function (err) {
     if (typeof pcshIsFirestoreInternalAssertion === 'function' && pcshIsFirestoreInternalAssertion(err)) {
@@ -25690,15 +25692,17 @@ async function pcshEncolarCorreoOperativoGestion(job) {
     fase: job.fase || ''
   };
   if (job.fotoAsistencia) item.fotoAsistencia = String(job.fotoAsistencia);
+  var jobId = item.id;
   await ref.firestore.runTransaction(function (tx) {
     return tx.get(ref).then(function (snap) {
       var data = snap && snap.exists ? snap.data() || {} : {};
       var jobs = Array.isArray(data.queue) ? data.queue.slice() : [];
       var clave = String(item.origen || '') + '|' + String(item.refId || '') + '|' + String(item.fase || '');
-      var ya = item.refId && jobs.some(function (j) {
+      var ya = item.refId && jobs.find(function (j) {
         if (!j || j.status === 'error') return false;
         return String(j.origen || '') + '|' + String(j.refId || '') + '|' + String(j.fase || '') === clave;
       });
+      jobId = ya ? (ya.id || '') : item.id;
       if (ya) return;
       jobs.push(item);
       jobs = pcshCompactarColaCorreo(jobs);
@@ -25709,7 +25713,24 @@ async function pcshEncolarCorreoOperativoGestion(job) {
       );
     });
   });
-  return { encolado: true };
+  return { encolado: true, jobId: jobId };
+}
+/* Despierta la función de Firebase que envía la cola. Varias llamadas simultáneas comparten una sola petición. */
+function pcshActivarEnvioCorreo() {
+  var url = window.__PCSH_GESTION_MAIL__ && window.__PCSH_GESTION_MAIL__.relayUrl;
+  if (!url || window.pcshDbBackend !== 'firestore') return Promise.resolve(null);
+  if (window._pcshEnvioCorreoSiguiente) return window._pcshEnvioCorreoSiguiente;
+  var previo = window._pcshEnvioCorreoActual || Promise.resolve();
+  var siguiente = previo.then(function () {
+    window._pcshEnvioCorreoSiguiente = null;
+    var actual = pcshFetchConLimite(url, { method: 'POST', keepalive: true }, 20000)
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .catch(function (e) { console.warn('[correo] envío automático', e); return null; });
+    window._pcshEnvioCorreoActual = actual;
+    return actual;
+  });
+  window._pcshEnvioCorreoSiguiente = siguiente;
+  return siguiente;
 }
 function pcshValorFirestore(v) {
   if (v == null) return { nullValue: null };
@@ -25823,33 +25844,6 @@ async function pcshIdTokenCorreoGestion() {
   }
   return json.id_token || '';
 }
-async function pcshEscribirMailConSesion(mailData, idToken) {
-  var fields = {
-    to: pcshValorFirestore(mailData.to),
-    message: pcshValorFirestore(mailData.message),
-    createdBy: { stringValue: 'conserjeria-automatico' },
-    status: { stringValue: 'pending' },
-    tipo: { stringValue: 'HTML' },
-    origen: { stringValue: mailData.origen || 'conserjeria-operativo' },
-    createdAt: { timestampValue: new Date().toISOString() }
-  };
-  if (mailData.cc) fields.cc = pcshValorFirestore(mailData.cc);
-  var res = await pcshFetchConLimite('https://firestore.googleapis.com/v1/projects/administracion-41391/databases/(default)/documents/mail', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: 'Bearer ' + idToken
-    },
-    body: JSON.stringify({ fields: fields })
-  }, 15000);
-  if (!res.ok) {
-    if (res.status === 401) window._pcshTokenCorreoGestion = null;
-    throw new Error('mail ' + res.status);
-  }
-  var json = await res.json();
-  var name = String(json.name || '');
-  return name.split('/').pop() || 'enviado';
-}
 async function pcshEnviarCorreoPorGestion(opts) {
   opts = opts || {};
   var to = String(opts.to || '')
@@ -25879,38 +25873,9 @@ async function pcshEnviarCorreoPorGestion(opts) {
       '\n\nNota: este es un correo automático del Sistema de Gestión. No es necesario responder.';
   }
   var html = opts.html || pcshHtmlAvisoOperativo({ titulo: asunto, saludo: 'Estimado/a residente:', mensaje: texto });
-  var mailData = {
-    to: to.length === 1 ? to[0] : to,
-    message: { subject: asunto, text: texto, html: html },
-    createdBy: 'conserjeria-automatico',
-    status: 'pending',
-    tipo: 'HTML',
-    origen: opts.origen || 'conserjeria-operativo'
-  };
-  if (opts.cc) mailData.cc = opts.cc;
-  if (opts.fotoAsistencia && /^data:image\/jpeg;base64,/.test(String(opts.fotoAsistencia.data || ''))) {
-    mailData.message.attachments = [{
-      filename: 'asistencia-' + String(opts.fotoAsistencia.id || 'foto').replace(/[^A-Za-z0-9_-]/g, '') + '.jpg',
-      content: String(opts.fotoAsistencia.data).split(',')[1],
-      contentType: 'image/jpeg',
-      encoding: 'base64'
-    }];
-  }
   try {
-    try {
-      var idToken = await pcshIdTokenCorreoGestion();
-      if (idToken) {
-        var docId = await pcshEscribirMailConSesion(mailData, idToken);
-        if (docId) {
-          if (opts.refId) window._pcshCorreoEnvioHecho[claveEnvio] = Date.now();
-          return { exito: true, docId: docId, via: 'mail' };
-        }
-      }
-    } catch (eSes) {
-      console.warn('[correo] sesión de Gestión', eSes);
-    }
     var jobCola = {
-      to: mailData.to,
+      to: to.length === 1 ? to[0] : to,
       cc: opts.cc || '',
       asunto: asunto,
       texto: texto,
@@ -25921,9 +25886,10 @@ async function pcshEnviarCorreoPorGestion(opts) {
     };
     if (opts.fotoAsistencia && opts.fotoAsistencia.id) jobCola.fotoAsistencia = String(opts.fotoAsistencia.id);
     var errCola = null;
+    var encolado = null;
     for (var intento = 0; intento < 3; intento++) {
       try {
-        await pcshEncolarCorreoOperativoGestion(jobCola);
+        encolado = await pcshEncolarCorreoOperativoGestion(jobCola);
         errCola = null;
         break;
       } catch (eCola) {
@@ -25935,6 +25901,9 @@ async function pcshEnviarCorreoPorGestion(opts) {
       return { exito: false, error: errCola.message || String(errCola) };
     }
     if (opts.refId) window._pcshCorreoEnvioHecho[claveEnvio] = Date.now();
+    var envio = await pcshActivarEnvioCorreo();
+    var trabajo = envio && envio.trabajos && encolado && envio.trabajos[encolado.jobId];
+    if (trabajo && trabajo.status === 'sent') return { exito: true, docId: trabajo.mailId, via: 'mail' };
     return { exito: true, via: 'cola' };
   } finally {
     if (opts.refId) delete window._pcshCorreoEnvioVuelo[claveEnvio];
@@ -25971,7 +25940,7 @@ function pcshEncEnviarAvisoAutomaticoInterno(e, kind, reenvio) {
       pcshEncApplyNotifyMark(e.id, kind, {
         closeModal: false,
         toastMsg: r.via === 'cola'
-          ? 'Aviso dejado en la cola de correo de Gestión.'
+          ? 'Aviso en cola: se enviará automáticamente en breve.'
           : 'Aviso automático enviado por el correo de Gestión.',
         toastType: 'success'
       });
@@ -33318,7 +33287,7 @@ pcshInitModulosOcultos();
             var out = new Set();
             var jobs = data && Array.isArray(data.queue) ? data.queue : [];
             jobs.forEach(function (j) {
-                if (!j || (j.status && j.status !== 'pending')) return;
+                if (!j || (j.status && j.status !== 'pending' && j.status !== 'enviando')) return;
                 (j.huellas || []).forEach(function (h) { if (h) out.add(String(h)); });
             });
             return out;
@@ -33551,6 +33520,7 @@ pcshInitModulosOcultos();
                 origen: 'conserjeria-wm'
             };
             await pcshEncolarCorreoBienvenidaGestion(job);
+            pcshActivarEnvioCorreo();
             var cola = window._pcshColaBienvenidaPendiente || new Set();
             huellas.forEach(function (h) { if (h) cola.add(String(h)); });
             window._pcshColaBienvenidaPendiente = cola;
@@ -33584,7 +33554,7 @@ pcshInitModulosOcultos();
                     return;
                 }
                 if (typeof showNotification === 'function') {
-                    showNotification('info', 'Unidad guardada. Bienvenida en cola para ' + correos.length + ' destinatario(s) de la unidad ' + (unitGuardada.unitNumber || '') + '. Aún no está enviada.');
+                    showNotification('info', 'Unidad guardada. Enviando la bienvenida a ' + correos.length + ' destinatario(s) de la unidad ' + (unitGuardada.unitNumber || '') + '.');
                 }
                 if (typeof updateBuildingMap === 'function') updateBuildingMap();
             } catch (e) {
@@ -33654,7 +33624,7 @@ pcshInitModulosOcultos();
                 if (dest.length === 1) {
                     var unico = dest[0];
                     var notaReenvio = unico.estado === 'enviada'
-                        ? '<br><br>Este correo ya figura como enviado. Si continúa, se vuelve a dejar en cola.'
+                        ? '<br><br>Este correo ya figura como enviado. Si continúa, se vuelve a enviar.'
                         : '';
                     pcshConfirmarBienvenida(
                         'Se enviará el correo de bienvenida de la unidad <strong>' + pcshEscapeBienvenidaHtml(unidad) + '</strong> solo a:<br><br>' +
@@ -33835,11 +33805,11 @@ pcshInitModulosOcultos();
                 var resultado = await pcshEnviarCorreoBienvenidaUnidad(unit, correos);
                 if (resultado && resultado.exito) {
                     var msgCola = correos.length === 1
-                        ? ('Bienvenida en cola para ' + correos[0] + ' de la unidad ' + unidad + '. Aún no está enviada.')
-                        : ('Bienvenida en cola para ' + correos.length + ' correos de la unidad ' + unidad + '. Aún no está enviada.');
-                    progreso.finalizar(msgCola, 'Bienvenida encolada');
+                        ? ('Enviando la bienvenida a ' + correos[0] + ' de la unidad ' + unidad + '.')
+                        : ('Enviando la bienvenida a ' + correos.length + ' correos de la unidad ' + unidad + '.');
+                    progreso.finalizar(msgCola, 'Bienvenida en envío');
                     if (typeof showNotification === 'function') {
-                        showNotification('info', msgCola + ' Gestión WM la envía con Trigger Email.');
+                        showNotification('info', msgCola + ' El estado se actualizará al completarse.');
                     }
                     if (typeof updateBuildingMap === 'function') updateBuildingMap();
                 } else {
@@ -33944,9 +33914,9 @@ pcshInitModulosOcultos();
                 if (typeof pcshPintarPanelBienvenida === 'function') pcshPintarPanelBienvenida();
                 if (typeof updateBuildingMap === 'function') updateBuildingMap();
                 var resumen = errLotes
-                    ? 'Se encolaron ' + okLotes + ' lote(s) en CCO (' + rec.correos.length + ' correos de ' + rec.unidadesConCorreo + ' unidades). Falló ' + errLotes + ' lote(s). Aún no están enviados.'
-                    : 'Bienvenida masiva en cola (' + rec.correos.length + ' correos de ' + rec.unidadesConCorreo + ' unidades). Aún no está enviada. Gestión WM la envía en copia oculta.';
-                progreso.finalizar(resumen, errLotes ? 'Bienvenida masiva con errores' : 'Bienvenida masiva en cola');
+                    ? 'Se encolaron ' + okLotes + ' lote(s) en CCO (' + rec.correos.length + ' correos de ' + rec.unidadesConCorreo + ' unidades). Falló ' + errLotes + ' lote(s).'
+                    : 'Enviando la bienvenida masiva en copia oculta (' + rec.correos.length + ' correos de ' + rec.unidadesConCorreo + ' unidades).';
+                progreso.finalizar(resumen, errLotes ? 'Bienvenida masiva con errores' : 'Bienvenida masiva en envío');
                 if (typeof showNotification === 'function') {
                     showNotification('info', resumen);
                 }
