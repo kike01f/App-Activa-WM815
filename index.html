@@ -41830,8 +41830,21 @@ pcshInitModulosOcultos();
   }
 
   /* ---------- Interfaz ---------- */
+  function aplicarVistaHistorial() {
+    var admin = esAdmin();
+    var btn = document.querySelector('#tabAsistencia [data-asi-sub="hist"]');
+    var nav = document.querySelector('#tabAsistencia .cg-asi-subnav');
+    if (btn) btn.hidden = !admin;
+    if (nav) nav.hidden = !admin;
+    if (!admin && st.sub === 'hist') {
+      if (st.unsubHist) { st.unsubHist(); st.unsubHist = null; }
+      st.hist = [];
+      st.mesHist = '';
+      mostrarSub('marcar');
+    }
+  }
   function mostrarSub(sub) {
-    st.sub = sub === 'hist' ? 'hist' : 'marcar';
+    st.sub = sub === 'hist' && esAdmin() ? 'hist' : 'marcar';
     Array.prototype.forEach.call(document.querySelectorAll('#tabAsistencia [data-asi-sub]'), function (b) {
       var on = b.getAttribute('data-asi-sub') === st.sub;
       b.classList.toggle('active', on);
@@ -41851,6 +41864,7 @@ pcshInitModulosOcultos();
     else if (st.ui) pintarGuia();
     if (st.iniciado && st.adminVista != null && st.adminVista !== esAdmin()) {
       st.adminVista = esAdmin();
+      aplicarVistaHistorial();
       renderHoy();
       if (st.sub === 'hist') renderHist();
     }
@@ -41862,7 +41876,11 @@ pcshInitModulosOcultos();
     $('cg-asi-f-mes').value = partes(Date.now()).mes;
     raiz.addEventListener('click', function (e) {
       var s = e.target.closest('[data-asi-sub]');
-      if (s) { mostrarSub(s.getAttribute('data-asi-sub')); return; }
+      if (s) {
+        if (s.getAttribute('data-asi-sub') === 'hist' && !esAdmin()) return;
+        mostrarSub(s.getAttribute('data-asi-sub'));
+        return;
+      }
       var t = e.target.closest('[data-asi-tipo]');
       if (t) {
         if (t.disabled) { showMsg(t.title || 'Esa marca no corresponde ahora.', 'warn'); return; }
@@ -41896,9 +41914,11 @@ pcshInitModulosOcultos();
     document.addEventListener('visibilitychange', function () { if (document.hidden && st.stream) apagarCam(); });
     fijarTipo('entrada');
     pintarGuia();
+    aplicarVistaHistorial();
   }
   window.pcshAsiAbrir = function () {
     prepararUi();
+    aplicarVistaHistorial();
     tic();
     if (!st.reloj) st.reloj = setInterval(tic, 1000);
     if (!fsOk()) { aviso('El control de asistencia necesita la base de datos en la nube (Firestore).'); return Promise.resolve(); }
