@@ -6857,57 +6857,32 @@ body.carga-bloqueada { overflow: hidden; }
       </div>
     </div>
     <div id="pcshAdminPaneRrhh" class="pcsh-admin-subpane" role="tabpanel" aria-labelledby="pcshAdminSubRrhh" aria-hidden="false">
-    <div class="card">
-      <div class="card-h"><h3><i class="fa-solid fa-id-card" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Gestión del personal</h3></div>
-      <div class="card-b">
-        <form id="conserjeForm">
-          <div class="form-group">
-            <label for="newConserje">Agregar conserje</label>
-            <input type="text" id="newConserje" required placeholder="Nombre y apellido">
-          </div>
-          <button type="submit" class="btn btn-primary">Agregar</button>
-        </form>
-        <div id="conserjeList" style="margin-top:0.65rem;"></div>
-      </div>
-    </div>
     <div class="card cg-card-accent--asi" id="cg-asi-admin">
-      <div class="card-h"><h3><i class="fa-solid fa-user-check" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Control de asistencia del personal</h3></div>
+      <div class="card-h" style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;">
+        <h3 style="margin:0"><i class="fa-solid fa-users" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Personal</h3>
+        <div class="toolbar" style="gap:0.5rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="pcshRrhhBtnNew" title="Nuevo integrante" aria-label="Nuevo integrante"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span class="btn-txt">Nuevo</span></button>
+          <button type="button" class="btn btn-secondary btn-sm" id="pcshRrhhBtnXlsx" title="Importar Excel" aria-label="Importar Excel"><i class="fa-solid fa-file-import" aria-hidden="true"></i><span class="btn-txt">Importar Excel</span></button>
+          <input type="file" id="pcshRrhhInputXlsx" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none;" aria-hidden="true" />
+        </div>
+      </div>
       <div class="card-b">
-        <p class="page-desc" style="margin:0 0 0.6rem;font-size:0.82rem;">Reúne al personal registrado en Gestión del personal y en Cumpleaños del personal. Complete el correo de cada persona para que reciba sus marcas.</p>
-        <form id="cg-asi-p-form" action="#" novalidate>
-          <div class="cg-asi-tbl-wrap" id="cg-asi-personal"><p class="page-desc" style="margin:0">Cargando personal…</p></div>
-          <div class="cg-asi-acciones"><button type="submit" class="btn btn-primary btn-sm btn-keep-txt" id="cg-asi-p-guardar"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span class="btn-txt">Guardar datos de asistencia</span></button></div>
-        </form>
+        <p class="page-desc" style="margin:0 0 0.6rem;font-size:0.82rem;">Una sola lista para conserjes, cumpleaños y control de asistencia. Quien tiene cargo de conserje puede abrir turno.</p>
+        <div hidden><form id="conserjeForm"><input type="text" id="newConserje"></form><div id="conserjeList"></div><form id="cg-asi-p-form"><div id="cg-asi-personal"></div><button type="submit" id="cg-asi-p-guardar"></button></form></div>
+        <div style="overflow-x:auto">
+          <table class="data-table" id="pcshRrhhTable">
+            <thead><tr>
+              <th>Nombre</th><th>Cargo</th><th>Cumpleaños</th><th>Correo</th><th>Asistencia</th><th><span class="sr-only">Acciones</span></th>
+            </tr></thead>
+            <tbody id="pcshRrhhTbody"></tbody>
+          </table>
+        </div>
         <form id="cg-asi-cfg-form" class="cg-asi-filters" action="#" novalidate style="margin-top:0.9rem;">
           <div class="form-group" style="flex:1 1 18rem;"><label for="cg-asi-c-admin">Correo de administración para las marcas</label><input type="text" id="cg-asi-c-admin" maxlength="240" placeholder="Uno o más correos separados por coma"></div>
           <button type="submit" class="btn btn-primary btn-sm btn-keep-txt"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span class="btn-txt">Guardar correo</span></button>
         </form>
       </div>
     </div>
-      <div class="card cg-card-accent--rrhh">
-        <div class="card-h" style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;">
-          <h3 style="margin:0"><i class="fa-solid fa-cake-candles" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Cumpleaños del personal</h3>
-          <div class="toolbar" style="gap:0.5rem;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-sm" id="pcshRrhhBtnNew" title="Nuevo integrante" aria-label="Nuevo integrante"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span class="btn-txt">Nuevo</span></button>
-            <button type="button" class="btn btn-secondary btn-sm" id="pcshRrhhBtnXlsx" title="Importar Excel" aria-label="Importar Excel"><i class="fa-solid fa-file-import" aria-hidden="true"></i><span class="btn-txt">Importar Excel</span></button>
-            <input type="file" id="pcshRrhhInputXlsx" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" style="display:none;" aria-hidden="true" />
-          </div>
-        </div>
-        <div class="card-b">
-          <div style="overflow-x:auto">
-            <table class="data-table" id="pcshRrhhTable">
-              <thead><tr>
-                <th data-abbr="Nom." title="Nombre"><span class="pcsh-th-full">Nombre</span><span class="pcsh-th-abbr" aria-hidden="true">Nom.</span></th>
-                <th data-abbr="Cargo" title="Cargo"><span class="pcsh-th-full">Cargo</span><span class="pcsh-th-abbr" aria-hidden="true">Cargo</span></th>
-                <th data-abbr="Cumpl." title="Cumpleaños"><span class="pcsh-th-full">Cumpleaños</span><span class="pcsh-th-abbr" aria-hidden="true">Cumpl.</span></th>
-                <th data-abbr="Hoy" title="Hoy"><span class="pcsh-th-full">Hoy</span><span class="pcsh-th-abbr" aria-hidden="true">Hoy</span></th>
-                <th data-abbr="Acc." title="Acciones"><span class="sr-only">Acciones</span><span class="pcsh-th-abbr" aria-hidden="true">Acc.</span></th>
-              </tr></thead>
-              <tbody id="pcshRrhhTbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
     </div>
     <div id="pcshAdminPaneNovedades" class="pcsh-admin-subpane" style="display:none;" role="tabpanel" aria-labelledby="pcshAdminSubNovedades" aria-hidden="true">
     <div class="card">
@@ -7235,7 +7210,14 @@ body.carga-bloqueada { overflow: hidden; }
       </div>
       <div class="form-group">
         <label for="pcshRrhhInpDob">Fecha de nacimiento</label>
-        <input type="date" id="pcshRrhhInpDob" name="dob" required />
+        <input type="date" id="pcshRrhhInpDob" name="dob" />
+      </div>
+      <div class="form-group">
+        <label for="pcshRrhhInpCorreo">Correo para avisos de asistencia</label>
+        <input type="email" id="pcshRrhhInpCorreo" maxlength="120" autocomplete="off" placeholder="correo@ejemplo.com" />
+      </div>
+      <div class="form-group">
+        <label style="display:flex;align-items:center;gap:0.4rem;"><input type="checkbox" id="pcshRrhhInpActivo" checked /> Marca asistencia</label>
       </div>
       <input type="hidden" id="pcshRrhhInpRid" name="rid" value="" />
     </form>
@@ -8625,6 +8607,8 @@ var _pcshSettingsUnsub = null;
 var pcshSettingsApplyingRemote = false;
 /** Si hubo push a la nube mientras se aplicaba snapshot, se ejecuta al terminar (evita perder guardados). */
 var _pcshMirrorPushQueued = false;
+/** Hay un guardado local aún no confirmado en la nube. Un snapshot viejo no debe pisarlo. */
+var _pcshMirrorLocalPendiente = false;
 
 function pcshMirrorMergeWithCloudMirror(cloudMirror) {
   var base = {};
@@ -8665,8 +8649,23 @@ function pcshMirrorNormalizeForCompare(mirror) {
   return JSON.stringify(o);
 }
 
+function pcshMirrorLocalConfirmado(mirror) {
+  var local = pcshMirrorSettingsRead();
+  var i;
+  for (i = 0; i < PCSH_CLOUD_MIRROR_KEYS.length; i++) {
+    var k = PCSH_CLOUD_MIRROR_KEYS[i];
+    if (!Object.prototype.hasOwnProperty.call(local, k)) continue;
+    if (!mirror || !Object.prototype.hasOwnProperty.call(mirror, k) || String(mirror[k]) !== String(local[k])) return false;
+  }
+  return true;
+}
+
 function pcshMirrorSettingsApply(mirror) {
   if (!mirror || typeof mirror !== 'object') return;
+  if (_pcshMirrorLocalPendiente) {
+    if (!pcshMirrorLocalConfirmado(mirror)) return;
+    _pcshMirrorLocalPendiente = false;
+  }
   if (pcshMirrorNormalizeForCompare(mirror) === pcshMirrorNormalizeForCompare(pcshMirrorSettingsRead())) return;
   pcshSettingsApplyingRemote = true;
   try {
@@ -8680,6 +8679,7 @@ function pcshMirrorSettingsApply(mirror) {
       }
     }
     if (typeof pcshRenderRrhhTable === 'function') pcshRenderRrhhTable();
+    if (typeof window.pcshAsiRefrescarPersonal === 'function') window.pcshAsiRefrescarPersonal();
     if (typeof renderAbsenceAdminTable === 'function') renderAbsenceAdminTable();
     if (typeof renderPcshDashBannerAdmin === 'function') renderPcshDashBannerAdmin();
     if (typeof pcshAlarmasPintarAdmin === 'function') pcshAlarmasPintarAdmin();
@@ -8703,6 +8703,7 @@ function pcshMirrorSettingsApply(mirror) {
 
 function pcshPushMirrorSettingsToCloud() {
   if (window.pcshDbBackend !== 'firestore' || typeof firebase === 'undefined') return;
+  _pcshMirrorLocalPendiente = true;
   if (pcshSettingsApplyingRemote) {
     _pcshMirrorPushQueued = true;
     return;
@@ -16461,46 +16462,70 @@ function pcshSaveStaffBirthdays(list) {
   if (typeof pcshPushMirrorSettingsToCloud === 'function') pcshPushMirrorSettingsToCloud();
 }
 
+function pcshClavePersonal(n) {
+  return String(n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+function pcshEsCargoConserje(cargo) {
+  return /conserje/i.test(String(cargo || ''));
+}
+function pcshAsistenciaDe(nombre, rrhhId) {
+  var datos = typeof window.pcshAsiDatosPersonal === 'function' ? window.pcshAsiDatosPersonal() : [];
+  var k = pcshClavePersonal(nombre);
+  var d = null;
+  for (var i = 0; i < datos.length; i++) {
+    if ((rrhhId && datos[i].rrhhId === rrhhId) || pcshClavePersonal(datos[i].nombre) === k) { d = datos[i]; break; }
+  }
+  return d || {};
+}
+function pcshListaPersonalUnificada() {
+  var mapa = {}, orden = [];
+  function sumar(nombre, cargo, rrhh) {
+    nombre = String(nombre || '').trim().replace(/\s+/g, ' ');
+    var k = pcshClavePersonal(nombre);
+    if (!k) return;
+    if (!mapa[k]) { mapa[k] = { nombre: nombre, cargo: '', dob: '', noYear: false, rrhhId: '', conserje: '' }; orden.push(k); }
+    if (rrhh) {
+      mapa[k].nombre = rrhh.name || nombre;
+      mapa[k].cargo = rrhh.cargo || mapa[k].cargo;
+      mapa[k].dob = rrhh.dob || '';
+      mapa[k].noYear = !!rrhh.noYear;
+      mapa[k].rrhhId = rrhh.id || '';
+    } else if (!mapa[k].conserje) {
+      mapa[k].nombre = nombre;
+      if (!mapa[k].cargo) mapa[k].cargo = cargo || 'Conserje';
+      mapa[k].conserje = nombre;
+    }
+  }
+  pcshLoadStaffBirthdays().forEach(function (e) { if (e) sumar(e.name, e.cargo, e); });
+  (typeof conserjes !== 'undefined' && Array.isArray(conserjes) ? conserjes : []).forEach(function (n) { sumar(n, 'Conserje', null); });
+  return orden.map(function (k) {
+    var p = mapa[k], a = pcshAsistenciaDe(p.nombre, p.rrhhId);
+    p.correo = a.correo || '';
+    p.activo = a.activo !== false;
+    p.asiId = a.id || '';
+    return p;
+  }).sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); });
+}
 function pcshRenderRrhhTable() {
   var tbody = document.getElementById('pcshRrhhTbody');
   if (!tbody) return;
-  if (typeof window.pcshAsiRefrescarPersonal === 'function') window.pcshAsiRefrescarPersonal();
-  var list = pcshLoadStaffBirthdays().slice();
+  var list = pcshListaPersonalUnificada();
   var now = new Date();
-  list.sort(function (a, b) {
-    return String(a.name || '').localeCompare(String(b.name || ''), 'es', { sensitivity: 'base' });
-  });
   if (!list.length) {
-    tbody.innerHTML = '<tr><td colspan="5" class="page-desc">Sin registros. Use <strong>Nuevo</strong> o importe un Excel básico.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="page-desc">Sin personal. Use <strong>Nuevo</strong> o importe un Excel.</td></tr>';
     if (typeof window.pcshRenderDashboard === 'function') window.pcshRenderDashboard();
     return;
   }
-  tbody.innerHTML = list
-    .map(function (e) {
-      var id = escapeHtml(e.id || '');
-      var nm = escapeHtml(e.name || '—');
-      var cg = escapeHtml(e.cargo || '—');
-      var fd = escapeHtml(staffBirthdayFmtCl(e.dob, e.noYear));
-      var hoy = staffBirthdayIsToday(e, now)
-        ? '<span class="badge" style="background:#fce7f3;color:#9d174d">Hoy</span>'
-        : '—';
-      return (
-        '<tr><td>' +
-        nm +
-        '</td><td>' +
-        cg +
-        '</td><td>' +
-        fd +
-        '</td><td>' +
-        hoy +
-        '</td><td style="white-space:nowrap"><button type="button" class="btn btn-secondary btn-sm pcsh-rrhh-edit" data-id="' +
-        id +
-        '"><i class="fa-solid fa-pen" aria-hidden="true"></i></button> <button type="button" class="btn btn-danger btn-sm pcsh-rrhh-del" data-id="' +
-        id +
-        '"><i class="fa-solid fa-trash" aria-hidden="true"></i></button></td></tr>'
-      );
-    })
-    .join('');
+  tbody.innerHTML = list.map(function (e) {
+    var hoy = e.dob && staffBirthdayIsToday(e, now) ? ' <span class="badge" style="background:#fce7f3;color:#9d174d">Hoy</span>' : '';
+    return '<tr><td>' + escapeHtml(e.nombre) + (e.conserje || pcshEsCargoConserje(e.cargo) ? '<span class="cg-asi-sub">Abre turno</span>' : '') + '</td>' +
+      '<td>' + escapeHtml(e.cargo || '—') + '</td>' +
+      '<td>' + escapeHtml(e.dob ? staffBirthdayFmtCl(e.dob, e.noYear) : '—') + hoy + '</td>' +
+      '<td>' + (e.correo ? escapeHtml(e.correo) : '<span style="color:#fb923c">Sin correo</span>') + '</td>' +
+      '<td>' + (e.activo ? 'Activa' : 'Inactiva') + '</td>' +
+      '<td style="white-space:nowrap"><button type="button" class="btn btn-secondary btn-sm pcsh-rrhh-edit" data-k="' + escapeHtml(pcshClavePersonal(e.nombre)) + '" title="Editar"><i class="fa-solid fa-pen" aria-hidden="true"></i></button> ' +
+      '<button type="button" class="btn btn-danger btn-sm pcsh-rrhh-del" data-k="' + escapeHtml(pcshClavePersonal(e.nombre)) + '" title="Eliminar"><i class="fa-solid fa-trash" aria-hidden="true"></i></button></td></tr>';
+  }).join('');
   if (typeof window.pcshRenderDashboard === 'function') window.pcshRenderDashboard();
 }
 
@@ -16594,8 +16619,7 @@ function pcshRrhhOpenStaffModal(id) {
     showMsg('Inicie sesión de administración para editar RRHH.', 'error');
     return;
   }
-  var list = pcshLoadStaffBirthdays();
-  var e = id ? list.find(function (x) { return x.id === id; }) : null;
+  var e = id ? pcshListaPersonalUnificada().find(function (x) { return pcshClavePersonal(x.nombre) === id || x.rrhhId === id; }) : null;
   if (id && !e) return;
   var modal = document.getElementById('pcshRrhhStaffModal');
   var title = document.getElementById('pcshRrhhStaffModalTitle');
@@ -16605,11 +16629,15 @@ function pcshRrhhOpenStaffModal(id) {
   var inpR = document.getElementById('pcshRrhhInpRid');
   var hint = document.getElementById('pcshRrhhStaffHint');
   if (!modal || !title || !inpN || !inpC || !inpD || !inpR || !hint) return;
-  title.textContent = id ? 'Editar cumpleaños' : 'Nuevo registro';
-  inpN.value = e ? e.name || '' : '';
+  title.textContent = id ? 'Editar personal' : 'Nuevo integrante';
+  inpN.value = e ? e.nombre || '' : '';
   inpC.value = e ? e.cargo || '' : '';
   inpD.value = e && e.dob ? String(e.dob).slice(0, 10) : '';
-  inpR.value = id && e ? e.id : '';
+  inpR.value = e ? pcshClavePersonal(e.nombre) : '';
+  var inpMail = document.getElementById('pcshRrhhInpCorreo');
+  var inpAct = document.getElementById('pcshRrhhInpActivo');
+  if (inpMail) inpMail.value = e ? e.correo || '' : '';
+  if (inpAct) inpAct.checked = !e || e.activo !== false;
   hint.innerHTML = e && e.noYear
     ? 'Este registro proviene de importación: solo se guardan <strong>día y mes</strong>. El año mostrado al editar es solo técnico; no se usa para calcular edad.'
     : 'En avisos solo se usa el día y el mes. Si indicó año completo, puede mostrarse la edad el día del cumpleaños.';
@@ -16638,37 +16666,63 @@ function pcshRrhhSaveStaff() {
     showMsg(vc.message, 'error');
     return;
   }
-  var ymd = rrhhParseBirthYmd(inpD.value);
-  if (!ymd) {
+  var ymd = inpD.value ? rrhhParseBirthYmd(inpD.value) : '';
+  if (inpD.value && !ymd) {
     showMsg('Indique una fecha de nacimiento válida.', 'error');
     return;
   }
-  var rid = String(inpR.value || '').trim();
-  var list = pcshLoadStaffBirthdays().slice();
-  var prev = rid ? list.find(function (x) { return x.id === rid; }) : null;
-  var keepNoYear = !!(prev && prev.noYear && parseInt(ymd.slice(0, 4), 10) === 2000);
-  var rec = { id: rid || pcshRrhhUid(), name: vn.value, cargo: vc.value, dob: ymd };
-  if (keepNoYear) rec.noYear = true;
-  if (rid) {
-    var ix = list.findIndex(function (x) { return x.id === rid; });
-    if (ix >= 0) list[ix] = rec;
-    else list.push(rec);
-  } else {
-    list.push(rec);
+  var correo = String((document.getElementById('pcshRrhhInpCorreo') || {}).value || '').trim();
+  if (correo && !/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/.test(correo)) {
+    showMsg('Ingrese un correo válido.', 'error');
+    return;
   }
+  var activo = !document.getElementById('pcshRrhhInpActivo') || document.getElementById('pcshRrhhInpActivo').checked;
+  var clavePrev = String(inpR.value || '').trim();
+  var previo = clavePrev ? pcshListaPersonalUnificada().find(function (x) { return pcshClavePersonal(x.nombre) === clavePrev; }) : null;
+  var list = pcshLoadStaffBirthdays().slice();
+  var ix = previo && previo.rrhhId ? list.findIndex(function (x) { return x.id === previo.rrhhId; }) : list.findIndex(function (x) { return pcshClavePersonal(x.name) === pcshClavePersonal(vn.value); });
+  var prevRec = ix >= 0 ? list[ix] : null;
+  var keepNoYear = !!(prevRec && prevRec.noYear && ymd && parseInt(ymd.slice(0, 4), 10) === 2000);
+  var rec = { id: prevRec ? prevRec.id : pcshRrhhUid(), name: vn.value, cargo: vc.value, dob: ymd || '' };
+  if (keepNoYear) rec.noYear = true;
+  if (ix >= 0) list[ix] = rec; else list.push(rec);
   pcshSaveStaffBirthdays(list);
-  showMsg('Registro guardado', 'success');
-  pcshRrhhCloseStaffModal();
-  pcshRenderRrhhTable();
+  var tareas = [];
+  var nombrePrev = previo ? previo.nombre : '';
+  var eraConserje = !!(previo && (previo.conserje || pcshEsCargoConserje(previo.cargo)));
+  var esConserje = pcshEsCargoConserje(vc.value) || (!vc.value && eraConserje);
+  if (eraConserje && nombrePrev && nombrePrev !== vn.value) tareas.push(removeConserje(nombrePrev));
+  if (esConserje) tareas.push(addConserje(vn.value));
+  else if (eraConserje) tareas.push(removeConserje(vn.value));
+  if (typeof window.pcshAsiGuardarPersona === 'function') {
+    tareas.push(window.pcshAsiGuardarPersona({ nombre: vn.value, nombrePrev: nombrePrev, rrhhId: rec.id, cargo: vc.value, correo: correo, activo: activo }));
+  }
+  Promise.all(tareas).then(function () {
+    showMsg('Personal guardado.', 'success');
+    pcshRrhhCloseStaffModal();
+    pcshRenderRrhhTable();
+    if (typeof window.pcshAsiRefrescarPersonal === 'function') window.pcshAsiRefrescarPersonal();
+  }).catch(function (e) {
+    showMsg('No se pudo guardar el personal' + (e && e.message ? ': ' + e.message : '.'), 'error');
+  });
 }
 
 function pcshRrhhDelete(id) {
   if (!esModoAdmin() || !id) return;
-  showConfirmDialog('¿Eliminar este registro de cumpleaños?', function () {
-    var list = pcshLoadStaffBirthdays().filter(function (x) { return x.id !== id; });
+  var p = pcshListaPersonalUnificada().find(function (x) { return pcshClavePersonal(x.nombre) === id || x.rrhhId === id; });
+  if (!p) return;
+  showConfirmDialog('¿Eliminar a ' + p.nombre + ' del personal? Dejará de aparecer en turnos, cumpleaños y asistencia. Sus marcas anteriores se conservan.', function () {
+    var list = pcshLoadStaffBirthdays().filter(function (x) { return x.id !== p.rrhhId && pcshClavePersonal(x.name) !== pcshClavePersonal(p.nombre); });
     pcshSaveStaffBirthdays(list);
-    showMsg('Eliminado', 'success');
-    pcshRenderRrhhTable();
+    var tareas = [];
+    var nombreTurno = p.conserje || ((typeof conserjes !== 'undefined' && Array.isArray(conserjes) && conserjes.some(function (n) { return pcshClavePersonal(n) === pcshClavePersonal(p.nombre); })) || pcshEsCargoConserje(p.cargo) ? p.nombre : '');
+    if (nombreTurno) tareas.push(removeConserje(nombreTurno));
+    if (typeof window.pcshAsiQuitarPersona === 'function') tareas.push(window.pcshAsiQuitarPersona(p));
+    Promise.all(tareas).then(function () {
+      showMsg('Personal eliminado.', 'success');
+      pcshRenderRrhhTable();
+      if (typeof window.pcshAsiRefrescarPersonal === 'function') window.pcshAsiRefrescarPersonal();
+    }).catch(function () { showMsg('No se pudo eliminar a todo el personal.', 'error'); pcshRenderRrhhTable(); });
   });
 }
 
@@ -16835,6 +16889,7 @@ function pcshRrhhConfirmImport() {
   pcshSaveStaffBirthdays(existing);
   showMsg('Importación: ' + added + ' nuevo(s)' + (skip ? ', ' + skip + ' omitido(s)' : ''), 'success');
   pcshRenderRrhhTable();
+  if (typeof window.pcshAsiRefrescarPersonal === 'function') window.pcshAsiRefrescarPersonal();
 }
 
 function pcshRrhhCancelImport() {
@@ -16896,10 +16951,10 @@ function initPcshRrhhModule() {
       var ed = ev.target.closest('.pcsh-rrhh-edit');
       var del = ev.target.closest('.pcsh-rrhh-del');
       if (ed) {
-        var id = ed.getAttribute('data-id');
+        var id = ed.getAttribute('data-k') || ed.getAttribute('data-id');
         if (id) pcshRrhhOpenStaffModal(id);
       } else if (del) {
-        var id2 = del.getAttribute('data-id');
+        var id2 = del.getAttribute('data-k') || del.getAttribute('data-id');
         if (id2) pcshRrhhDelete(id2);
       }
     });
@@ -41673,7 +41728,7 @@ pcshInitModulosOcultos();
           '<td>' + badgeCorreo(r.correoAdminEstado) + '</td>' +
           '<td>' + badgeCorreo(r.correoEmpleadoEstado) + '</td>' +
           '<td>' + esc(r.observacion || '—') + '</td>' +
-          '<td class="cg-asi-acc">' + (reint ? accion('reenviar', r.id, 'fa-paper-plane', 'Reenviar correos') + ' ' : '') + accion('borrar', r.id, 'fa-trash', 'Eliminar marca') + '</td>' +
+          '<td class="cg-asi-acc">' + accion('editar', r.id, 'fa-pen', 'Editar marca') + ' ' + (reint ? accion('reenviar', r.id, 'fa-paper-plane', 'Reenviar correos') + ' ' : '') + accion('borrar', r.id, 'fa-trash', 'Eliminar marca') + '</td>' +
           '</tr>';
       }).join('') + '</tbody></table>';
   }
@@ -41707,14 +41762,24 @@ pcshInitModulosOcultos();
     armarPersonal();
     var activos = st.personal.filter(function (p) { return p.activo !== false; });
     llenarSelect($('cg-asi-emp'), activos, 'Seleccione su nombre');
-    var todos = st.personal.slice();
-    st.datos.forEach(function (d) { if (!empleado(d.id) && d.nombre) todos.push(d); });
+    var vistos = {}, todos = [];
+    function sumarFiltro(p) {
+      if (!p || !p.id || !p.nombre || vistos[p.id]) return;
+      vistos[p.id] = 1;
+      todos.push(p);
+    }
+    st.personal.forEach(function (p) { if (p.activo !== false) sumarFiltro(p); });
+    st.datos.forEach(function (d) {
+      if (!d.nombre) return;
+      if (d.activo !== false || d.ultimaMarcaMs || st.hist.some(function (r) { return r.personalId === d.id; }) || st.hoy.some(function (r) { return r.personalId === d.id; })) sumarFiltro(d);
+    });
     llenarSelect($('cg-asi-f-emp'), todos, 'Todos');
     pintarEstadoEmp();
     if (st.ui) pintarGuia();
     aviso(activos.length ? '' : 'Aún no hay personal habilitado para el control de asistencia. Administración puede configurarlo en RRHH.');
     renderAdmin();
     renderHoy();
+    if (typeof pcshRenderRrhhTable === 'function') pcshRenderRrhhTable();
   }
   function renderAdmin() {
     var host = $('cg-asi-personal');
@@ -41762,6 +41827,71 @@ pcshInitModulosOcultos();
     visor.hidden = false;
     visor.setAttribute('data-id', id);
     return leerFoto(id).then(function (f) { if (f && visor.getAttribute('data-id') === id) img.src = f; }).catch(function () {});
+  }
+  function editarReg(id) {
+    var r = buscarReg(id);
+    if (!r || !exigirAdmin()) return;
+    var modal = $('cg-asi-edit');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'cg-asi-edit';
+      modal.className = 'cg-asi-visor';
+      modal.innerHTML = '<form class="cg-asi-visor" style="position:static;background:transparent;padding:0" id="cg-asi-edit-form"><div style="background:var(--card-color);color:var(--text-main);border-radius:12px;padding:1rem;max-width:24rem;width:100%;text-align:left"><h3 style="margin:0 0 0.6rem">Editar marca</h3><p id="cg-asi-edit-quien" class="page-desc" style="margin:0 0 0.6rem"></p><div class="form-group"><label for="cg-asi-edit-fecha">Fecha</label><input type="date" id="cg-asi-edit-fecha" required></div><div class="form-group"><label for="cg-asi-edit-hora">Hora</label><input type="time" id="cg-asi-edit-hora" required></div><div class="form-group"><label for="cg-asi-edit-obs">Observación</label><input type="text" id="cg-asi-edit-obs" maxlength="160"></div><div class="modal-buttons" style="justify-content:flex-end"><button type="button" class="btn btn-secondary" id="cg-asi-edit-cancel">Cancelar</button><button type="submit" class="btn btn-primary">Guardar</button></div></div></form>';
+      modal.addEventListener('click', function (e) { if (e.target === modal) modal.hidden = true; });
+      document.body.appendChild(modal);
+      $('cg-asi-edit-cancel').onclick = function () { modal.hidden = true; };
+      $('cg-asi-edit-form').onsubmit = function (ev) { ev.preventDefault(); guardarEdicionMarca(); };
+    }
+    modal.hidden = false;
+    modal.setAttribute('data-id', id);
+    $('cg-asi-edit-quien').textContent = r.nombre + ' · ' + tipoTxt(r.tipo);
+    $('cg-asi-edit-fecha').value = r.fecha || '';
+    $('cg-asi-edit-hora').value = r.hora || '';
+    $('cg-asi-edit-obs').value = r.observacion || '';
+  }
+  function msChile(fecha, hora) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha || '') || !/^\d{2}:\d{2}$/.test(hora || '')) return NaN;
+    var obj = Date.parse(fecha + 'T' + hora + ':00Z');
+    var ms = obj;
+    for (var i = 0; i < 3; i++) {
+      var p = partes(ms);
+      var visto = Date.parse(p.fecha + 'T' + p.hora + ':00Z');
+      if (visto === obj) return ms;
+      ms += obj - visto;
+    }
+    return ms;
+  }
+  function guardarEdicionMarca() {
+    var modal = $('cg-asi-edit');
+    var r = buscarReg(modal && modal.getAttribute('data-id'));
+    if (!r || !exigirAdmin()) return;
+    var fecha = $('cg-asi-edit-fecha').value, hora = $('cg-asi-edit-hora').value;
+    var ms = msChile(fecha, hora);
+    if (!isFinite(ms)) { showMsg('Indique fecha y hora válidas.', 'warn'); return; }
+    if (ms > Date.now() + 60000) { showMsg('No se pueden registrar horas futuras.', 'warn'); return; }
+    var obs = $('cg-asi-edit-obs').value.trim();
+    var patch = {
+      ms: ms, iso: new Date(ms).toISOString(), fecha: fecha, hora: hora, mes: fecha.slice(0, 7), observacion: obs,
+      editado: true, editadoPor: quien(), editadoAt: new Date().toISOString(),
+      horaOriginal: r.horaOriginal || r.hora, fechaOriginal: r.fechaOriginal || r.fecha, msOriginal: r.msOriginal || r.ms
+    };
+    db.collection(COL_REG).where('personalId', '==', r.personalId).get().then(function (snap) {
+      var otros = leerLista(snap).filter(function (x) { return x.personalId === r.personalId && x.id !== r.id; }).sort(function (a, b) { return (Number(a.ms) || 0) - (Number(b.ms) || 0); });
+      if (otros.some(function (x) { return Number(x.ms) === ms; })) throw new Error('ya existe otra marca a esa hora');
+      if (r.tipo === 'salida') {
+        var prev = otros.filter(function (x) { return Number(x.ms) < ms; }).pop();
+        if (prev && prev.tipo === 'entrada' && ms - Number(prev.ms) < MAX_TURNO_MS) patch.duracionMin = Math.round((ms - Number(prev.ms)) / 60000);
+        else patch.duracionMin = firebase.firestore.FieldValue.delete();
+      }
+      return db.collection(COL_REG).doc(r.id).update(patch).then(function () {
+        var p = empleado(r.personalId);
+        if (!p || p.ultimaMarcaId !== r.id) return null;
+        return db.collection(COL_PER).doc(r.personalId).update({ ultimaMarca: r.tipo, ultimaMarcaMs: ms, ultimaMarcaId: r.id });
+      });
+    }).then(function () {
+      modal.hidden = true;
+      showMsg('Marca actualizada.', 'success');
+    }).catch(function (e) { fallo(e, 'No se pudo editar la marca'); });
   }
   function borrarReg(id) {
     var r = buscarReg(id);
@@ -41891,6 +42021,7 @@ pcshInitModulosOcultos();
       if (!a) return;
       var id = a.getAttribute('data-id'), act = a.getAttribute('data-asi-act');
       if (act === 'foto') return verFoto(id);
+      if (act === 'editar') return editarReg(id);
       if (act === 'reenviar') return reenviar(id);
       if (act === 'borrar') borrarReg(id);
     });
@@ -41929,6 +42060,26 @@ pcshInitModulosOcultos();
   };
   window.pcshAsiRefrescarPersonal = function () {
     if (st.iniciado) renderPersonal();
+  };
+  window.pcshAsiDatosPersonal = function () { return st.datos.slice(); };
+  window.pcshAsiGuardarPersona = function (p) {
+    if (!fsOk() || !p || !p.nombre) return Promise.resolve();
+    var k = clave(p.nombre);
+    var actual = st.datos.filter(function (d) { return (p.rrhhId && d.rrhhId === p.rrhhId) || clave(d.nombre) === clave(p.nombrePrev || p.nombre) || clave(d.nombre) === k; })[0];
+    var id = actual ? actual.id : 'p_' + k;
+    return db.collection(COL_PER).doc(id).set({
+      nombre: p.nombre, rrhhId: p.rrhhId || '', cargo: p.cargo || '', correo: p.correo || '', activo: p.activo !== false, actualizadoAt: new Date().toISOString()
+    }, { merge: true });
+  };
+  window.pcshAsiQuitarPersona = function (p) {
+    if (!fsOk() || !p) return Promise.resolve();
+    var id = p.asiId;
+    if (!id) {
+      var d = st.datos.filter(function (x) { return clave(x.nombre) === clave(p.nombre); })[0];
+      id = d && d.id;
+    }
+    if (!id) return Promise.resolve();
+    return db.collection(COL_PER).doc(id).set({ activo: false, actualizadoAt: new Date().toISOString() }, { merge: true });
   };
   window.pcshAsiAdminAbrir = function () {
     if (!esAdmin()) return;
