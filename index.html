@@ -9276,7 +9276,7 @@ window.PcshAgenda = (function () {
     });
     if (l.length) h += '<div class="ag-list">' + l.map(function (x) { return item(x, l.length === 1); }).join('') + '</div>';
     else {
-      var vacio = !S.cargado ? 'Cargando agenda…' : S.error && !todos().length ? 'No se pudo cargar la agenda de Gestión.' : !S.data && !S.fallback.length ? 'La agenda aparecerá cuando Administración abra Gestión.' : 'Sin actividades para este día.';
+      var vacio = !S.cargado ? 'Cargando agenda…' : S.error && !todos().length ? 'No se pudo cargar la agenda de Gestión.' : !S.data && !S.fallback.length ? 'La agenda aparecerá cuando Administración abra o recargue Gestión.' : 'Sin actividades para este día.';
       h += '<div class="ag-empty">' + vacio + '</div>';
     }
     var base = d > S.hoy ? d : sumar(S.hoy, -1);
@@ -9327,7 +9327,7 @@ window.PcshAgenda = (function () {
     if (S.data && S.data.actualizadoAt) {
       var t = new Date(S.data.actualizadoAt);
       if (!isNaN(t)) pie += ' Última actualización: ' + t.toLocaleString('es-CL', { timeZone: 'America/Santiago', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(/\.$/, '') + '.';
-    } else if (!S.data && S.fallback.length) pie = 'Mostrando solo espacios comunes. Las mudanzas aparecerán cuando Administración abra Gestión.';
+    } else if (!S.data && S.fallback.length) pie = 'Mostrando solo espacios comunes. Las mudanzas aparecerán cuando Administración abra o recargue Gestión.';
     body.innerHTML = h + '<p class="ag-foot">' + esc(pie) + '</p>';
     if (fk && fk[0]) {
       var el = Array.prototype.filter.call(body.querySelectorAll('[data-ag="' + fk[0] + '"]'), function (b) { return b.getAttribute('data-v') === fk[1] && b.className.split(' ')[0] === fk[2]; })[0];
@@ -9398,11 +9398,127 @@ window.PcshAgenda = (function () {
     t.firstElementChild.className = 'fa-solid ' + (off ? 'fa-chevron-down' : 'fa-chevron-up');
   }
   function recibir(d) {
-    S.data = normalizar(d);
+    var n = normalizar(d);
     S.cargado = true;
     S.error = false;
-    try { if (S.data) localStorage.setItem(LS, JSON.stringify(S.data)); else localStorage.removeItem(LS); } catch (e) {}
+    if (!n) {
+      if (!S.directo) { S.data = null; try { localStorage.removeItem(LS); } catch (e) {} }
+      pintar();
+      leerDirecto();
+      return;
+    }
+    S.directo = false;
+    S.data = n;
+    try { localStorage.setItem(LS, JSON.stringify(S.data)); } catch (e) {}
     pintar();
+  }
+
+  // Respaldo: si Gestión aún no publicó la agenda y este navegador tiene sesión de Gestión, se lee directamente.
+  var BASE_G = 'projects/administracion-41391/databases/(default)/documents';
+  async function gFetch(token, ruta, body) {
+    var o = { headers: { Authorization: 'Bearer ' + token } };
+    if (body) { o.method = 'POST'; o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
+    var r = await pcshFetchConLimite('https://firestore.googleapis.com/v1/' + BASE_G + ruta, o, 15000);
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error('Gestión ' + r.status);
+    return r.json();
+  }
+  async function gDocs(token, mod, desde) {
+    var lim = function (op, id) { return { fieldFilter: { field: { fieldPath: '__name__' }, op: op, value: { referenceValue: BASE_G + '/comunidad/' + id } } }; };
+    var res = await gFetch(token, ':runQuery', { structuredQuery: {
+      from: [{ collectionId: 'comunidad' }],
+      where: { compositeFilter: { op: 'AND', filters: [lim('GREATER_THAN_OR_EQUAL', mod + '_' + desde), lim('LESS_THAN', mod + '`')] } },
+      orderBy: [{ field: { fieldPath: '__name__' }, direction: 'ASCENDING' }]
+    } });
+    var docs = {};
+    (res || []).forEach(function (x) {
+      if (!x.document) return;
+      docs[x.document.name.split('/').pop()] = pcshLeerValorFirestore({ mapValue: { fields: x.document.fields || {} } });
+    });
+    return docs;
+  }
+  function gLista(mod, docs, desde) {
+    var re = new RegExp('^' + mod + '_(archivo_)?(\\d{4}-\\d{2})$');
+    var porMes = {};
+    Object.keys(docs).forEach(function (id) {
+      var m = id.match(re);
+      if (!m || m[2] < desde) return;
+      var d = docs[id];
+      var l = Array.isArray(d.datos) ? d.datos : (d.datos && typeof d.datos === 'object' ? Object.keys(d.datos).map(function (k) { return d.datos[k]; }) : []);
+      if (d.partido === true) {
+        l = [];
+        for (var i = 0; i < (d.partes || 0); i++) {
+          var p = docs[id + '__p_' + String(i).padStart(4, '0')];
+          if (p && Array.isArray(p.datos)) l = l.concat(p.datos);
+        }
+      }
+      (porMes[m[2]] || (porMes[m[2]] = {}))[m[1] ? 'arc' : 'act'] = l.filter(function (x) { return x && typeof x === 'object'; });
+    });
+    var out = [], vis = {};
+    Object.keys(porMes).sort().forEach(function (mes) {
+      var s = porMes[mes];
+      ((s.act && s.act.length) ? s.act : (s.arc || [])).forEach(function (r, i) {
+        var k = r.id != null && r.id !== '' ? String(r.id) : mes + '_' + i;
+        if (vis[k] != null) { out[vis[k]] = r; return; }
+        vis[k] = out.length; out.push(r);
+      });
+    });
+    return out;
+  }
+  function gFecha(f) {
+    if (!f) return '';
+    if (typeof f === 'object' && typeof f.seconds === 'number') return ymdDe(new Date(f.seconds * 1000));
+    var s = String(f).trim(), m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (m) return m[1] + '-' + p2(+m[2]) + '-' + p2(+m[3]);
+    m = s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})$/);
+    return m ? m[3] + '-' + p2(+m[2]) + '-' + p2(+m[1]) : '';
+  }
+  async function leerDirecto() {
+    if (S.leyendo || (S.data && !S.directo)) return;
+    S.leyendo = true;
+    try {
+      var token = await pcshIdTokenCorreoGestion();
+      if (!token) return;
+      var desde = mesMas(hoyYmd().slice(0, 7), -1);
+      var r = await Promise.all([gDocs(token, 'mudanzas', desde), gDocs(token, 'espacios', desde), gFetch(token, '/comunidad/config-recursos').catch(function () { return null; })]);
+      var cfg = (r[2] && r[2].fields && pcshLeerValorFirestore({ mapValue: { fields: r[2].fields } }).valores) || {};
+      var t = function (v, n) { return String(v == null ? '' : v).trim().slice(0, n || 120); };
+      var c = function (k, def, n) { return t(cfg[k] != null && cfg[k] !== '' ? cfg[k] : def, n); };
+      var items = [];
+      gLista('mudanzas', r[0], desde).forEach(function (m, i) {
+        var est = String(m.estado || '').toLowerCase();
+        if (est === 'cancelada' || est === 'cancelado' || m.cancelada === true || m.cancelada === 'si') return;
+        var f = gFecha(m.fecha);
+        if (!f || f.slice(0, 7) < desde) return;
+        var a = String(m.autorizada == null ? '' : m.autorizada).toLowerCase();
+        var estado = /^(espera|en-espera|pendiente|en espera)$/.test(a) ? 'pendiente' : (m.autorizada === 'si' || m.autorizada === true) ? 'si' : (m.autorizada === 'no' || m.autorizada === false) ? 'no' : (m.selloAutorizado ? 'si' : 'no');
+        var faltan = estado === 'pendiente' && Array.isArray(m.docsFaltantes) ? m.docsFaltantes.slice(0, 8).map(function (x) { return t(String(x).replace(/\s*\([^)]*\$[^)]*\)/g, ''), 140); }) : [];
+        items.push({ id: 'm_' + t(m.id != null ? m.id : i, 60), tipo: 'mudanza', fecha: f, unidad: t(m.departamento || m.depto, 20), nombre: t(m.nombre),
+          movimiento: m.movimiento === 'salida' ? 'salida' : 'ingreso', residente: t(m.tipo, 20), estado: estado, faltan: faltan, corredor: t(m.corredor) });
+      });
+      if (cfg.fnSyncEspacios !== false) gLista('espacios', r[1], desde).forEach(function (e, i) {
+        if (e.cancelada === true || e.estado === 'cancelado' || e.estado === 'cancelada') return;
+        var f = gFecha(e.fecha);
+        if (!f || f.slice(0, 7) < desde) return;
+        var aseo = (e.aplicaAseo !== undefined && e.aplicaAseo !== null) ? e.aplicaAseo : e.aplicaCobro;
+        items.push({ id: 'e_' + t(e.id != null ? e.id : i, 60), tipo: 'espacio', fecha: f, unidad: t(e.departamento || e.depto, 20), nombre: t(e.nombre), espacio: t(e.espacio), aseo: aseo === 'si', folio: t(e.folio, 40) });
+      });
+      if (S.data && !S.directo) return;
+      S.directo = true;
+      S.error = false;
+      S.cargado = true;
+      S.data = normalizar({ desde: desde, items: items, actualizadoAt: new Date().toISOString(), info: {
+        mudanzaIngreso: c('mudanzaIngreso', 'Inés de Suárez 7624'),
+        mudanzaRestriccion: c('mudanzaRestriccion', 'Prohibido camión de gran tamaño que dañe suelo o losa (sin excepción).', 300),
+        mudanzaSemana: c('mudanzaHorarioSemana', 'Mañana 09:00–13:30\nTarde 13:30–18:00', 200),
+        mudanzaSabado: c('mudanzaHorarioSabado', 'Único 09:00–15:00', 200),
+        mudanzaNota: c('mudanzaHorarioNota', 'No domingo ni festivos'),
+        reservaInicio: c('reservaInicio', '10:00', 5), reservaFin: c('reservaFin', '22:00', 5)
+      } });
+      pintar();
+    } catch (e) {
+      console.warn('[pcsh] agenda directa', e);
+    } finally { S.leyendo = false; }
   }
   function reservas(list) {
     var out = [];
@@ -9445,11 +9561,18 @@ window.PcshAgenda = (function () {
         recibir(snap.exists ? snap.data() : null);
       }, function (err) {
         console.warn('[pcsh] agendaGestion', err);
-        S.error = true; S.cargado = true; pintar();
+        S.error = true; S.cargado = true;
+        if (S.data) S.directo = true;
+        pintar();
+        leerDirecto();
       });
-    } else S.cargado = true;
+    } else { S.cargado = true; if (S.data) S.directo = true; leerDirecto(); }
     pintar();
-    setInterval(function () { if (hoyYmd() !== S.hoy) pintar(); }, 60000);
+    var tick = 0;
+    setInterval(function () {
+      if (hoyYmd() !== S.hoy) pintar();
+      if (++tick % 3 === 0 && (!S.data || S.directo)) leerDirecto();
+    }, 60000);
   }
   return { iniciar: iniciar, reservas: reservas };
 })();
