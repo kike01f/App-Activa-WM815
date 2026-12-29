@@ -169,13 +169,13 @@
       border-color: var(--blue-400);
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-500) 22%, transparent);
     }
-    #mainApp button:not(.sidebar-btn):not(.chat-send):not(.chat-emoji-toggle):not(.chat-cita-nov-toggle):not(.cg-nov-dest-item):not(.pcsh-dash-tile--btn),
+    #mainApp button:not(.sidebar-btn):not(.chat-send):not(.chat-emoji-toggle):not(.chat-cita-nov-toggle):not(.cg-nov-dest-item):not(.pcsh-dash-tile--btn):not(:where(#pcshAgenda button)),
     .modal-content button {
       background: var(--blue-500); color: var(--on-accent); border: none; font-weight: 700; cursor: pointer;
       padding: 0.55rem 1rem; border-radius: 8px; font-family: inherit;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     }
-    #mainApp button:not(.sidebar-btn):not(.chat-send):not(.chat-emoji-toggle):not(.chat-cita-nov-toggle):not(.cg-nov-dest-item):not(.pcsh-dash-tile--btn):hover,
+    #mainApp button:not(.sidebar-btn):not(.chat-send):not(.chat-emoji-toggle):not(.chat-cita-nov-toggle):not(.cg-nov-dest-item):not(.pcsh-dash-tile--btn):not(:where(#pcshAgenda button)):hover,
     .modal-content button:hover { background: var(--blue-400); }
     .msg { margin: 10px 0; padding: 10px; border-radius: 10px; font-weight: 600; text-align: center; max-width: 420px; margin-left: auto; margin-right: auto; }
     /* Avisos siempre visibles en el campo visual (no quedan fuera al hacer scroll) */
@@ -4101,6 +4101,92 @@ body.carga-bloqueada { overflow: hidden; }
     #tabPersonal .pcsh-mod-row input[type="checkbox"]:checked::after { transform: translate(1rem, -50%); }
     #tabPersonal .pcsh-mod-row input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent-color); outline-offset: 2px; }
     #tabPersonal .pcsh-mod-row input[type="checkbox"]:disabled { opacity: 0.5; }
+
+    /* Agenda de mudanzas y espacios comunes */
+    #pcshAgenda { --ag-m: #38bdf8; --ag-e: #a78bfa; --ag-w: #fbbf24; --ag-d: #f87171; container-type: inline-size; }
+    #pcshAgenda [hidden] { display: none !important; }
+    #pcshAgenda button { font-family: inherit; cursor: pointer; }
+    #pcshAgenda button:focus-visible { outline: 2px solid var(--blue-400); outline-offset: 1px; }
+    #pcshAgenda .ag-h-sum { font-size: 0.78rem; color: var(--text-secondary); }
+    #pcshAgenda .ag-h-sum b { color: var(--text-main); }
+    #pcshAgenda .ag-ico { display: inline-grid; place-items: center; width: 1.8rem; height: 1.8rem; padding: 0; border-radius: 7px; border: 1px solid var(--border-color); background: var(--gray-100); color: var(--text-main); font-size: 0.75rem; }
+    #pcshAgenda .ag-ico:hover:not(:disabled) { border-color: var(--blue-400); }
+    #pcshAgenda .ag-ico:disabled { opacity: 0.35; cursor: default; }
+    #pcshAgenda .ag-b { padding: 0.6rem 0.7rem; }
+    #pcshAgenda .ag-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-bottom: 0.55rem; }
+    #pcshAgenda .ag-chip { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.22rem 0.6rem; border-radius: 999px; border: 1px solid var(--border-color); background: var(--gray-100); color: var(--text-secondary); font-size: 0.76rem; font-weight: 600; transition: background .15s, border-color .15s; }
+    #pcshAgenda .ag-chip[aria-pressed="true"] { color: var(--text-main); border-color: var(--c, var(--blue-400)); background: color-mix(in srgb, var(--c, var(--blue-500)) 20%, var(--gray-100)); }
+    #pcshAgenda .ag-chip small { opacity: 0.8; font-weight: 500; }
+    #pcshAgenda .ag-dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--c, var(--blue-400)); flex: none; }
+    #pcshAgenda .is-mudanza { --c: var(--ag-m); }
+    #pcshAgenda .is-espacio { --c: var(--ag-e); }
+    #pcshAgenda .ag-next { margin-left: auto; display: inline-flex; align-items: center; gap: 0.4rem; max-width: 100%; padding: 0.22rem 0.6rem; border-radius: 8px; border: 1px dashed color-mix(in srgb, var(--c) 60%, transparent); background: color-mix(in srgb, var(--c) 10%, transparent); color: var(--text-main); font-size: 0.76rem; text-align: left; }
+    #pcshAgenda .ag-next i { color: var(--c); }
+    #pcshAgenda .ag-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+    @container (min-width: 640px) { #pcshAgenda .ag-grid { grid-template-columns: minmax(260px, 330px) minmax(0, 1fr); } }
+    #pcshAgenda .ag-cal { background: var(--gray-100); border: 1px solid var(--border-color); border-radius: 10px; padding: 0.5rem; align-self: start; }
+    #pcshAgenda .ag-nav { display: flex; align-items: center; gap: 0.3rem; margin-bottom: 0.4rem; }
+    #pcshAgenda .ag-mes { flex: 1; text-align: center; font-weight: 700; font-size: 0.88rem; text-transform: capitalize; }
+    #pcshAgenda .ag-hoy { padding: 0 0.5rem; height: 1.8rem; border-radius: 7px; border: 1px solid var(--border-color); background: transparent; color: var(--text-secondary); font-size: 0.72rem; font-weight: 600; }
+    #pcshAgenda .ag-hoy:hover { color: var(--text-main); border-color: var(--blue-400); }
+    #pcshAgenda .ag-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; animation: agIn .18s ease; }
+    @keyframes agIn { from { opacity: 0.3; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+    #pcshAgenda .ag-wd { text-align: center; font-size: 0.66rem; font-weight: 700; color: var(--gray-500); padding-bottom: 0.15rem; }
+    #pcshAgenda .ag-day { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 2.25rem; padding: 0; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--gray-700); font-size: 0.78rem; transition: background .12s, transform .12s; }
+    #pcshAgenda .ag-day:hover { background: var(--gray-200); transform: translateY(-1px); }
+    #pcshAgenda .ag-day.is-past { opacity: 0.45; }
+    #pcshAgenda .ag-day.is-out { opacity: 0.25; }
+    #pcshAgenda .ag-day.is-out.has { opacity: 0.55; }
+    #pcshAgenda .ag-day.is-fer { color: #fca5a5; }
+    #pcshAgenda .ag-day.has { background: color-mix(in srgb, var(--c, var(--blue-500)) 13%, transparent); color: var(--text-main); font-weight: 700; }
+    #pcshAgenda .ag-day.has.mix { background: linear-gradient(135deg, color-mix(in srgb, var(--ag-m) 22%, transparent), color-mix(in srgb, var(--ag-e) 22%, transparent)); }
+    #pcshAgenda .ag-day.is-today { border-color: var(--blue-500); color: var(--blue-400); }
+    #pcshAgenda .ag-day.is-sel { background: var(--blue-500); border-color: var(--blue-500); color: var(--on-accent); opacity: 1; font-weight: 800; }
+    #pcshAgenda .ag-marks { display: flex; gap: 2px; height: 4px; }
+    #pcshAgenda .ag-marks i { width: 7px; height: 4px; border-radius: 2px; background: var(--c); }
+    #pcshAgenda .ag-day.is-sel .ag-marks i { box-shadow: 0 0 0 1px var(--on-accent); }
+    #pcshAgenda .ag-day .ag-flag { position: absolute; top: 2px; right: 2px; width: 5px; height: 5px; border-radius: 50%; background: var(--ag-w); }
+    #pcshAgenda .ag-day .ag-flag.bad { background: var(--ag-d); }
+    #pcshAgenda .ag-leg { display: flex; flex-wrap: wrap; gap: 0.25rem 0.7rem; margin-top: 0.4rem; font-size: 0.68rem; color: var(--text-secondary); }
+    #pcshAgenda .ag-leg span { display: inline-flex; align-items: center; gap: 0.3rem; }
+    #pcshAgenda .ag-side { min-width: 0; }
+    #pcshAgenda .ag-sh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.5rem; margin-bottom: 0.4rem; }
+    #pcshAgenda .ag-sh strong { font-size: 0.9rem; }
+    #pcshAgenda .ag-sh strong::first-letter { text-transform: uppercase; }
+    #pcshAgenda .ag-sh span { font-size: 0.74rem; color: var(--text-secondary); }
+    #pcshAgenda .ag-note { --c: var(--ag-w); display: flex; gap: 0.4rem; align-items: flex-start; margin-bottom: 0.4rem; padding: 0.35rem 0.55rem; border-radius: 8px; font-size: 0.75rem; line-height: 1.35; background: color-mix(in srgb, var(--c, var(--ag-w)) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c, var(--ag-w)) 35%, transparent); }
+    #pcshAgenda .ag-note i { color: var(--c, var(--ag-w)); margin-top: 0.12rem; }
+    #pcshAgenda .ag-list { display: grid; gap: 0.35rem; max-height: 26rem; overflow-y: auto; padding-right: 2px; }
+    #pcshAgenda .ag-item { border: 1px solid var(--border-color); border-left: 3px solid var(--c); border-radius: 8px; background: var(--gray-100); overflow: hidden; flex: none; }
+    #pcshAgenda .ag-row { display: flex; align-items: center; gap: 0.55rem; width: 100%; padding: 0.4rem 0.55rem; border: 0; background: transparent; color: var(--text-main); text-align: left; }
+    #pcshAgenda .ag-row:hover { background: color-mix(in srgb, var(--c) 8%, transparent); }
+    #pcshAgenda .ag-badge { display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 8px; flex: none; background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); font-size: 0.8rem; }
+    #pcshAgenda .ag-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+    #pcshAgenda .ag-txt b { font-size: 0.82rem; font-weight: 650; }
+    #pcshAgenda .ag-txt span { font-size: 0.73rem; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #pcshAgenda .ag-st { flex: none; padding: 0.1rem 0.45rem; border-radius: 999px; font-size: 0.68rem; font-weight: 700; color: var(--s); background: color-mix(in srgb, var(--s) 15%, transparent); }
+    #pcshAgenda .ag-st.ok { --s: #4ade80; }
+    #pcshAgenda .ag-st.warn { --s: var(--ag-w); }
+    #pcshAgenda .ag-st.bad { --s: var(--ag-d); }
+    #pcshAgenda .ag-st.info { --s: var(--c); }
+    #pcshAgenda .ag-chev { font-size: 0.65rem; color: var(--gray-500); transition: transform .15s; }
+    #pcshAgenda .ag-item.open .ag-chev { transform: rotate(180deg); }
+    #pcshAgenda .ag-det { padding: 0.45rem 0.6rem 0.55rem; border-top: 1px solid var(--border-color); font-size: 0.76rem; line-height: 1.4; animation: agIn .15s ease; }
+    #pcshAgenda .ag-det dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.2rem 0.7rem; margin: 0; }
+    #pcshAgenda .ag-det dt { color: var(--text-secondary); }
+    #pcshAgenda .ag-det dd { margin: 0; overflow-wrap: anywhere; }
+    #pcshAgenda .ag-acts { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.5rem; }
+    #pcshAgenda .ag-empty { padding: 0.8rem; border: 1px dashed var(--border-color); border-radius: 8px; text-align: center; font-size: 0.78rem; color: var(--text-secondary); }
+    #pcshAgenda .ag-up { margin-top: 0.6rem; }
+    #pcshAgenda .ag-up h4 { margin: 0 0 0.3rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--gray-500); }
+    #pcshAgenda .ag-upl { display: flex; gap: 0.35rem; overflow-x: auto; padding-bottom: 3px; }
+    #pcshAgenda .ag-u { flex: none; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-width: 6.4rem; max-width: 9rem; padding: 0.3rem 0.5rem; border-radius: 8px; border: 1px solid var(--border-color); border-top: 2px solid var(--c); background: var(--gray-100); color: var(--text-main); text-align: left; font-size: 0.72rem; transition: transform .12s, border-color .12s; }
+    #pcshAgenda .ag-u:hover { transform: translateY(-1px); border-color: var(--c); }
+    #pcshAgenda .ag-u b { font-size: 0.74rem; }
+    #pcshAgenda .ag-u span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-secondary); }
+    #pcshAgenda .ag-foot { margin: 0.5rem 0 0; font-size: 0.68rem; color: var(--gray-500); }
+    @container (max-width: 420px) { #pcshAgenda .ag-next { margin-left: 0; } #pcshAgenda .ag-row { flex-wrap: wrap; } }
+    @media (prefers-reduced-motion: reduce) { #pcshAgenda * { animation: none !important; transition: none !important; } }
   </style>
 </head>
 <body>
@@ -4178,6 +4264,14 @@ body.carga-bloqueada { overflow: hidden; }
       <div class="card-b" id="pcshDashInner"><p class="page-desc" style="margin:0">Cargando…</p></div>
     </section>
     <div id="dash-festive-mount" class="cg-dash-festive-mount" aria-live="polite"></div>
+    <section class="card" id="pcshAgenda" aria-labelledby="pcshAgendaTitle">
+      <div class="card-h">
+        <h3 id="pcshAgendaTitle"><i class="fa-solid fa-calendar-days" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Agenda de mudanzas y espacios</h3>
+        <span class="ag-h-sum" id="pcshAgendaSum" aria-live="polite"></span>
+        <button type="button" class="ag-ico" id="pcshAgendaToggle" aria-expanded="true" aria-controls="pcshAgendaBody" title="Contraer agenda" aria-label="Contraer agenda"><i class="fa-solid fa-chevron-up" aria-hidden="true"></i></button>
+      </div>
+      <div class="card-b ag-b" id="pcshAgendaBody"><p class="page-desc" style="margin:0">Cargando agenda…</p></div>
+    </section>
     <div class="card">
       <div class="card-h"><h3><i class="fa-solid fa-clipboard-list" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Control de turno</h3></div>
       <div class="card-b">
@@ -8987,6 +9081,378 @@ function pcshInitMejorasGestionSync() {
     }
   );
 }
+
+/* ---------- Agenda de mudanzas y espacios comunes publicada por Gestión ---------- */
+window.PcshAgenda = (function () {
+  var LS = 'pcsh_agenda_gestion_v1';
+  var LS_OFF = 'pcsh_agenda_contraida';
+  var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  var DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+  var S = { data: null, fallback: [], unsub: null, filtro: 'todo', sel: '', mes: '', abierto: '', hoy: '', error: false, cargado: false, manual: false, fer: {} };
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+  }
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function fecha(ymd) { var a = ymd.split('-'); return new Date(+a[0], +a[1] - 1, +a[2], 12); }
+  function ymdDe(d) { return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); }
+  function sumar(ymd, n) { var d = fecha(ymd); d.setDate(d.getDate() + n); return ymdDe(d); }
+  function dif(a, b) { return Math.round((fecha(b) - fecha(a)) / 86400000); }
+  function mesMas(mes, n) { var a = mes.split('-'); var d = new Date(+a[0], +a[1] - 1 + n, 1); return d.getFullYear() + '-' + p2(d.getMonth() + 1); }
+  function hoyYmd() { try { return pcshSantiagoYmd(); } catch (e) { return ymdDe(new Date()); } }
+  function relativo(ymd) {
+    var n = dif(S.hoy, ymd);
+    if (n === 0) return 'Hoy';
+    if (n === 1) return 'Mañana';
+    if (n === -1) return 'Ayer';
+    return n > 0 ? 'En ' + n + ' días' : 'Hace ' + (-n) + ' días';
+  }
+  function corta(ymd) { var d = fecha(ymd); return DIAS[d.getDay()].slice(0, 3) + ' ' + d.getDate() + ' ' + MESES[d.getMonth()].slice(0, 3); }
+  function larga(ymd) { var d = fecha(ymd); return DIAS[d.getDay()] + ' ' + d.getDate() + ' de ' + MESES[d.getMonth()]; }
+  function feriado(ymd) {
+    var y = ymd.slice(0, 4);
+    if (!S.fer[y]) {
+      var m = {};
+      try {
+        if (typeof window.pcshChileFeriadosForYear !== 'function') return '';
+        (window.pcshChileFeriadosForYear(+y) || []).forEach(function (f) { m[f.ymd] = f.name; });
+      } catch (e) {}
+      S.fer[y] = m;
+    }
+    return S.fer[y][ymd] || '';
+  }
+  function info() { return (S.data && S.data.info) || {}; }
+  function todos() { return S.data ? S.data.items : S.fallback; }
+  function visibles() { return todos().filter(function (x) { return S.filtro === 'todo' || x.tipo === S.filtro; }); }
+  function porDia(list) {
+    var m = {};
+    list.forEach(function (x) { (m[x.fecha] || (m[x.fecha] = [])).push(x); });
+    return m;
+  }
+  function esM(x) { return x.tipo === 'mudanza'; }
+  function titulo(x) { return esM(x) ? (x.movimiento === 'salida' ? 'Mudanza de salida' : 'Mudanza de ingreso') : (x.espacio || 'Espacio común'); }
+  function icono(x) { return esM(x) ? (x.movimiento === 'salida' ? 'fa-truck-moving' : 'fa-truck-ramp-box') : 'fa-champagne-glasses'; }
+  function unidad(x) { return x.unidad ? 'Unidad ' + x.unidad : 'Sin unidad'; }
+  function alerta(x) {
+    if (!esM(x)) return '';
+    if (x.estado === 'no') return 'bad';
+    if (x.estado === 'pendiente') return 'warn';
+    return '';
+  }
+  function estado(x) {
+    if (esM(x)) {
+      if (x.estado === 'si') return '<span class="ag-st ok">Autorizada</span>';
+      if (x.estado === 'pendiente') return '<span class="ag-st warn">Pendiente</span>';
+      return '<span class="ag-st bad">No autorizada</span>';
+    }
+    return x.aseo ? '<span class="ag-st info">Con aseo</span>' : '';
+  }
+  function normalizar(d) {
+    if (!d || !Array.isArray(d.items)) return null;
+    var items = d.items.filter(function (x) {
+      return x && (x.tipo === 'mudanza' || x.tipo === 'espacio') && /^\d{4}-\d{2}-\d{2}$/.test(String(x.fecha || ''));
+    }).map(function (x, i) { return Object.assign({}, x, { id: String(x.id || ('a' + i)) }); });
+    items.sort(function (a, b) { return a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : (a.tipo === b.tipo ? 0 : a.tipo === 'mudanza' ? -1 : 1); });
+    return { items: items, info: d.info || {}, desde: String(d.desde || ''), actualizadoAt: String(d.actualizadoAt || '') };
+  }
+  function proxima(list, desde) {
+    for (var i = 0; i < list.length; i++) if (list[i].fecha >= desde) return list[i];
+    return null;
+  }
+  function irA(ymd) { S.sel = ymd; S.mes = ymd.slice(0, 7); S.abierto = ''; }
+  function elegirInicial() {
+    var p = proxima(visibles(), S.hoy);
+    irA(p ? p.fecha : S.hoy);
+  }
+  function limites() {
+    var min = (S.data && /^\d{4}-\d{2}$/.test(S.data.desde)) ? S.data.desde : mesMas(S.hoy.slice(0, 7), -1);
+    var l = todos();
+    var ult = l.length ? l[l.length - 1].fecha.slice(0, 7) : '';
+    var max = mesMas(S.hoy.slice(0, 7), 2);
+    if (ult > max) max = ult;
+    if (l.length && l[0].fecha.slice(0, 7) < min) min = l[0].fecha.slice(0, 7);
+    return { min: min, max: max };
+  }
+
+  function calendario(map) {
+    var a = S.mes.split('-');
+    var y = +a[0], m = +a[1] - 1;
+    var lim = limites();
+    var ini = (new Date(y, m, 1).getDay() + 6) % 7;
+    var total = new Date(y, m + 1, 0).getDate();
+    var celdas = Math.ceil((ini + total) / 7) * 7;
+    var primero = sumar(S.mes + '-01', -ini);
+    var h = '<div class="ag-cal"><div class="ag-nav">' +
+      '<button type="button" class="ag-ico" data-ag="mes" data-v="-1" aria-label="Mes anterior"' + (S.mes <= lim.min ? ' disabled' : '') + '><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>' +
+      '<span class="ag-mes" aria-live="polite">' + MESES[m] + ' ' + y + '</span>' +
+      '<button type="button" class="ag-ico" data-ag="mes" data-v="1" aria-label="Mes siguiente"' + (S.mes >= lim.max ? ' disabled' : '') + '><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>' +
+      '<button type="button" class="ag-hoy" data-ag="hoy">Hoy</button></div><div class="ag-days" role="group" aria-label="Días del mes">';
+    ['L', 'M', 'M', 'J', 'V', 'S', 'D'].forEach(function (w) { h += '<span class="ag-wd" aria-hidden="true">' + w + '</span>'; });
+    for (var i = 0; i < celdas; i++) {
+      var d = sumar(primero, i);
+      var l = map[d] || [];
+      var nm = l.filter(esM).length, ne = l.length - nm;
+      var fer = feriado(d);
+      var cls = 'ag-day';
+      if (d.slice(0, 7) !== S.mes) cls += ' is-out';
+      else if (d < S.hoy) cls += ' is-past';
+      if (fer) cls += ' is-fer';
+      if (d === S.hoy) cls += ' is-today';
+      if (d === S.sel) cls += ' is-sel';
+      if (l.length) cls += ' has ' + (nm && ne ? 'mix' : nm ? 'is-mudanza' : 'is-espacio');
+      var desc = [];
+      if (nm) desc.push(nm + (nm === 1 ? ' mudanza' : ' mudanzas'));
+      if (ne) desc.push(ne + (ne === 1 ? ' espacio común' : ' espacios comunes'));
+      if (fer) desc.push(fer);
+      var lbl = larga(d) + (desc.length ? ': ' + desc.join(', ') : '');
+      var marks = '';
+      l.slice(0, 3).forEach(function (x) { marks += '<i class="is-' + x.tipo + '"></i>'; });
+      var fl = '';
+      if (d >= S.hoy) {
+        var al = l.map(alerta);
+        if (al.indexOf('bad') >= 0) fl = '<span class="ag-flag bad"></span>';
+        else if (al.indexOf('warn') >= 0) fl = '<span class="ag-flag"></span>';
+      }
+      h += '<button type="button" class="' + cls + '" data-ag="dia" data-v="' + d + '" title="' + esc(lbl) + '" aria-label="' + esc(lbl) + '" aria-pressed="' + (d === S.sel) + '" tabindex="' + (d === S.sel ? 0 : -1) + '">' +
+        (+d.slice(8)) + '<span class="ag-marks" aria-hidden="true">' + marks + '</span>' + fl + '</button>';
+    }
+    h += '</div><div class="ag-leg"><span class="is-mudanza"><i class="ag-dot"></i>Mudanza</span><span class="is-espacio"><i class="ag-dot"></i>Espacio común</span>' +
+      '<span style="--c:var(--ag-w)"><i class="ag-dot"></i>Requiere atención</span></div></div>';
+    return h;
+  }
+
+  function nota(txt, ic, c) {
+    return '<div class="ag-note"' + (c ? ' style="--c:' + c + '"' : '') + '><i class="fa-solid ' + (ic || 'fa-triangle-exclamation') + '" aria-hidden="true"></i><span>' + txt + '</span></div>';
+  }
+  function detalle(x) {
+    var I = info();
+    var f = [];
+    var add = function (k, v) { if (v) f.push('<dt>' + k + '</dt><dd>' + v + '</dd>'); };
+    var pre = '';
+    add('Residente', esc(x.nombre));
+    add('Unidad', esc(x.unidad));
+    if (esM(x)) {
+      if (x.estado === 'no') pre = nota('Esta mudanza <b>no está autorizada</b>. Consulte con Administración antes de permitirla.', 'fa-ban', 'var(--ag-d)');
+      else if (x.estado === 'pendiente') pre = nota('Mudanza <b>pendiente de documentación</b>. Confirme con Administración antes de iniciar.' + ((x.faltan && x.faltan.length) ? '<br>Falta: ' + x.faltan.map(esc).join(', ') + '.' : ''));
+      add('Movimiento', x.movimiento === 'salida' ? 'Salida del edificio' : 'Ingreso al edificio');
+      if (x.residente) add('Calidad', esc(x.residente.charAt(0).toUpperCase() + x.residente.slice(1)));
+      add('Corredor', esc(x.corredor));
+      var dow = fecha(x.fecha).getDay();
+      var hor = dow === 6 ? I.mudanzaSabado : dow === 0 ? '' : I.mudanzaSemana;
+      add('Horario', esc(hor).replace(/\n/g, '<br>'));
+      add('Acceso', esc(I.mudanzaIngreso));
+      add('Vehículos', esc(I.mudanzaRestriccion));
+    } else {
+      if (I.reservaInicio && I.reservaFin) add('Horario', esc(I.reservaInicio + ' a ' + I.reservaFin));
+      add('Aseo', x.aseo ? 'Incluye servicio de aseo' : 'Sin servicio de aseo');
+      add('Folio', esc(x.folio));
+    }
+    var acts = '';
+    if (x.fecha <= S.hoy) acts += '<button type="button" class="ag-chip" data-ag="nov" data-v="' + esc(x.id) + '"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Anotar en bitácora</button>';
+    if (!esM(x)) acts += '<button type="button" class="ag-chip" data-ag="res" data-pcsh-modulo="tabReservas"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i>Ver reservas</button>';
+    return '<div class="ag-det">' + pre + '<dl>' + f.join('') + '</dl>' + (acts ? '<div class="ag-acts">' + acts + '</div>' : '') + '</div>';
+  }
+  function item(x, unico) {
+    var open = S.abierto === x.id || (unico && S.abierto !== '-');
+    var sub = unidad(x) + (x.nombre ? ' · ' + x.nombre : '');
+    return '<div class="ag-item is-' + x.tipo + (open ? ' open' : '') + '"><button type="button" class="ag-row" data-ag="item" data-v="' + esc(x.id) + '" aria-expanded="' + open + '">' +
+      '<span class="ag-badge" aria-hidden="true"><i class="fa-solid ' + icono(x) + '"></i></span>' +
+      '<span class="ag-txt"><b>' + esc(titulo(x)) + '</b><span>' + esc(sub) + '</span></span>' + estado(x) +
+      '<i class="fa-solid fa-chevron-down ag-chev" aria-hidden="true"></i></button>' + (open ? detalle(x) : '') + '</div>';
+  }
+  function lateral(list, map) {
+    var d = S.sel;
+    var l = map[d] || [];
+    var h = '<div class="ag-side"><div class="ag-sh"><strong>' + larga(d) + '</strong><span>' + relativo(d) + (l.length ? ' · ' + l.length + (l.length === 1 ? ' actividad' : ' actividades') : '') + '</span></div>';
+    var fer = feriado(d);
+    if (fer) h += nota('Feriado: ' + esc(fer), 'fa-flag', '#fca5a5');
+    var muds = l.filter(esM);
+    if (muds.length && (fer || fecha(d).getDay() === 0)) h += nota('Hay una mudanza agendada en un día que normalmente no se permiten mudanzas' + (info().mudanzaNota ? ' (' + esc(info().mudanzaNota) + ')' : '') + '.');
+    if (muds.length > 1) h += nota(muds.length + ' mudanzas el mismo día: coordine el uso de los ascensores.', 'fa-elevator', 'var(--ag-m)');
+    var esp = {};
+    l.filter(function (x) { return !esM(x); }).forEach(function (x) { var k = String(x.espacio || '').toLowerCase(); esp[k] = (esp[k] || 0) + 1; });
+    Object.keys(esp).forEach(function (k) {
+      if (esp[k] > 1) h += nota('El espacio <b>' + esc(l.filter(function (x) { return String(x.espacio || '').toLowerCase() === k; })[0].espacio) + '</b> tiene ' + esp[k] + ' reservas este día. Revise con Administración.', 'fa-clone', 'var(--ag-d)');
+    });
+    if (l.length) h += '<div class="ag-list">' + l.map(function (x) { return item(x, l.length === 1); }).join('') + '</div>';
+    else {
+      var vacio = !S.cargado ? 'Cargando agenda…' : S.error && !todos().length ? 'No se pudo cargar la agenda de Gestión.' : !S.data && !S.fallback.length ? 'La agenda aparecerá cuando Administración abra Gestión.' : 'Sin actividades para este día.';
+      h += '<div class="ag-empty">' + vacio + '</div>';
+    }
+    var base = d > S.hoy ? d : sumar(S.hoy, -1);
+    var sig = Object.keys(map).filter(function (k) { return k > base && k !== d; }).sort().slice(0, 8);
+    if (sig.length) {
+      h += '<div class="ag-up"><h4>' + (d > S.hoy ? 'Siguientes días con actividad' : 'Próximos días con actividad') + '</h4><div class="ag-upl">' + sig.map(function (k) {
+        var a = map[k];
+        var t = titulo(a[0]) + ' · ' + (a[0].unidad || '');
+        return '<button type="button" class="ag-u is-' + a[0].tipo + '" data-ag="dia" data-v="' + k + '" title="' + esc(larga(k) + ': ' + a.map(function (x) { return titulo(x) + ' (' + unidad(x) + ')'; }).join(', ')) + '">' +
+          '<b>' + esc(dif(S.hoy, k) <= 1 ? relativo(k) : corta(k)) + '</b><span>' + esc(t) + '</span>' + (a.length > 1 ? '<span>+' + (a.length - 1) + ' más</span>' : '') + '</button>';
+      }).join('') + '</div></div>';
+    }
+    return h + '</div>';
+  }
+
+  function pintar() {
+    var body = document.getElementById('pcshAgendaBody');
+    var sum = document.getElementById('pcshAgendaSum');
+    if (!body) return;
+    var h0 = hoyYmd();
+    if (h0 !== S.hoy) { S.hoy = h0; S.manual = false; }
+    if (!S.manual) elegirInicial();
+    var all = todos();
+    var lim7 = sumar(S.hoy, 6);
+    var hoyN = all.filter(function (x) { return x.fecha === S.hoy; }).length;
+    var sem = all.filter(function (x) { return x.fecha >= S.hoy && x.fecha <= lim7; });
+    var atn = sem.filter(alerta).length;
+    if (sum) {
+      sum.innerHTML = !S.cargado ? '' : '<b>' + hoyN + '</b> hoy · <b>' + sem.length + '</b> en 7 días' + (atn ? ' · <b style="color:var(--ag-w)">' + atn + ' por revisar</b>' : '');
+    }
+    if (body.hidden) return;
+    var foco = document.activeElement && body.contains(document.activeElement) ? document.activeElement : null;
+    var fk = foco ? [foco.getAttribute('data-ag'), foco.getAttribute('data-v'), foco.className.split(' ')[0]] : null;
+    var list = visibles();
+    var map = porDia(list);
+    var fut = all.filter(function (x) { return x.fecha >= S.hoy; });
+    var chip = function (v, t, n, c) {
+      return '<button type="button" class="ag-chip' + (c ? ' is-' + c : '') + '" data-ag="filtro" data-v="' + v + '" aria-pressed="' + (S.filtro === v) + '">' + (c ? '<i class="ag-dot" aria-hidden="true"></i>' : '') + t + ' <small>' + n + '</small></button>';
+    };
+    var nM = fut.filter(esM).length;
+    var h = '<div class="ag-top" role="group" aria-label="Filtrar actividades">' + chip('todo', 'Todo', fut.length) + chip('mudanza', 'Mudanzas', nM, 'mudanza') + chip('espacio', 'Espacios comunes', fut.length - nM, 'espacio');
+    var p = proxima(list, S.hoy);
+    if (p && p.fecha !== S.sel) {
+      h += '<button type="button" class="ag-next is-' + p.tipo + '" data-ag="dia" data-v="' + p.fecha + '"><i class="fa-solid ' + icono(p) + '" aria-hidden="true"></i><span>Próxima: <b>' + esc(relativo(p.fecha)) + '</b> · ' + esc(titulo(p)) + ' · ' + esc(unidad(p)) + '</span></button>';
+    }
+    h += '</div><div class="ag-grid">' + calendario(map) + lateral(list, map) + '</div>';
+    var pie = 'Actividades registradas por Administración en Gestión.';
+    if (S.data && S.data.actualizadoAt) {
+      var t = new Date(S.data.actualizadoAt);
+      if (!isNaN(t)) pie += ' Última actualización: ' + t.toLocaleString('es-CL', { timeZone: 'America/Santiago', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(/\.$/, '') + '.';
+    } else if (!S.data && S.fallback.length) pie = 'Mostrando solo espacios comunes. Las mudanzas aparecerán cuando Administración abra Gestión.';
+    body.innerHTML = h + '<p class="ag-foot">' + esc(pie) + '</p>';
+    if (fk && fk[0]) {
+      var el = Array.prototype.filter.call(body.querySelectorAll('[data-ag="' + fk[0] + '"]'), function (b) { return b.getAttribute('data-v') === fk[1] && b.className.split(' ')[0] === fk[2]; })[0];
+      if (!el && fk[0] === 'dia') el = body.querySelector('.ag-day.is-sel');
+      if (el && !el.disabled) el.focus({ preventScroll: true });
+    }
+  }
+
+  function anotar(x) {
+    var cat = document.getElementById('novedadCategoria');
+    var txt = document.getElementById('texto');
+    if (!cat || !txt) return;
+    if (txt.value.trim()) { showMsg('Termine o borre la novedad que está escribiendo antes de anotar esta actividad.', 'info'); txt.focus(); return; }
+    var slug = esM(x) ? 'mudanza' : 'eventos';
+    var op = Array.prototype.filter.call(cat.options, function (o) { return pcshSlugEtiquetaNovedad(o.value) === slug; })[0];
+    if (op) { cat.value = op.value; cat.dispatchEvent(new Event('change', { bubbles: true })); }
+    txt.value = titulo(x) + ' · ' + unidad(x) + (x.nombre ? ' (' + x.nombre + ')' : '') + (x.fecha !== S.hoy ? ' del ' + x.fecha.split('-').reverse().join('/') : '') + ': ';
+    txt.dispatchEvent(new Event('input', { bubbles: true }));
+    txt.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    txt.focus({ preventScroll: true });
+    txt.setSelectionRange(txt.value.length, txt.value.length);
+  }
+  function buscar(id) { return todos().filter(function (x) { return x.id === id; })[0]; }
+
+  function click(ev) {
+    var b = ev.target.closest && ev.target.closest('[data-ag]');
+    if (!b) return;
+    var a = b.getAttribute('data-ag'), v = b.getAttribute('data-v');
+    if (a === 'res') { showTab('tabReservas'); return; }
+    if (a === 'nov') { var x = buscar(v); if (x) anotar(x); return; }
+    S.manual = true;
+    if (a === 'dia') irA(v);
+    else if (a === 'hoy') irA(S.hoy);
+    else if (a === 'filtro') {
+      S.filtro = v;
+      S.abierto = '';
+      var l = visibles();
+      if (!l.some(function (y) { return y.fecha === S.sel; })) elegirInicial();
+    } else if (a === 'mes') {
+      var m = mesMas(S.mes, +v);
+      var primero = visibles().filter(function (y) { return y.fecha.slice(0, 7) === m && (m !== S.hoy.slice(0, 7) || y.fecha >= S.hoy); })[0];
+      irA(primero ? primero.fecha : (m === S.hoy.slice(0, 7) ? S.hoy : m + '-01'));
+    } else if (a === 'item') {
+      S.abierto = b.getAttribute('aria-expanded') === 'true' ? '-' : v;
+    }
+    pintar();
+  }
+  function tecla(ev) {
+    var b = ev.target.closest && ev.target.closest('.ag-day');
+    if (!b) return;
+    var n = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[ev.key];
+    if (!n) return;
+    ev.preventDefault();
+    var d = sumar(b.getAttribute('data-v'), n), lim = limites();
+    if (d.slice(0, 7) < lim.min || d.slice(0, 7) > lim.max) return;
+    S.manual = true;
+    irA(d);
+    pintar();
+    var el = document.querySelector('#pcshAgenda .ag-day.is-sel');
+    if (el) el.focus();
+  }
+  function contraer(off) {
+    var body = document.getElementById('pcshAgendaBody'), t = document.getElementById('pcshAgendaToggle');
+    body.hidden = off;
+    t.setAttribute('aria-expanded', String(!off));
+    t.title = off ? 'Expandir agenda' : 'Contraer agenda';
+    t.setAttribute('aria-label', t.title);
+    t.firstElementChild.className = 'fa-solid ' + (off ? 'fa-chevron-down' : 'fa-chevron-up');
+  }
+  function recibir(d) {
+    S.data = normalizar(d);
+    S.cargado = true;
+    S.error = false;
+    try { if (S.data) localStorage.setItem(LS, JSON.stringify(S.data)); else localStorage.removeItem(LS); } catch (e) {}
+    pintar();
+  }
+  function reservas(list) {
+    var out = [];
+    (list || []).forEach(function (r) {
+      if (!r || !(r.origenGestion || String(r.id || '').indexOf('gestion-espacio-') === 0)) return;
+      var ms = r.start && r.start.toDate ? r.start.toDate().getTime() : Date.parse(r.start);
+      if (!isFinite(ms)) return;
+      var z = pcshZonedParts(ms);
+      var partes = String(r.note || '').split(' · ');
+      var nom = partes.filter(function (s) { return s.indexOf('Residente:') === 0; })[0];
+      out.push({ id: 'e_' + (r.gestionEspacioId || r.id), tipo: 'espacio', fecha: z.year + '-' + p2(+z.month) + '-' + p2(+z.day),
+        unidad: String(r.deptId || ''), nombre: nom ? nom.slice(10).trim() : '', espacio: String(r.space || ''),
+        aseo: partes.some(function (s) { return s.indexOf('Aseo:') === 0; }), folio: String(r.gestionFolio || '') });
+    });
+    out.sort(function (a, b) { return a.fecha < b.fecha ? -1 : a.fecha > b.fecha ? 1 : 0; });
+    S.fallback = out;
+    if (!S.data && S.hoy) pintar();
+  }
+  function iniciar() {
+    var body = document.getElementById('pcshAgendaBody');
+    if (!body || body._ag) return;
+    body._ag = true;
+    body.addEventListener('click', click);
+    body.addEventListener('keydown', tecla);
+    document.getElementById('pcshAgendaToggle').addEventListener('click', function () {
+      var off = !body.hidden;
+      contraer(off);
+      try { localStorage.setItem(LS_OFF, off ? '1' : '0'); } catch (e) {}
+      pintar();
+    });
+    try {
+      contraer(localStorage.getItem(LS_OFF) === '1');
+      S.data = normalizar(JSON.parse(localStorage.getItem(LS) || 'null'));
+      if (S.data) S.cargado = true;
+    } catch (e) {}
+    if (typeof reservasList !== 'undefined' && reservasList && reservasList.length) reservas(reservasList);
+    var fs = window.pcshMainDb || (typeof db !== 'undefined' ? db : null);
+    if (window.pcshDbBackend === 'firestore' && fs) {
+      S.unsub = fs.collection('pcsh_settings').doc('agendaGestion').onSnapshot(function (snap) {
+        recibir(snap.exists ? snap.data() : null);
+      }, function (err) {
+        console.warn('[pcsh] agendaGestion', err);
+        S.error = true; S.cargado = true; pintar();
+      });
+    } else S.cargado = true;
+    pintar();
+    setInterval(function () { if (hoyYmd() !== S.hoy) pintar(); }, 60000);
+  }
+  return { iniciar: iniciar, reservas: reservas };
+})();
 
 var _pcshCatalogoNovedadesUnsub = null;
 var PCSH_ETIQUETAS_NOVEDAD_DEFAULT = [
@@ -28438,6 +28904,7 @@ function pcshArrancarModulosSecundarios() {
     });
     listenReservas(function (list) {
       reservasList = list;
+      if (window.PcshAgenda) window.PcshAgenda.reservas(list);
       if (pcshPanelVisible('tabReservas')) renderReservasModule();
       if (typeof pcshRenderDashboard === 'function') pcshRenderDashboard();
     });
@@ -31685,6 +32152,7 @@ if (typeof pcshInitSettingsMirrorSync === 'function') {
 if (typeof pcshInitMejorasGestionSync === 'function') {
   pcshInitMejorasGestionSync();
 }
+if (window.PcshAgenda) window.PcshAgenda.iniciar();
 if (typeof pcshInitCatalogoNovedadesSync === 'function') {
   pcshInitCatalogoNovedadesSync();
 }
