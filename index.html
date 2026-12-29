@@ -3894,6 +3894,15 @@ body.carga-bloqueada { overflow: hidden; }
     #tabAsistencia .cg-asi-tipos { display: flex; gap: 0.4rem; flex-wrap: wrap; }
     #tabAsistencia .cg-asi-tipo[aria-pressed="true"][data-asi-tipo="entrada"] { background: #15803d !important; border-color: #15803d !important; color: #fff !important; }
     #tabAsistencia .cg-asi-tipo[aria-pressed="true"][data-asi-tipo="salida"] { background: #1d4ed8 !important; border-color: #1d4ed8 !important; color: #fff !important; }
+    #tabAsistencia .cg-asi-guia { margin: 0; padding: 0.55rem 0.7rem; list-style: none; display: flex; flex-direction: column; gap: 0.3rem; border-radius: 10px; border: 1px solid var(--border-color); background: var(--gray-100); font-size: 0.8rem; }
+    #tabAsistencia .cg-asi-guia li { display: flex; gap: 0.45rem; align-items: flex-start; color: var(--text-secondary); line-height: 1.35; }
+    #tabAsistencia .cg-asi-guia li::before { content: attr(data-n); flex: 0 0 auto; width: 1.15rem; height: 1.15rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.68rem; font-weight: 800; background: var(--gray-200); color: var(--text-main); }
+    #tabAsistencia .cg-asi-guia li.actual { color: var(--text-main); font-weight: 700; }
+    #tabAsistencia .cg-asi-guia li.actual::before { background: #1d4ed8; color: #fff; }
+    #tabAsistencia .cg-asi-guia li.hecho { color: #15803d; }
+    #tabAsistencia .cg-asi-guia li.hecho::before { content: '✓'; background: #15803d; color: #fff; }
+    #tabAsistencia .cg-asi-tipo:disabled { opacity: 0.45; cursor: not-allowed; }
+    #tabAsistencia #cg-asi-guardar:disabled { opacity: 0.5; cursor: not-allowed; }
     #tabAsistencia .cg-asi-estado { margin: 0; font-size: 0.8rem; color: var(--text-secondary); min-height: 1.1em; }
     #tabAsistencia .cg-asi-cam { position: relative; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #0f172a; border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; }
     #tabAsistencia .cg-asi-cam video, #tabAsistencia .cg-asi-cam img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -6630,6 +6639,7 @@ body.carga-bloqueada { overflow: hidden; }
               <div class="cg-asi-reloj" id="cg-asi-reloj"></div>
               <div class="form-group"><label for="cg-asi-emp">Empleado</label><select id="cg-asi-emp"><option value="">Seleccione su nombre</option></select></div>
               <p class="cg-asi-estado" id="cg-asi-estado"></p>
+              <ol class="cg-asi-guia" id="cg-asi-guia" aria-live="polite"></ol>
               <div class="cg-asi-tipos" role="group" aria-label="Tipo de marca">
                 <button type="button" class="btn btn-secondary btn-keep-txt cg-asi-tipo" data-asi-tipo="entrada" aria-pressed="true"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i><span class="btn-txt">Entrada</span></button>
                 <button type="button" class="btn btn-secondary btn-keep-txt cg-asi-tipo" data-asi-tipo="salida" aria-pressed="false"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span class="btn-txt">Salida</span></button>
@@ -6648,7 +6658,7 @@ body.carga-bloqueada { overflow: hidden; }
                 <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="cg-asi-repetir" hidden><i class="fa-solid fa-rotate-left" aria-hidden="true"></i><span class="btn-txt">Repetir foto</span></button>
               </div>
             </div>
-            <div><button type="submit" class="btn btn-primary btn-keep-txt" id="cg-asi-guardar"><i class="fa-solid fa-check" aria-hidden="true"></i><span class="btn-txt">Registrar asistencia</span></button></div>
+            <div><button type="submit" class="btn btn-primary btn-keep-txt" id="cg-asi-guardar"><i class="fa-solid fa-check" aria-hidden="true"></i><span class="btn-txt">Registrar asistencia</span></button><p class="cg-asi-estado" id="cg-asi-bloqueo"></p></div>
           </form>
         </div>
       </div>
@@ -41415,6 +41425,7 @@ pcshInitModulosOcultos();
     $('cg-asi-foto').src = data;
     apagarCam();
     vistaCam('foto');
+    pintarGuia();
   }
   function capturar() {
     var v = $('cg-asi-video');
@@ -41425,6 +41436,38 @@ pcshInitModulosOcultos();
     st.foto = null;
     $('cg-asi-foto').removeAttribute('src');
     apagarCam();
+    if (st.ui) pintarGuia();
+  }
+  function fotoValida() {
+    return !!st.foto && imgSegura(st.foto.data) && imgSegura(st.foto.mini) && Date.now() - st.foto.ms <= 5 * 60000;
+  }
+  function pintarGuia() {
+    var emp = empleado($('cg-asi-emp').value);
+    var esperado = emp ? (enTurno(emp) ? 'salida' : 'entrada') : '';
+    var foto = fotoValida();
+    var pasos = [
+      { t: 'Elija su nombre.', ok: !!emp },
+      { t: emp ? 'Confirme si corresponde ' + tipoTxt(esperado).toLowerCase() + '.' : 'El sistema le indicará si corresponde entrada o salida.', ok: !!emp && st.tipo === esperado },
+      { t: st.tipo === 'salida' ? 'Tome la fotografía: la salida no se registra sin foto.' : 'Tome la fotografía para la entrada.', ok: foto },
+      { t: 'Revise la foto y pulse Registrar.', ok: false }
+    ];
+    var actual = pasos[0].ok ? (pasos[1].ok ? (pasos[2].ok ? 3 : 2) : 1) : 0;
+    $('cg-asi-guia').innerHTML = pasos.map(function (x, i) {
+      return '<li data-n="' + (i + 1) + '" class="' + (x.ok ? 'hecho' : i === actual ? 'actual' : '') + '">' + esc(x.t) + '</li>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#tabAsistencia [data-asi-tipo]'), function (b) {
+      var tipo = b.getAttribute('data-asi-tipo');
+      b.disabled = !emp || tipo !== esperado;
+      b.title = !emp ? 'Primero elija su nombre' : (tipo !== esperado ? (esperado === 'salida' ? 'Ya registró su entrada: corresponde marcar salida.' : 'No tiene una entrada abierta: corresponde marcar entrada.') : '');
+    });
+    var listo = !!emp && st.tipo === esperado && foto && !st.guardando;
+    $('cg-asi-guardar').disabled = !listo;
+    var txt = '';
+    if (!emp) txt = 'Seleccione su nombre para comenzar.';
+    else if (st.tipo !== esperado) txt = 'La marca indicada es ' + tipoTxt(esperado).toLowerCase() + '.';
+    else if (!st.foto) txt = st.tipo === 'salida' ? 'Para registrar la salida debe tomar la fotografía.' : 'Tome la fotografía antes de registrar la entrada.';
+    else if (!foto) txt = 'La fotografía venció. Tome una nueva.';
+    $('cg-asi-bloqueo').textContent = txt;
   }
 
   /* ---------- Marca ---------- */
@@ -41434,6 +41477,7 @@ pcshInitModulosOcultos();
       b.setAttribute('aria-pressed', b.getAttribute('data-asi-tipo') === st.tipo ? 'true' : 'false');
     });
     $('cg-asi-guardar').querySelector('.btn-txt').textContent = 'Registrar ' + tipoTxt(st.tipo).toLowerCase();
+    if (st.ui) pintarGuia();
   }
   function pintarEstadoEmp() {
     var p = empleado($('cg-asi-emp').value);
@@ -41448,16 +41492,31 @@ pcshInitModulosOcultos();
     limpiarFoto();
     fijarTipo(enTurno(p) ? 'salida' : 'entrada');
     pintarEstadoEmp();
+    pintarGuia();
     if (p && !camBloqueada()) encenderCam();
+    else if (p) $('cg-asi-cam-on').focus();
   }
   function registrar(ev) {
     ev.preventDefault();
     if (st.guardando) return;
     if (!fsOk()) { showMsg('El control de asistencia necesita conexión a la nube.', 'error'); return; }
     var emp = empleado($('cg-asi-emp').value);
-    if (!emp) { showMsg('Seleccione el empleado.', 'warn'); $('cg-asi-emp').focus(); return; }
-    if (!st.foto) { showMsg('Tome la fotografía antes de registrar.', 'warn'); if (!st.stream) encenderCam(); return; }
-    if (Date.now() - st.foto.ms > 5 * 60000) { showMsg('La fotografía venció. Tome una nueva.', 'warn'); limpiarFoto(); encenderCam(); return; }
+    if (!emp) { showMsg('Seleccione su nombre.', 'warn'); $('cg-asi-emp').focus(); pintarGuia(); return; }
+    var esperado = enTurno(emp) ? 'salida' : 'entrada';
+    if (st.tipo !== esperado) {
+      fijarTipo(esperado);
+      showMsg('Ahora corresponde registrar ' + tipoTxt(esperado).toLowerCase() + '.', 'warn');
+      pintarGuia();
+      return;
+    }
+    if (!fotoValida()) {
+      var vencida = !!st.foto;
+      limpiarFoto();
+      showMsg(vencida ? 'La fotografía venció. Tome una nueva.' : (st.tipo === 'salida' ? 'La salida no se puede registrar sin fotografía.' : 'Tome la fotografía antes de registrar.'), 'warn');
+      pintarGuia();
+      if (!st.stream) encenderCam();
+      return;
+    }
     var tipo = st.tipo;
     var foto = st.foto;
     var obs = $('cg-asi-obs').value.trim();
@@ -41474,6 +41533,10 @@ pcshInitModulosOcultos();
         var p = snap.exists ? snap.data() || {} : {};
         if (p.activo === false) throw new Error('el empleado está inactivo');
         var prevMs = Number(p.ultimaMarcaMs) || 0;
+        var abierto = p.ultimaMarca === 'entrada' && ms - prevMs < MAX_TURNO_MS;
+        if (tipo === 'salida' && !abierto) throw new Error('no hay una entrada abierta para registrar la salida');
+        if (tipo === 'entrada' && abierto) throw new Error('ya tiene una entrada abierta: registre la salida');
+        if (!foto.data || foto.data.indexOf('data:image/jpeg;base64,') !== 0) throw new Error('falta la fotografía');
         if (p.ultimaMarca === tipo && ms - prevMs < 2 * 60000) throw new Error('ya se registró esta ' + tipoTxt(tipo).toLowerCase() + ' hace un momento');
         reg = {
           personalId: emp.id, nombre: emp.nombre, cargo: p.cargo || emp.cargo || '',
@@ -41501,7 +41564,7 @@ pcshInitModulosOcultos();
       fallo(e, 'No se registró la asistencia');
     }).then(function () {
       st.guardando = false;
-      $('cg-asi-guardar').disabled = false;
+      pintarGuia();
     });
   }
 
@@ -41648,6 +41711,7 @@ pcshInitModulosOcultos();
     st.datos.forEach(function (d) { if (!empleado(d.id) && d.nombre) todos.push(d); });
     llenarSelect($('cg-asi-f-emp'), todos, 'Todos');
     pintarEstadoEmp();
+    if (st.ui) pintarGuia();
     aviso(activos.length ? '' : 'Aún no hay personal habilitado para el control de asistencia. Administración puede configurarlo en RRHH.');
     renderAdmin();
     renderHoy();
@@ -41783,6 +41847,8 @@ pcshInitModulosOcultos();
     var p = partes(Date.now());
     $('cg-asi-reloj').innerHTML = esc(p.hora + ':' + p.seg) + '<small>' + esc(p.vis) + '</small>';
     if (st.iniciado && st.mesHoy !== p.mes) escucharHoy();
+    if (st.foto && !fotoValida()) { showMsg('La fotografía venció. Tome una nueva.', 'info'); limpiarFoto(); }
+    else if (st.ui) pintarGuia();
     if (st.iniciado && st.adminVista != null && st.adminVista !== esAdmin()) {
       st.adminVista = esAdmin();
       renderHoy();
@@ -41798,7 +41864,11 @@ pcshInitModulosOcultos();
       var s = e.target.closest('[data-asi-sub]');
       if (s) { mostrarSub(s.getAttribute('data-asi-sub')); return; }
       var t = e.target.closest('[data-asi-tipo]');
-      if (t) { fijarTipo(t.getAttribute('data-asi-tipo')); return; }
+      if (t) {
+        if (t.disabled) { showMsg(t.title || 'Esa marca no corresponde ahora.', 'warn'); return; }
+        fijarTipo(t.getAttribute('data-asi-tipo'));
+        return;
+      }
       var a = e.target.closest('[data-asi-act]');
       if (!a) return;
       var id = a.getAttribute('data-id'), act = a.getAttribute('data-asi-act');
@@ -41825,6 +41895,7 @@ pcshInitModulosOcultos();
     $('cg-asi-cfg-form').addEventListener('submit', guardarCfg);
     document.addEventListener('visibilitychange', function () { if (document.hidden && st.stream) apagarCam(); });
     fijarTipo('entrada');
+    pintarGuia();
   }
   window.pcshAsiAbrir = function () {
     prepararUi();
