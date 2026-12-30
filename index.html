@@ -169,13 +169,13 @@
       border-color: var(--blue-400);
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-500) 22%, transparent);
     }
-    #mainApp button:not(.sidebar-btn):not(.chat-send):not(.chat-emoji-toggle):not(.chat-cita-nov-toggle):not(.cg-nov-dest-item):not(.pcsh-dash-tile--btn):not(:where(#pcshAgenda button)),
+    #mainApp button:not(.sidebar-btn):not(.chat-send):not(.chat-emoji-toggle):not(.chat-cita-nov-toggle):not(.cg-nov-dest-item):not(.pcsh-dash-tile--btn):not(:where(#pcshAgenda button, #tabVisitas :is(.vx-stat, .vx-chip, .vx-modo-btn, .pcsh-cupo-card))),
     .modal-content button {
       background: var(--blue-500); color: var(--on-accent); border: none; font-weight: 700; cursor: pointer;
       padding: 0.55rem 1rem; border-radius: 8px; font-family: inherit;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     }
-    #mainApp button:not(.sidebar-btn):not(.chat-send):not(.chat-emoji-toggle):not(.chat-cita-nov-toggle):not(.cg-nov-dest-item):not(.pcsh-dash-tile--btn):not(:where(#pcshAgenda button)):hover,
+    #mainApp button:not(.sidebar-btn):not(.chat-send):not(.chat-emoji-toggle):not(.chat-cita-nov-toggle):not(.cg-nov-dest-item):not(.pcsh-dash-tile--btn):not(:where(#pcshAgenda button, #tabVisitas :is(.vx-stat, .vx-chip, .vx-modo-btn, .pcsh-cupo-card))):hover,
     .modal-content button:hover { background: var(--blue-400); }
     .msg { margin: 10px 0; padding: 10px; border-radius: 10px; font-weight: 600; text-align: center; max-width: 420px; margin-left: auto; margin-right: auto; }
     /* Avisos siempre visibles en el campo visual (no quedan fuera al hacer scroll) */
@@ -2567,6 +2567,26 @@
       box-shadow: inset 3px 0 0 #f43f5e;
     }
     #tabVisitas .badge-vis-proveedor { background: rgba(14, 165, 233, 0.22); color: #7dd3fc; padding: 0.12rem 0.4rem; border-radius: 6px; font-size: 0.65rem; font-weight: 700; }
+    .pcsh-cupo { --cupo: #38bdf8; }
+    .pcsh-cupo.is-evento { --cupo: #a78bfa; }
+    .pcsh-cupo.is-lleno { --cupo: #fbbf24; }
+    .pcsh-cupo.is-excede { --cupo: #fb7185; }
+    #tabVisitas .pcsh-cupo-panel { margin: 0 0 0.5rem; padding: 0.45rem 0.55rem; border: 1px solid var(--border); border-radius: 8px; background: rgba(15, 23, 42, 0.25); }
+    #tabVisitas .pcsh-cupo-panel[hidden] { display: none; }
+    #tabVisitas .pcsh-cupo-head { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; align-items: baseline; margin-bottom: 0.4rem; font-size: 0.74rem; color: var(--text-secondary); }
+    #tabVisitas .pcsh-cupo-head strong { color: var(--text-main); font-size: 0.78rem; }
+    #tabVisitas .pcsh-cupo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.4rem; }
+    #tabVisitas .pcsh-cupo-card { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.4rem 0.55rem; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--cupo) 55%, transparent); border-left: 3px solid var(--cupo); background: color-mix(in srgb, var(--cupo) 10%, transparent); font-size: 0.74rem; line-height: 1.3; color: var(--text-secondary); }
+    #tabVisitas .pcsh-cupo-top { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; color: var(--text-main); font-size: 0.8rem; }
+    #tabVisitas .pcsh-cupo-top b:last-child { color: var(--cupo); white-space: nowrap; }
+    .pcsh-cupo-bar { display: flex; gap: 2px; height: 4px; margin: 0.1rem 0; }
+    .pcsh-cupo-bar i { flex: 1; border-radius: 2px; background: rgba(148, 163, 184, 0.3); }
+    .pcsh-cupo-bar i.on { background: var(--cupo); }
+    #tabVisitas .pcsh-cupo-badge { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.1rem 0.4rem; border-radius: 6px; font-size: 0.65rem; font-weight: 700; white-space: nowrap; color: var(--cupo); background: color-mix(in srgb, var(--cupo) 16%, transparent); border: 1px solid color-mix(in srgb, var(--cupo) 45%, transparent); }
+    .pcsh-cupo-aviso { margin-top: 0.5rem; padding: 0.5rem 0.65rem; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--cupo) 60%, transparent); background: color-mix(in srgb, var(--cupo) 12%, transparent); font-size: 0.8rem; line-height: 1.4; color: var(--text-main); }
+    .pcsh-cupo-aviso[hidden] { display: none; }
+    .pcsh-cupo-aviso > i { color: var(--cupo); margin-right: 0.35rem; }
+    .pcsh-cupo-aviso small { display: block; margin-top: 0.2rem; color: var(--text-secondary); font-size: 0.74rem; }
     #tabVisitas .badge-vis-persona { background: rgba(99, 102, 241, 0.22); color: #a5b4fc; padding: 0.12rem 0.4rem; border-radius: 6px; font-size: 0.65rem; font-weight: 700; }
     #tabVisitas .cg-vis-open-meta { color: var(--text-secondary); font-size: 0.78rem; flex: 1 1 8rem; min-width: 0; }
     #tabVisitas .cg-vis-open-meta:has(.pcsh-vis-veh-semaforo) {
@@ -4455,6 +4475,213 @@ body.carga-bloqueada { overflow: hidden; }
     @container (max-width: 420px) { #pcshAgenda .ag-next { margin-left: 0; } #pcshAgenda .ag-row { flex-wrap: wrap; } }
     @media (prefers-reduced-motion: reduce) { #pcshAgenda * { animation: none !important; transition: none !important; } }
   </style>
+<style id="pcshVisitasCss">
+#tabVisitas { --vx-soft: color-mix(in srgb, var(--text-main) 4%, transparent); }
+#tabVisitas [hidden] { display: none !important; }
+#tabVisitas .vx-top { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin-bottom: 0.75rem; padding-right: 3rem; }
+#tabVisitas .cg-vis-subnav { margin: 0; padding: 0.25rem; border: 1px solid var(--border); border-radius: 12px; background: var(--card-bg); }
+#tabVisitas .cg-vis-sub-tab { padding: 0.45rem 0.9rem; border-color: transparent !important; background: transparent !important; font-size: 0.85rem; }
+#tabVisitas .vx-reglas { position: relative; font-size: 0.8rem; color: var(--text-secondary); }
+#tabVisitas .vx-reglas summary { cursor: pointer; list-style: none; padding: 0.4rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); }
+#tabVisitas .vx-reglas summary::-webkit-details-marker { display: none; }
+#tabVisitas .vx-reglas-pop { position: absolute; left: 0; top: calc(100% + 6px); z-index: 40; width: min(22rem, 86vw); padding: 0.75rem 0.9rem; border-radius: 12px; border: 1px solid var(--border); background: var(--card-bg); box-shadow: 0 12px 30px rgba(0,0,0,0.45); line-height: 1.4; }
+#tabVisitas .vx-reglas-pop p { display: flex; gap: 0.5rem; margin: 0 0 0.5rem; }
+#tabVisitas .vx-reglas-pop p:last-child { margin: 0; }
+#tabVisitas .vx-reglas-pop b { color: var(--text-main); }
+#tabVisitas .vx-dot { flex: none; width: 0.6rem; height: 0.6rem; margin-top: 0.25rem; border-radius: 50%; background: var(--c); }
+
+#tabVisitas .vx-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: 0.55rem; margin-bottom: 0.75rem; }
+#tabVisitas .vx-stat { display: flex; align-items: center; gap: 0.65rem; padding: 0.65rem 0.75rem; border-radius: 12px; border: 1px solid var(--border); background: var(--card-bg); color: var(--text-main); text-align: left; cursor: pointer; font: inherit; transition: border-color .15s, background .15s; }
+#tabVisitas .vx-stat:hover, #tabVisitas .vx-stat.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 9%, var(--card-bg)); }
+#tabVisitas .vx-stat-ic { flex: none; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 10px; color: var(--c); background: color-mix(in srgb, var(--c) 15%, transparent); }
+#tabVisitas .vx-stat-tx { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+#tabVisitas .vx-stat-tx b { font-size: 1.35rem; font-weight: 800; color: var(--c); }
+#tabVisitas .vx-stat-tx span { font-size: 0.8rem; font-weight: 650; }
+#tabVisitas .vx-stat-tx small { font-size: 0.7rem; color: var(--text-secondary); margin-top: 0.1rem; }
+
+#tabVisitas .pcsh-cupo-panel { margin-bottom: 0.75rem; padding: 0.6rem 0.7rem; border-radius: 12px; background: var(--card-bg); }
+#tabVisitas .pcsh-cupo-grid { grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); }
+#tabVisitas .pcsh-cupo-card { font-family: inherit; text-align: left; cursor: pointer; gap: 0.15rem; }
+#tabVisitas .pcsh-cupo-card .pcsh-cupo-top, #tabVisitas .pcsh-cupo-card .pcsh-cupo-bar { width: 100%; }
+#tabVisitas .pcsh-cupo-card:hover, #tabVisitas .pcsh-cupo-card.on { background: color-mix(in srgb, var(--cupo) 20%, transparent); }
+#tabVisitas .pcsh-cupo-card.on { box-shadow: 0 0 0 2px var(--cupo); }
+
+#tabVisitas .vx-layout { display: grid; grid-template-columns: minmax(19rem, 23rem) minmax(0, 1fr); gap: 0.75rem; align-items: start; }
+#tabVisitas .vx-col { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+#tabVisitas .vx-panel { margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); min-width: 0; }
+#tabVisitas .vx-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.35rem 0.6rem; padding: 0.7rem 0.85rem; border-bottom: 1px solid var(--border); }
+#tabVisitas .vx-head h3 { display: flex; align-items: center; gap: 0.45rem; margin: 0; font-size: 0.95rem; font-weight: 700; color: var(--text-main); text-transform: none; letter-spacing: 0; }
+#tabVisitas .vx-head h3 > i { color: var(--vis-blue); }
+#tabVisitas .vx-body { padding: 0.75rem 0.85rem; }
+#tabVisitas .vx-count { min-width: 1.5rem; padding: 0.1rem 0.45rem; border-radius: 999px; background: color-mix(in srgb, var(--vis-blue) 18%, transparent); color: var(--vis-blue); font-size: 0.75rem; text-align: center; }
+#tabVisitas .vx-sub { font-size: 0.75rem; color: var(--text-secondary); }
+
+#tabVisitas .cg-vis-reg-stack { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+#tabVisitas .cg-vis-reg-sheet { border: 0; background: transparent; box-shadow: none; overflow: visible; border-radius: 0; }
+#tabVisitas .cg-vis-reg-sheet-h { display: none; }
+#tabVisitas .cg-vis-reg-sheet-b { padding: 0; }
+#tabVisitas .cg-vis-reg-stack:has(.cg-vis-reg-sheet + .cg-vis-reg-sheet) .cg-vis-reg-sheet { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+#tabVisitas .cg-vis-reg-stack:has(.cg-vis-reg-sheet + .cg-vis-reg-sheet) .cg-vis-reg-sheet-h { display: flex; }
+#tabVisitas .cg-vis-reg-stack:has(.cg-vis-reg-sheet + .cg-vis-reg-sheet) .cg-vis-reg-sheet-b { padding: 0.7rem; }
+#tabVisitas .pcsh-vis-form .cg-form-block { margin: 0 0 0.9rem; padding: 0; border: 0; }
+#tabVisitas .pcsh-vis-form .vx-step { display: flex; align-items: center; gap: 0.45rem; margin: 0 0 0.45rem; font-size: 0.85rem; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--text-main); }
+#tabVisitas .vx-step-n { display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; font-size: 0.72rem; color: var(--vis-blue); border: 1.5px solid var(--vis-blue); }
+#tabVisitas .is-done > .vx-step .vx-step-n { color: #0f172a; background: #4ade80; border-color: #4ade80; }
+#tabVisitas .pcsh-vis-form .form-group { margin: 0; }
+#tabVisitas .pcsh-vis-form .form-group > label { display: block; margin-bottom: 0.25rem; font-size: 0.78rem; }
+#tabVisitas .pcsh-vis-form input[type="text"], #tabVisitas .pcsh-vis-form select, #tabVisitas .pcsh-vis-form textarea { width: 100%; box-sizing: border-box; }
+#tabVisitas .pcsh-vis-form .pcsh-vis-parking-wrap input[type="text"] { width: auto; }
+#tabVisitas .pcsh-vis-form .cg-form-grid-2 { grid-template-columns: minmax(0, 1fr); gap: 0.55rem; }
+#tabVisitas .pcsh-vis-form .vx-veh-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: 0.6rem; }
+#tabVisitas .vx-full { grid-column: 1 / -1; }
+#tabVisitas .vx-opt { font-weight: 400; font-size: 0.7rem; color: var(--text-secondary); margin-left: 0.2rem; }
+#tabVisitas .pcsh-vis-form .form-group > label.vx-check { display: flex; align-items: center; gap: 0.4rem; margin: 0.35rem 0 0; cursor: pointer; font-size: 0.75rem; font-weight: 400; color: var(--text-secondary); }
+#tabVisitas .vx-check input { width: auto !important; min-width: 0 !important; height: auto; margin: 0; flex: none; }
+#tabVisitas .vx-hint { display: block; gap: 0.4rem; align-items: baseline; margin: 0 0 0.5rem; font-size: 0.74rem; line-height: 1.35; color: var(--text-secondary); }
+#tabVisitas .vx-hint > i { color: var(--vis-blue); margin-right: 0.4rem; }
+#tabVisitas .vx-pk-info { margin: 0.45rem 0 0; }
+#tabVisitas .vx-pk-info.is-bad, #tabVisitas .vx-pk-info.is-bad > i { color: #f87171; font-weight: 600; }
+#tabVisitas .vx-pk-info.is-good, #tabVisitas .vx-pk-info.is-good > i { color: #4ade80; }
+#tabVisitas .cg-vis-type-pick { grid-template-columns: 1fr 1fr; }
+#tabVisitas .cg-vis-type-opt { position: relative; border-width: 1.5px; padding: 0; font: inherit; text-align: left; color: inherit; }
+#tabVisitas .cg-vis-type-opt-inner { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.55rem; }
+#tabVisitas .cg-vis-type-opt-inner > i { color: var(--text-secondary); width: 1.1rem; text-align: center; }
+#tabVisitas .cg-vis-type-opt-inner strong { font-size: 0.8rem; }
+#tabVisitas .cg-vis-type-opt-inner small { font-size: 0.68rem; }
+#tabVisitas .cg-vis-type-opt.on, #tabVisitas .cg-vis-type-opt:has(input:checked) { border-color: var(--vis-blue); background: color-mix(in srgb, var(--vis-blue) 12%, var(--input-bg)); box-shadow: none; }
+#tabVisitas .cg-vis-type-opt.on i, #tabVisitas .cg-vis-type-opt:has(input:checked) i { color: var(--vis-blue); }
+#tabVisitas .cg-vis-type-opt:has(input:focus-visible), #tabVisitas .vx-modo-btn:focus-visible { outline: 2px solid var(--vis-blue); outline-offset: 2px; }
+#tabVisitas .vx-notas { margin-bottom: 0.75rem; }
+#tabVisitas .vx-notas summary { cursor: pointer; font-size: 0.8rem; color: var(--text-secondary); list-style: none; }
+#tabVisitas .vx-notas summary::-webkit-details-marker { display: none; }
+#tabVisitas .vx-notas summary i { margin-right: 0.4rem; }
+#tabVisitas .vx-notas .form-group { margin-top: 0.4rem; }
+#tabVisitas .vx-resumen { display: flex; gap: 0.45rem; align-items: baseline; padding: 0.55rem 0.65rem; border-radius: 10px; background: var(--vx-soft); border: 1px dashed var(--border); font-size: 0.8rem; line-height: 1.4; color: var(--text-secondary); }
+#tabVisitas .vx-resumen.is-ready { color: var(--text-main); border-style: solid; border-color: rgba(74, 222, 128, 0.45); background: rgba(74, 222, 128, 0.08); }
+#tabVisitas .vx-resumen.is-ready > i { color: #4ade80; }
+#tabVisitas .vx-submit { margin-top: 0.6rem !important; min-height: 2.7rem; font-size: 0.92rem; font-weight: 700; }
+
+#tabVisitas .vx-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 0.7rem; }
+#tabVisitas .vx-search { position: relative; flex: 1 1 14rem; display: block; margin: 0; }
+#tabVisitas .vx-search > i { position: absolute; left: 0.7rem; top: 50%; transform: translateY(-50%); font-size: 0.8rem; color: var(--text-secondary); pointer-events: none; }
+#tabVisitas .vx-search input, #tabVisitas .vx-field input, #tabVisitas .vx-field select { width: 100%; min-width: 0; max-width: none; box-sizing: border-box; margin: 0; padding: 0.5rem 0.65rem; border-radius: 9px; background: var(--input-bg); color: var(--text-main); border: 1px solid var(--input-border); font-size: 0.84rem; }
+#tabVisitas .vx-search input { padding-left: 2rem; }
+#tabVisitas .vx-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+#tabVisitas .vx-chip { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0; padding: 0.32rem 0.7rem; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--text-secondary); font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer; white-space: nowrap; }
+#tabVisitas .vx-chip b { font-size: 0.72rem; opacity: 0.85; }
+#tabVisitas .vx-chip:hover { color: var(--text-main); border-color: var(--vis-blue); }
+#tabVisitas .vx-chip.on { color: #0f172a; background: var(--vis-blue); border-color: var(--vis-blue); }
+#tabVisitas .vx-chip-multa { position: relative; }
+#tabVisitas .vx-chip-multa input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+#tabVisitas .vx-chip-multa:has(input:checked) { color: #fff; background: #dc2626; border-color: #dc2626; }
+#tabVisitas .vx-chip-multa:has(input:focus-visible) { outline: 2px solid #f87171; outline-offset: 2px; }
+
+#tabVisitas .vx-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+#tabVisitas .vx-item { --c: #22c55e; display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) minmax(12rem, 15rem) auto; align-items: center; gap: 0.6rem 0.8rem; padding: 0.65rem 0.75rem; border-radius: 12px; border: 1px solid var(--border); border-left: 4px solid var(--c); background: var(--vx-soft); }
+#tabVisitas .vx-item.is-warn { --c: #eab308; background: color-mix(in srgb, var(--c) 7%, transparent); }
+#tabVisitas .vx-item.is-grace { --c: #f97316; background: color-mix(in srgb, var(--c) 9%, transparent); }
+#tabVisitas .vx-item.is-fine { --c: #ef4444; background: color-mix(in srgb, var(--c) 11%, transparent); }
+#tabVisitas .vx-item.is-prov, #tabVisitas .vx-item.is-pie { --c: #38bdf8; }
+#tabVisitas .vx-unit { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 3.2rem; padding: 0.25rem; border-radius: 10px; background: color-mix(in srgb, var(--vis-blue) 13%, transparent); text-align: center; overflow-wrap: anywhere; }
+#tabVisitas .vx-unit small { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); }
+#tabVisitas .vx-unit b { font-size: 1.05rem; color: var(--text-main); line-height: 1.15; }
+#tabVisitas .vx-main { min-width: 0; display: flex; flex-direction: column; gap: 0.3rem; }
+#tabVisitas .vx-line { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.4rem; }
+#tabVisitas .vx-meta { font-size: 0.76rem; color: var(--text-secondary); margin-top: 0.1rem; }
+#tabVisitas .vx-tipo { --t: #a5b4fc; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.45rem; border-radius: 6px; font-size: 0.68rem; font-weight: 700; white-space: nowrap; color: var(--t); background: color-mix(in srgb, var(--t) 15%, transparent); }
+#tabVisitas .is-prov.vx-tipo, #tabVisitas .is-prov.vx-av { --t: #7dd3fc; }
+#tabVisitas .is-pie.vx-tipo, #tabVisitas .is-pie.vx-av { --t: #cbd5e1; }
+#tabVisitas .vx-plate { padding: 0.05rem 0.4rem; border-radius: 5px; border: 1px solid #cbd5e1; background: #f1f5f9; color: #0f172a; font-family: ui-monospace, Menlo, monospace; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em; }
+#tabVisitas .vx-pk { display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.08rem 0.4rem; border-radius: 5px; font-size: 0.72rem; font-weight: 700; color: #7dd3fc; background: rgba(56, 189, 248, 0.13); }
+#tabVisitas .vx-pk.is-none { color: var(--text-secondary); background: var(--vx-soft); font-weight: 500; }
+#tabVisitas .vx-note { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.74rem; color: #fcd34d; }
+#tabVisitas .vx-note i { margin-right: 0.3rem; }
+#tabVisitas .vx-time { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; font-size: 0.8rem; }
+#tabVisitas .pcsh-vis-veh-tiempo-lbl { display: none; }
+#tabVisitas .vx-time .pcsh-vis-veh-semaforo { gap: 0.3rem 0.4rem; }
+#tabVisitas .pcsh-vis-live-dur, #tabVisitas .pcsh-vis-open-live-dur { font-variant-numeric: tabular-nums; }
+#tabVisitas .vx-time .pcsh-vis-multa-slot { flex: none; }
+#tabVisitas .vx-time .pcsh-vis-multa-slot:empty { display: none; }
+#tabVisitas .vx-bar { display: block; height: 5px; border-radius: 3px; background: rgba(148, 163, 184, 0.22); overflow: hidden; }
+#tabVisitas .vx-bar i { display: block; height: 100%; border-radius: 3px; background: var(--c); }
+#tabVisitas .vx-rest { font-size: 0.74rem; color: var(--text-secondary); }
+#tabVisitas .vx-item:is(.is-warn, .is-grace, .is-fine) .vx-rest { color: var(--c); font-weight: 650; }
+#tabVisitas .vx-acts { display: flex; align-items: center; justify-content: flex-end; gap: 0.3rem; }
+#tabVisitas .btn.pcsh-vis-out { padding: 0.35rem 0.7rem; color: var(--text-main) !important; border-color: color-mix(in srgb, var(--vis-blue) 60%, var(--border)) !important; background: color-mix(in srgb, var(--vis-blue) 16%, transparent) !important; font-weight: 700; }
+#tabVisitas .btn.pcsh-vis-out:hover { background: var(--vis-blue) !important; color: #0f172a !important; }
+#tabVisitas .btn.pcsh-vis-del { color: #fca5a5 !important; border-color: rgba(239, 68, 68, 0.45) !important; background: rgba(239, 68, 68, 0.12) !important; }
+#tabVisitas .vx-empty { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 1.8rem 1rem; text-align: center; font-size: 0.82rem; color: var(--text-secondary); }
+#tabVisitas .vx-empty > i { font-size: 1.6rem; color: #4ade80; }
+#tabVisitas .vx-empty b { color: var(--text-main); font-size: 0.92rem; }
+
+#tabVisitas .vx-hoy summary { cursor: pointer; list-style: none; border-bottom: 0; }
+#tabVisitas .vx-hoy[open] summary { border-bottom: 1px solid var(--border); }
+#tabVisitas .vx-hoy summary::-webkit-details-marker { display: none; }
+#tabVisitas .vx-hoy summary .vx-sub { margin-left: auto; }
+#tabVisitas .vx-chev { font-size: 0.75rem; color: var(--text-secondary); transition: transform .15s; }
+#tabVisitas .vx-hoy[open] .vx-chev { transform: rotate(180deg); }
+#tabVisitas .vx-hoy-list { list-style: none; margin: 0 0 0.6rem; padding: 0; }
+#tabVisitas .vx-hoy-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.6rem; padding: 0.4rem 0; border-bottom: 1px solid var(--border); font-size: 0.82rem; }
+#tabVisitas .vx-hoy-list li:last-child { border-bottom: 0; }
+#tabVisitas .vx-hora { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text-secondary); }
+#tabVisitas .vx-hoy-n { font-weight: 600; color: var(--text-main); flex: 1 1 8rem; }
+#tabVisitas .vx-st { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 6px; font-size: 0.7rem; font-weight: 700; white-space: nowrap; color: var(--text-secondary); background: var(--vx-soft); }
+#tabVisitas .vx-st.is-in { color: #93c5fd; background: rgba(96, 165, 250, 0.15); }
+#tabVisitas .vx-st.is-multa { color: #fecaca; background: rgba(239, 68, 68, 0.3); }
+
+#tabVisitas .pcsh-vis-filtros { align-items: flex-end; }
+#tabVisitas .vx-fechas { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.45rem; }
+#tabVisitas .vx-field { display: flex; flex-direction: column; gap: 0.2rem; margin: 0; font-size: 0.7rem; font-weight: 600; color: var(--text-secondary); }
+#tabVisitas .vx-fechas .btn { min-height: 2.2rem; padding: 0.4rem 0.75rem; }
+#tabVisitas #vx-hist-chips { flex: 1 1 100%; }
+#tabVisitas .vx-cuenta { margin: 0 0 0.5rem; font-size: 0.78rem; color: var(--text-secondary); }
+#tabVisitas .cg-vis-hist-wrap { max-height: none; border-radius: 10px; }
+#mainApp #tabVisitas table.vx-table { min-width: 0; border-collapse: separate; border-spacing: 0; }
+#mainApp #tabVisitas table.vx-table th { padding: 0.6rem 0.7rem; border: 0; border-bottom: 1px solid var(--border); background: var(--table-header); color: var(--text-secondary); font-size: calc(0.68rem * var(--cg-table-fs, 1)); text-align: left; }
+#mainApp #tabVisitas table.vx-table td { padding: 0.6rem 0.7rem; border: 0; border-bottom: 1px solid var(--border); vertical-align: middle; text-align: left; font-size: calc(0.8rem * var(--cg-table-fs, 1)); max-width: none; word-break: normal; }
+#mainApp #tabVisitas table.vx-table tr { background: transparent; }
+#mainApp #tabVisitas table.vx-table tr.vx-day td { padding: 0.4rem 0.7rem; background: color-mix(in srgb, var(--vis-blue) 8%, var(--card-bg)); color: var(--vis-blue); font-weight: 700; font-size: 0.76rem; }
+#mainApp #tabVisitas table.vx-table td.vx-td-empty { text-align: center; padding: 1.5rem; color: var(--text-secondary); }
+#mainApp #tabVisitas table.vx-table tr.pcsh-vis-row--multa td { background: rgba(239, 68, 68, 0.1) !important; }
+#tabVisitas .vx-who { display: flex; gap: 0.6rem; align-items: flex-start; min-width: 12rem; }
+#tabVisitas .vx-who > div { min-width: 0; }
+#tabVisitas .vx-who .vx-note { max-width: 18rem; margin-top: 0.2rem; }
+#tabVisitas .vx-av { --t: #a5b4fc; flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 9px; color: var(--t); background: color-mix(in srgb, var(--t) 15%, transparent); }
+#tabVisitas .vx-td-unit { display: block; font-size: 0.95rem; }
+#tabVisitas table.vx-table td .pcsh-vis-veh-semaforo { flex-direction: row; align-items: center; }
+#tabVisitas .vx-table .pcsh-vis-actions-cell { align-items: center; gap: 0.3rem; max-width: none; min-width: 14rem; }
+#tabVisitas .vx-table .pcsh-vis-actions-cell .btn { font-size: 0.75rem; min-height: 1.9rem; padding: 0.3rem 0.5rem; }
+#tabVisitas .vx-table .pcsh-vis-actions-cell .pcsh-vis-parte-anchor { flex: none; }
+#tabVisitas .pcsh-vis-hist-pag { padding: 0.5rem 0.7rem; margin: 0 !important; }
+
+@media (max-width: 1400px) {
+  #tabVisitas .vx-item { grid-template-columns: 3.6rem minmax(0, 1fr) minmax(7rem, auto); }
+  #tabVisitas .vx-time { grid-column: 2 / 3; grid-row: 2; }
+  #tabVisitas .vx-acts { grid-column: 3; grid-row: 1 / span 2; }
+}
+@media (max-width: 1050px) {
+  #tabVisitas .vx-layout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  #tabVisitas .vx-stats { grid-template-columns: 1fr 1fr; }
+  #tabVisitas .vx-reglas-pop { left: 0; right: auto; }
+  #tabVisitas .vx-item { grid-template-columns: 3.4rem minmax(0, 1fr); }
+  #tabVisitas .vx-time, #tabVisitas .vx-acts { grid-column: 1 / -1; grid-row: auto; }
+  #mainApp #tabVisitas table.vx-table, #mainApp #tabVisitas table.vx-table tbody { display: block; }
+  #mainApp #tabVisitas table.vx-table thead { display: none; }
+  #mainApp #tabVisitas table.vx-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0.7rem; border-bottom: 1px solid var(--border); }
+  #mainApp #tabVisitas table.vx-table td { display: block; padding: 0; border: 0; }
+  #mainApp #tabVisitas table.vx-table td[data-l]::before { content: attr(data-l); display: block; margin-bottom: 0.15rem; font-size: 0.65rem; text-transform: uppercase; color: var(--text-secondary); }
+  #mainApp #tabVisitas table.vx-table td[data-l="Visitante"], #mainApp #tabVisitas table.vx-table td[data-l="Acciones"] { grid-column: 1 / -1; }
+  #mainApp #tabVisitas table.vx-table td[data-l="Visitante"]::before, #mainApp #tabVisitas table.vx-table td[data-l="Acciones"]::before { display: none; }
+  #mainApp #tabVisitas table.vx-table td.pcsh-vis-td-actions:not(:has(button)) { display: none; }
+  #mainApp #tabVisitas table.vx-table tr.vx-day { display: block; padding: 0; }
+  #mainApp #tabVisitas table.vx-table tr.vx-day td { padding: 0.4rem 0.7rem; }
+  #mainApp #tabVisitas table.vx-table tr.pcsh-vis-row--multa { background: rgba(239, 68, 68, 0.1); }
+  #mainApp #tabVisitas table.vx-table tr.pcsh-vis-row--multa td { background: transparent !important; }
+  #mainApp #tabVisitas table.vx-table td.vx-td-empty { grid-column: 1 / -1; padding: 1rem; }
+}
+</style>
 </head>
 <body>
 <div class="pcsh-gest-bell-wrap" id="pcshGestBellWrap" title="Gestiones y notas internas">
@@ -4718,71 +4945,111 @@ body.carga-bloqueada { overflow: hidden; }
   </div>
 
   <div id="tabVisitas" class="pcsh-fabrica-panel" style="display:none;">
-    <nav class="cg-vis-subnav" role="tablist" aria-label="Secciones del módulo Visitas">
-      <button type="button" class="btn btn-secondary btn-sm cg-vis-sub-tab active" id="visNavReg" role="tab" aria-selected="true" aria-controls="vis-sub-reg" title="Registrar e ingreso" aria-label="Registrar e ingreso"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span class="btn-txt">Registrar e ingreso</span></button>
-      <button type="button" class="btn btn-secondary btn-sm cg-vis-sub-tab" id="visNavHist" role="tab" aria-selected="false" aria-controls="vis-sub-hist" title="Historial de visitas" aria-label="Historial de visitas"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span class="btn-txt">Historial de visitas</span></button>
-    </nav>
-    <div id="vis-sub-reg" class="cg-vis-sub-page" role="tabpanel" aria-labelledby="visNavReg">
-      <div class="cg-module-intro">
-        <div class="cg-module-stats" id="vis-module-stats" aria-live="polite"></div>
-      </div>
-      <div class="cg-vis-open-card" id="vis-open-card-wrap">
-        <h4><i class="fa-solid fa-door-open" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Dentro del edificio ahora</h4>
-        <p class="page-desc" style="margin:0 0 0.4rem;font-size:0.72rem;line-height:1.35;opacity:0.92">Visitas vehiculares: hasta <strong>5 h</strong> desde el ingreso; <strong>alerta</strong> (amarillo) en los últimos 30 min; <strong>15 min de gracia</strong> tras las 5 h; después, <strong>multa</strong> y parte informativo (no aplica a <strong>proveedores</strong> en auto: solo control de tiempo).</p>
-        <div id="vis-open-list" aria-live="polite"></div>
-      </div>
-      <div class="card cg-card-accent--visit">
-        <div class="card-h">
-          <h3><i class="fa-solid fa-right-to-bracket" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Registrar ingreso</h3>
-          <div class="toolbar" style="flex-wrap:wrap;gap:0.5rem">
-            <button type="button" class="btn btn-primary btn-sm" id="visitRegAddBtn" title="Nueva visita" aria-label="Nueva visita"><i class="fa-solid fa-plus" aria-hidden="true"></i><span class="btn-txt">Nueva visita</span></button>
-          </div>
+    <div class="vx-top">
+      <nav class="cg-vis-subnav" role="tablist" aria-label="Secciones del módulo Visitas">
+        <button type="button" class="btn btn-secondary btn-sm btn-keep-txt cg-vis-sub-tab active" id="visNavReg" role="tab" aria-selected="true" aria-controls="vis-sub-reg" title="Registrar e ingreso" aria-label="Registrar e ingreso"><i class="fa-solid fa-user-plus" aria-hidden="true"></i><span class="btn-txt">Control de acceso</span></button>
+        <button type="button" class="btn btn-secondary btn-sm btn-keep-txt cg-vis-sub-tab" id="visNavHist" role="tab" aria-selected="false" aria-controls="vis-sub-hist" title="Historial de visitas" aria-label="Historial de visitas"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span class="btn-txt">Historial</span></button>
+      </nav>
+      <details class="vx-reglas">
+        <summary><i class="fa-solid fa-circle-question" aria-hidden="true"></i> Reglas de visitas vehiculares</summary>
+        <div class="vx-reglas-pop">
+          <p><i class="vx-dot" style="--c:#22c55e"></i><span><b>En norma:</b> hasta 5 horas desde el ingreso.</span></p>
+          <p><i class="vx-dot" style="--c:#eab308"></i><span><b>Alerta:</b> últimos 30 minutos antes de cumplir las 5 horas.</span></p>
+          <p><i class="vx-dot" style="--c:#f97316"></i><span><b>Gracia:</b> 15 minutos adicionales después de las 5 horas.</span></p>
+          <p><i class="vx-dot" style="--c:#ef4444"></i><span><b>Multa:</b> al terminar la gracia se genera el parte informativo.</span></p>
+          <p><i class="vx-dot" style="--c:#38bdf8"></i><span><b>Proveedores:</b> solo se controla el tiempo, sin multa.</span></p>
+          <p><i class="vx-dot" style="--c:#a78bfa"></i><span><b>Cupo por unidad:</b> 2 vehículos. Con evento, 4 por cada espacio reservado ese día.</span></p>
+          <p><i class="vx-dot" style="--c:#94a3b8"></i><span><b>A pie:</b> las visitas particulares a pie no registran salida.</span></p>
         </div>
-        <div class="card-b cg-vis-reg-card-b">
-          <div id="vis-reg-stack" class="cg-vis-reg-stack" aria-live="polite"></div>
+      </details>
+    </div>
+    <div id="vis-sub-reg" class="cg-vis-sub-page" role="tabpanel" aria-labelledby="visNavReg">
+      <div class="vx-stats" id="vis-module-stats" aria-live="polite"></div>
+      <div id="vis-cupo-panel" class="pcsh-cupo-panel" aria-live="polite" hidden></div>
+      <div class="vx-layout">
+        <section class="vx-panel vx-reg" aria-labelledby="vx-reg-title">
+          <header class="vx-head">
+            <h3 id="vx-reg-title"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>Registrar ingreso</h3>
+            <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="visitRegAddBtn" title="Abrir otro formulario para registrar varias visitas a la vez" aria-label="Abrir otro formulario"><i class="fa-solid fa-plus" aria-hidden="true"></i><span class="btn-txt">Otro formulario</span></button>
+          </header>
+          <div class="vx-body cg-vis-reg-card-b">
+            <div id="vis-reg-stack" class="cg-vis-reg-stack" aria-live="polite"></div>
+          </div>
+        </section>
+        <div class="vx-col">
+          <section class="vx-panel cg-vis-open-card" id="vis-open-card-wrap" aria-labelledby="vx-open-title">
+            <header class="vx-head">
+              <h3 id="vx-open-title"><i class="fa-solid fa-door-open" aria-hidden="true"></i>Dentro del edificio ahora <span class="vx-count" id="vx-open-count"></span></h3>
+              <span class="vx-sub">Visitas que deben registrar salida</span>
+            </header>
+            <div class="vx-body">
+              <div class="vx-toolbar">
+                <label class="vx-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="vx-open-q" placeholder="Buscar patente, unidad o nombre…" aria-label="Buscar entre las visitas dentro del edificio" autocomplete="off" /></label>
+                <div class="vx-chips" id="vx-open-chips" role="group" aria-label="Filtrar visitas dentro del edificio"></div>
+              </div>
+              <div id="vis-open-list" aria-live="polite"></div>
+            </div>
+          </section>
+          <details class="vx-panel vx-hoy" id="vx-hoy">
+            <summary class="vx-head">
+              <h3><i class="fa-solid fa-calendar-day" aria-hidden="true"></i>Ingresos de hoy <span class="vx-count" id="vx-hoy-count"></span></h3>
+              <span class="vx-sub" id="vx-hoy-sub"></span>
+              <i class="fa-solid fa-chevron-down vx-chev" aria-hidden="true"></i>
+            </summary>
+            <div class="vx-body"><div id="vis-hoy-list"></div></div>
+          </details>
         </div>
       </div>
     </div>
     <div id="vis-sub-hist" class="cg-vis-sub-page" role="tabpanel" aria-labelledby="visNavHist" hidden>
-      <div class="card cg-card-accent--visit pcsh-vis-hist-card">
-        <div class="card-h">
-          <h3><i class="fa-solid fa-table-list" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Listado</h3>
-          <div class="toolbar pcsh-vis-filtros">
-            <select id="flt-vis-scope" style="min-width:10.5rem;padding:0.45rem;border-radius:8px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--input-border);" title="Filtrar listado">
-              <option value="all" selected>Todas las visitas</option>
-              <option value="open">Solo dentro del edificio</option>
-              <option value="today">Ingresos de hoy</option>
-              <option value="prov">Solo proveedores</option>
-              <option value="veh">Solo vehiculares</option>
-            </select>
-            <input type="date" id="flt-vis-dia" aria-label="Día de ingreso" title="Día de ingreso" style="padding:0.45rem;border-radius:8px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--input-border);" />
-            <select id="flt-vis-mes" aria-label="Mes de ingreso" title="Mes de ingreso" style="min-width:8.5rem;padding:0.45rem;border-radius:8px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--input-border);">
-              <option value="">Todos los meses</option>
-              <option value="1">Enero</option>
-              <option value="2">Febrero</option>
-              <option value="3">Marzo</option>
-              <option value="4">Abril</option>
-              <option value="5">Mayo</option>
-              <option value="6">Junio</option>
-              <option value="7">Julio</option>
-              <option value="8">Agosto</option>
-              <option value="9">Septiembre</option>
-              <option value="10">Octubre</option>
-              <option value="11">Noviembre</option>
-              <option value="12">Diciembre</option>
-            </select>
-            <select id="flt-vis-anio" aria-label="Año de ingreso" title="Año de ingreso" style="min-width:7.2rem;padding:0.45rem;border-radius:8px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--input-border);">
-              <option value="">Todos los años</option>
-            </select>
-            <label for="flt-vis-multa" style="display:inline-flex;align-items:center;gap:0.35rem;font-size:0.82rem;font-weight:650;white-space:nowrap;cursor:pointer;">
-              <input type="checkbox" id="flt-vis-multa"> Con multa
-            </label>
-            <button type="button" class="btn btn-secondary btn-sm" id="flt-vis-limpiar" title="Limpiar filtros" aria-label="Limpiar filtros"><i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i><span class="btn-txt">Limpiar</span></button>
-            <input type="search" id="flt-vis-q" placeholder="Buscar nombre, RUT, empresa, patente, depto…" style="min-width:12rem;flex:1;max-width:100%;padding:0.45rem;border-radius:8px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--input-border);" />
+      <section class="vx-panel pcsh-vis-hist-card">
+        <div class="vx-body">
+          <div class="vx-toolbar pcsh-vis-filtros">
+            <label class="vx-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input type="search" id="flt-vis-q" placeholder="Buscar nombre, RUT, empresa, patente, depto…" aria-label="Buscar en el historial de visitas" autocomplete="off" /></label>
+            <div class="vx-fechas">
+              <label class="vx-field"><span>Día</span><input type="date" id="flt-vis-dia" aria-label="Día de ingreso" title="Día de ingreso" /></label>
+              <label class="vx-field"><span>Mes</span><select id="flt-vis-mes" aria-label="Mes de ingreso" title="Mes de ingreso">
+                <option value="">Todos los meses</option>
+                <option value="1">Enero</option>
+                <option value="2">Febrero</option>
+                <option value="3">Marzo</option>
+                <option value="4">Abril</option>
+                <option value="5">Mayo</option>
+                <option value="6">Junio</option>
+                <option value="7">Julio</option>
+                <option value="8">Agosto</option>
+                <option value="9">Septiembre</option>
+                <option value="10">Octubre</option>
+                <option value="11">Noviembre</option>
+                <option value="12">Diciembre</option>
+              </select></label>
+              <label class="vx-field"><span>Año</span><select id="flt-vis-anio" aria-label="Año de ingreso" title="Año de ingreso">
+                <option value="">Todos los años</option>
+              </select></label>
+              <button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="flt-vis-limpiar" title="Limpiar filtros" aria-label="Limpiar filtros"><i class="fa-solid fa-filter-circle-xmark" aria-hidden="true"></i><span class="btn-txt">Limpiar</span></button>
+            </div>
+            <div class="vx-chips" id="vx-hist-chips" role="group" aria-label="Filtrar historial">
+              <select id="flt-vis-scope" hidden title="Filtrar listado">
+                <option value="all" selected>Todas las visitas</option>
+                <option value="open">Solo dentro del edificio</option>
+                <option value="today">Ingresos de hoy</option>
+                <option value="prov">Solo proveedores</option>
+                <option value="veh">Solo vehiculares</option>
+                <option value="pie">Solo a pie</option>
+              </select>
+              <button type="button" class="vx-chip" data-scope="all"><i class="fa-solid fa-list" aria-hidden="true"></i>Todas</button>
+              <button type="button" class="vx-chip" data-scope="today"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i>Hoy</button>
+              <button type="button" class="vx-chip" data-scope="open"><i class="fa-solid fa-door-open" aria-hidden="true"></i>Dentro ahora</button>
+              <button type="button" class="vx-chip" data-scope="veh"><i class="fa-solid fa-car" aria-hidden="true"></i>Vehiculares</button>
+              <button type="button" class="vx-chip" data-scope="pie"><i class="fa-solid fa-person-walking" aria-hidden="true"></i>A pie</button>
+              <button type="button" class="vx-chip" data-scope="prov"><i class="fa-solid fa-truck" aria-hidden="true"></i>Proveedores</button>
+              <label class="vx-chip vx-chip-multa" for="flt-vis-multa"><input type="checkbox" id="flt-vis-multa"><i class="fa-solid fa-file-circle-exclamation" aria-hidden="true"></i>Con multa</label>
+            </div>
           </div>
+          <p id="flt-vis-cuenta" class="page-desc vx-cuenta"></p>
+          <div class="cg-vis-hist-wrap"><div id="tbl-vis-wrap"></div></div>
         </div>
-        <div class="card-b"><p id="flt-vis-cuenta" class="page-desc" style="margin:0 0 0.45rem;font-size:0.78rem;"></p><div class="cg-vis-hist-wrap"><div id="tbl-vis-wrap"></div></div></div>
-      </div>
+      </section>
     </div>
   </div>
 
@@ -9512,6 +9779,10 @@ window.PcshAgenda = (function () {
       if (I.reservaInicio && I.reservaFin) add('Horario', esc(I.reservaInicio + ' a ' + I.reservaFin));
       add('Aseo', x.aseo ? 'Incluye servicio de aseo' : 'Sin servicio de aseo');
       add('Folio', esc(x.folio));
+      if (x.fecha === S.hoy && typeof pcshVisCupoDe === 'function') {
+        var cupo = pcshVisCupoDe(x.unidad);
+        if (cupo) add('Visitas vehiculares', cupo.usados + ' de ' + cupo.limite + ' dentro');
+      }
     }
     var acts = '';
     if (x.fecha <= S.hoy) acts += '<button type="button" class="ag-chip" data-ag="nov" data-v="' + esc(x.id) + '"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>Anotar en bitácora</button>';
@@ -9559,6 +9830,7 @@ window.PcshAgenda = (function () {
   }
 
   function pintar() {
+    try { if (typeof pcshVisCupoRefrescar === 'function') pcshVisCupoRefrescar(); } catch (eC) { console.warn('[pcsh] cupo vehicular', eC); }
     var body = document.getElementById('pcshAgendaBody');
     var sum = document.getElementById('pcshAgendaSum');
     if (!body) return;
@@ -11558,6 +11830,8 @@ function pcshVisBuscarUltimaRemota(rutValue, docExtranjero) {
 
 function pcshVisDeptSelectSet(sel, wantRaw) {
   if (!sel) return false;
+  var formCupo = sel.closest && sel.closest('.pcsh-vis-form');
+  if (formCupo) setTimeout(function () { pcshVisCupoActualizarForm(formCupo); }, 0);
   var want = String(typeof pcshVisitDeptLabelDisplay === 'function' ? pcshVisitDeptLabelDisplay(wantRaw) : wantRaw || '').trim();
   if (!want) return false;
   var j;
@@ -12147,6 +12421,7 @@ function pcshVisApplyCarnetToForm(data, form) {
       rutInp.value = '';
     }
   }
+  pcshVxFormSync(form);
   return filled;
 }
 
@@ -13141,6 +13416,7 @@ function pcshVisUpdateLiveDurations() {
   document.querySelectorAll('.pcsh-vis-veh-semaforo[data-id]').forEach(function (w) {
     pcshVisRefreshVehSemaforoDom(w);
   });
+  try { pcshVxTick(); } catch (eVx) {}
   try {
     pcshVisTrafficAlertsTick();
   } catch (eVisAlert) {}
@@ -13540,70 +13816,76 @@ function buildVisitDeptOptions() {
   );
 }
 function buildVisitSheetHtml() {
-  var deptOpts = '<option value="">— Unidad —</option>' + buildVisitDeptOptions();
+  var deptOpts = '<option value="">— Seleccione unidad —</option>' + buildVisitDeptOptions();
+  function paso(n, txt) {
+    return '<p class="cg-form-block-title vx-step"><span class="vx-step-n">' + n + '</span>' + txt + '</p>';
+  }
+  function doc(name, cb) {
+    return '<div class="form-group vx-full"><label>RUT, DNI o pasaporte <small class="vx-opt">opcional</small></label><input type="text" name="' + name + '" class="pcsh-vis-rut-inp" placeholder="12.345.678-9, DNI o pasaporte" maxlength="48" inputmode="text" autocomplete="off" />' +
+      '<label class="page-desc vx-check"><input type="checkbox" name="' + cb + '" class="pcsh-vis-foreign-cb" />' +
+      '<span>DNI, pasaporte u otro documento extranjero</span></label></div>';
+  }
   return (
     '<div class="cg-vis-reg-sheet">' +
     '<div class="cg-vis-reg-sheet-h">' +
     '<h4>Ingreso de visita</h4>' +
-    '<button type="button" class="btn btn-sm btn-secondary pcsh-vis-close" title="Cerrar formulario">×</button>' +
+    '<button type="button" class="btn btn-sm btn-secondary pcsh-vis-close" title="Cerrar formulario" aria-label="Cerrar formulario">×</button>' +
     '</div>' +
     '<div class="cg-vis-reg-sheet-b">' +
     '<form class="cg-vis-reg-form pcsh-vis-form" action="#" method="post">' +
-    '<div class="cg-form-block">' +
-    '<p class="cg-form-block-title">Tipo de ingreso</p>' +
+    '<div class="cg-form-block is-done" data-vx-step="tipo">' +
+    paso(1, '¿Quién ingresa?') +
     '<div class="cg-vis-type-pick" role="radiogroup">' +
     '<label class="cg-vis-type-opt"><input type="radio" name="visitIngreso" value="persona" checked />' +
-    '<span class="cg-vis-type-opt-inner"><strong>Visita particular</strong><small>Persona que visita a un residente</small></span></label>' +
+    '<span class="cg-vis-type-opt-inner"><i class="fa-solid fa-user" aria-hidden="true"></i><span><strong>Visita particular</strong><small>Visita a un residente</small></span></span></label>' +
     '<label class="cg-vis-type-opt"><input type="radio" name="visitIngreso" value="proveedor" />' +
-    '<span class="cg-vis-type-opt-inner"><strong>Proveedor</strong><small>Empresa o servicio</small></span></label>' +
+    '<span class="cg-vis-type-opt-inner"><i class="fa-solid fa-truck" aria-hidden="true"></i><span><strong>Proveedor</strong><small>Empresa o servicio</small></span></span></label>' +
     '</div></div>' +
-    '<div class="cg-form-block pcsh-vis-block-persona">' +
-    '<p class="cg-form-block-title">Visitante</p>' +
+    '<div class="cg-form-block pcsh-vis-block-persona" data-vx-step="quien">' +
+    paso(2, 'Datos del visitante') +
+    '<p class="vx-hint"><i class="fa-solid fa-id-card" aria-hidden="true"></i>Escanee el carnet o escriba el RUT: si ya vino antes, se completan sus datos.</p>' +
     '<div class="cg-form-grid-2">' +
-    '<div class="form-group"><label>Nombre</label><input type="text" name="visitor" placeholder="Ej: Ana Pérez" autocomplete="name" autocapitalize="words" spellcheck="false" inputmode="text" /></div>' +
-    '<div class="form-group"><label>RUT, DNI o pasaporte</label><input type="text" name="visitorRut" class="pcsh-vis-rut-inp" placeholder="12.345.678-9, DNI o pasaporte" maxlength="48" inputmode="text" autocomplete="off" />' +
-    '<label class="page-desc" style="display:flex;align-items:flex-start;gap:0.4rem;margin-top:0.45rem;cursor:pointer;font-size:0.82rem;line-height:1.35">' +
-    '<input type="checkbox" name="visitorDocExtranjero" class="pcsh-vis-foreign-cb" style="margin-top:0.15rem" />' +
-    '<span>DNI, pasaporte u otro documento extranjero</span></label></div>' +
+    doc('visitorRut', 'visitorDocExtranjero') +
+    '<div class="form-group vx-full"><label>Nombre</label><input type="text" name="visitor" placeholder="Ej: Ana Pérez" autocomplete="name" autocapitalize="words" spellcheck="false" inputmode="text" /></div>' +
     '</div></div>' +
-    '<div class="cg-form-block pcsh-vis-block-prov" style="display:none">' +
-    '<p class="cg-form-block-title">Proveedor</p>' +
+    '<div class="cg-form-block pcsh-vis-block-prov" data-vx-step="quien" style="display:none">' +
+    paso(2, 'Datos del proveedor') +
     '<div class="cg-form-grid-2">' +
-    '<div class="form-group" style="grid-column:1/-1"><label>Desde directorio <span class="page-desc" style="font-weight:400">(opcional)</span></label>' +
+    '<div class="form-group vx-full"><label>Desde directorio <small class="vx-opt">opcional</small></label>' +
     '<select name="proveedorId" class="pcsh-vis-proveedor-select">' +
     pcshGetProveedorSelectOptionsHtml() +
     '</select></div>' +
-    '<div class="form-group" style="grid-column:1/-1"><label>Empresa</label><input type="text" name="proveedorEmpresa" placeholder="Nombre empresa" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" inputmode="text" /></div>' +
-    '<div class="form-group"><label>Quien ingresa</label><input type="text" name="visitContact" placeholder="Técnico, motorista…" autocomplete="name" autocapitalize="words" spellcheck="false" inputmode="text" /></div>' +
-    '<div class="form-group"><label>RUT, DNI o pasaporte</label><input type="text" name="visitContactRut" class="pcsh-vis-rut-inp" placeholder="12.345.678-9, DNI o pasaporte" maxlength="48" inputmode="text" autocomplete="off" />' +
-    '<label class="page-desc" style="display:flex;align-items:flex-start;gap:0.4rem;margin-top:0.45rem;cursor:pointer;font-size:0.82rem;line-height:1.35">' +
-    '<input type="checkbox" name="contactDocExtranjero" class="pcsh-vis-foreign-cb" style="margin-top:0.15rem" />' +
-    '<span>DNI, pasaporte u otro documento extranjero</span></label></div>' +
+    '<div class="form-group vx-full"><label>Empresa</label><input type="text" name="proveedorEmpresa" placeholder="Nombre empresa" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off" inputmode="text" /></div>' +
+    doc('visitContactRut', 'contactDocExtranjero') +
+    '<div class="form-group vx-full"><label>Quien ingresa <small class="vx-opt">opcional</small></label><input type="text" name="visitContact" placeholder="Técnico, motorista…" autocomplete="name" autocapitalize="words" spellcheck="false" inputmode="text" /></div>' +
     '</div></div>' +
-    '<div class="cg-form-block">' +
-    '<p class="cg-form-block-title">Unidad destino</p>' +
-    '<div class="form-group"><label>Departamento / unidad</label><select name="deptLabel" required>' + deptOpts + '</select></div>' +
+    '<div class="cg-form-block" data-vx-step="unidad">' +
+    paso(3, '¿A qué unidad va?') +
+    '<div class="form-group"><select name="deptLabel" required aria-label="Departamento o unidad destino">' + deptOpts + '</select>' +
+    '<div class="pcsh-cupo pcsh-cupo-aviso" role="status" hidden></div></div>' +
     '</div>' +
-    '<div class="cg-form-block">' +
-    '<p class="cg-form-block-title">Notas (opcional)</p>' +
-    '<div class="form-group"><textarea name="visitNotas" rows="2" placeholder="Motivo, indicaciones…"></textarea></div>' +
+    '<div class="cg-form-block is-done" data-vx-step="veh">' +
+    paso(4, '¿Cómo llega?') +
+    '<input type="checkbox" name="vehicular" class="pcsh-vis-veh" value="1" hidden />' +
+    '<div class="cg-vis-type-pick vx-modo" role="group" aria-label="Modo de llegada">' +
+    '<button type="button" class="cg-vis-type-opt vx-modo-btn" data-veh="0"><span class="cg-vis-type-opt-inner"><i class="fa-solid fa-person-walking" aria-hidden="true"></i><span><strong>A pie</strong><small class="vx-modo-pie">Sin registro de salida</small></span></span></button>' +
+    '<button type="button" class="cg-vis-type-opt vx-modo-btn" data-veh="1"><span class="cg-vis-type-opt-inner"><i class="fa-solid fa-car" aria-hidden="true"></i><span><strong>En vehículo</strong><small class="vx-modo-veh">Hasta 5 horas</small></span></span></button>' +
     '</div>' +
-    '<div class="cg-form-block">' +
-    '<p class="cg-form-block-title">Vehículo (opcional)</p>' +
-    '<div class="form-group"><label><input type="checkbox" name="vehicular" class="pcsh-vis-veh" value="1" /> Visita vehicular</label></div>' +
     '<div class="pcsh-vis-veh-extra" style="display:none">' +
-    '<div class="cg-form-grid-2">' +
+    '<div class="cg-form-grid-2 vx-veh-grid">' +
     '<div class="form-group"><label>Patente</label><input type="text" name="plate" class="pcsh-vis-plate-inp" placeholder="ABCD12" autocomplete="off" autocapitalize="characters" spellcheck="false" />' +
     '<div class="pcsh-vis-plate-warn" role="alert" style="display:none;margin-top:6px;font-size:0.8rem;font-weight:600;color:var(--danger-color)"></div></div>' +
-    '<div class="form-group pcsh-vis-parking-group"><label>Estacionamiento (código)</label>' +
+    '<div class="form-group pcsh-vis-parking-group"><label>Estacionamiento</label>' +
     '<div class="pcsh-vis-parking-wrap" style="display:flex;align-items:stretch;max-width:260px;border:1px solid var(--border-color);border-radius:8px;overflow:hidden;background:var(--card-color)">' +
     '<span style="display:flex;align-items:center;padding:8px 10px;font-weight:700;user-select:none;background:var(--surface-color);border-right:1px solid var(--border-color);color:var(--accent-color)">EV-</span>' +
     '<input type="text" name="parkingCodeNum" maxlength="6" inputmode="numeric" placeholder="Nº" autocomplete="off" aria-label="Número estacionamiento visita, prefijo EV- fijo" style="flex:1;min-width:48px;border:none;padding:8px 10px;background:transparent;color:inherit" />' +
     '</div>' +
-    '<small class="page-desc" style="display:block;margin-top:4px;opacity:0.88;font-size:0.78rem">Prefijo <strong>EV-</strong> fijo. No reutilice un número ya asignado a otra visita vehicular sin salida.</small>' +
     '<div class="pcsh-vis-parking-error" role="alert" style="display:none;margin-top:6px;font-size:0.82rem;font-weight:600;color:var(--danger-color)"></div></div>' +
-    '</div></div></div>' +
-    '<button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.35rem">Registrar ingreso</button>' +
+    '</div><p class="vx-hint vx-pk-info"></p></div></div>' +
+    '<details class="vx-notas"><summary><i class="fa-solid fa-note-sticky" aria-hidden="true"></i>Agregar una nota <small class="vx-opt">opcional</small></summary>' +
+    '<div class="form-group"><textarea name="visitNotas" rows="2" placeholder="Motivo, indicaciones…" aria-label="Notas de la visita"></textarea></div></details>' +
+    '<div class="vx-resumen" role="status"></div>' +
+    '<button type="submit" class="btn btn-primary vx-submit" style="width:100%;margin-top:0.35rem"><i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>Registrar ingreso</button>' +
     '</form></div></div>'
   );
 }
@@ -13618,6 +13900,7 @@ function visitFormToggleTipo(form) {
   var pe = form.querySelector('input[name="proveedorEmpresa"]');
   if (vi) vi.required = !!isPers;
   if (pe) pe.required = !isPers;
+  pcshVxFormSync(form);
 }
 function bindOneVisitForm(form) {
   if (!form || form.getAttribute('data-pcsh-bound') === '1') return;
@@ -13726,6 +14009,26 @@ function bindOneVisitForm(form) {
       if (p && empIn) empIn.value = p.empresa || '';
     });
   }
+  form.addEventListener('change', function () { pcshVisCupoActualizarForm(form); });
+  form.addEventListener('input', function () { setTimeout(function () { pcshVxFormSync(form); }, 0); });
+  form.addEventListener('focusout', function () { setTimeout(function () { pcshVxFormSync(form); }, 0); });
+  form.querySelectorAll('.vx-modo-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var want = b.getAttribute('data-veh') === '1';
+      if (!veh || veh.checked === want) return;
+      veh.checked = want;
+      veh.dispatchEvent(new Event('change', { bubbles: true }));
+      if (want && plateInp && !plateInp.value) plateInp.focus();
+    });
+  });
+  form.addEventListener('reset', function () {
+    setTimeout(function () {
+      var nd = form.querySelector('.vx-notas');
+      if (nd) nd.open = false;
+      pcshVisCupoActualizarForm(form);
+    }, 0);
+  });
+  pcshVxFormSync(form);
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (form.getAttribute('data-pcsh-guardando') === '1') return;
@@ -13801,7 +14104,9 @@ function bindOneVisitForm(form) {
       var cbDocP = form.querySelector('input[name="visitorDocExtranjero"]');
       var rutRawP = String(fd.get('visitorRut') || '');
       if (rutRawP.trim() && pcshVisEsFrecuenteEnUnidad(rutRawP, rec.deptLabel)) rec.visitaFrecuente = true;
-      pcshVisitasResolverIdentificacion(rec, rutRawP, !!(cbDocP && cbDocP.checked), guardarUnaVez, terminarGuardado);
+      pcshVisitasResolverIdentificacion(rec, rutRawP, !!(cbDocP && cbDocP.checked), function () {
+        pcshVisCupoConfirmar(rec, guardarUnaVez);
+      }, terminarGuardado);
       return;
     } else {
       var pidSel = String(fd.get('proveedorId') || '').trim();
@@ -14025,8 +14330,466 @@ function pcshVisPedirHistorico(diaVal, mesVal, anioVal) {
       renderVisitasModule();
     });
 }
+/* Cupo de visitas vehiculares por unidad: 2 normales o 4 por cada espacio común reservado hoy. */
+var PCSH_VIS_CUPO_NORMAL = 2;
+var PCSH_VIS_CUPO_POR_ESPACIO = 4;
+function pcshVisCupoClave(unidad) {
+  var t = String(pcshVisitDeptLabelDisplay(unidad) || '').trim();
+  if (!t || t === PCSH_VIS_DEPT_SIN_UNIDAD) return '';
+  t = t.toLowerCase().replace(/^(depto|dpto|departamento|unidad)\.?\s*/i, '').replace(/\s+/g, '');
+  return /^\d+$/.test(t) ? String(parseInt(t, 10)) : t;
+}
+function pcshVisCupoCuenta(v) {
+  return !!(v && v.vehicular && !v.outAt && !visitIsProveedor(v));
+}
+function pcshVisCupoMapa(excluirId) {
+  var mapa = {};
+  function de(unidad) {
+    var k = pcshVisCupoClave(unidad);
+    if (!k) return null;
+    if (!mapa[k]) mapa[k] = { clave: k, unidad: String(pcshVisitDeptLabelDisplay(unidad)).trim(), visitas: [], espacios: [] };
+    return mapa[k];
+  }
+  (visitasList || []).forEach(function (v) {
+    if (!pcshVisCupoCuenta(v)) return;
+    if (excluirId != null && String(v.id) === String(excluirId)) return;
+    var u = de(v.deptLabel);
+    if (u) u.visitas.push(v);
+  });
+  var hoy = pcshSantiagoYmd();
+  var agenda = window.PcshAgenda && window.PcshAgenda.items ? window.PcshAgenda.items() : [];
+  agenda.forEach(function (x) {
+    if (!x || x.tipo !== 'espacio' || x.fecha !== hoy) return;
+    var u = de(x.unidad);
+    if (!u) return;
+    var nom = String(x.espacio || '').trim() || 'Espacio común';
+    var repetido = x.espacio && u.espacios.some(function (e) { return e.toLowerCase() === nom.toLowerCase(); });
+    if (!repetido) u.espacios.push(nom);
+  });
+  Object.keys(mapa).forEach(function (k) { pcshVisCupoCalcular(mapa[k]); });
+  return mapa;
+}
+function pcshVisCupoCalcular(u) {
+  u.usados = u.visitas.length;
+  u.evento = u.espacios.length > 0;
+  u.limite = u.evento ? u.espacios.length * PCSH_VIS_CUPO_POR_ESPACIO : PCSH_VIS_CUPO_NORMAL;
+  u.estado = u.usados > u.limite ? 'excede' : u.usados === u.limite ? 'lleno' : u.evento ? 'evento' : 'ok';
+  return u;
+}
+function pcshVisCupoDe(unidad, excluirId) {
+  var k = pcshVisCupoClave(unidad);
+  if (!k) return null;
+  return pcshVisCupoMapa(excluirId)[k] || pcshVisCupoCalcular({ clave: k, unidad: String(unidad).trim(), visitas: [], espacios: [] });
+}
+function pcshVisCupoRegla(u) {
+  if (!u.evento) return 'Cupo normal: ' + PCSH_VIS_CUPO_NORMAL + ' visitas vehiculares.';
+  var n = u.espacios.length;
+  return 'Evento hoy en ' + u.espacios.join(', ') + ': ' + u.limite + ' visitas vehiculares (' +
+    PCSH_VIS_CUPO_POR_ESPACIO + ' por ' + (n === 1 ? 'espacio reservado' : 'cada uno de los ' + n + ' espacios reservados') + ').';
+}
+function pcshVisCupoBarra(u) {
+  var h = '<span class="pcsh-cupo-bar" aria-hidden="true">';
+  for (var i = 0; i < Math.min(u.limite, 28); i++) h += '<i' + (i < u.usados ? ' class="on"' : '') + '></i>';
+  return h + '</span>';
+}
+function pcshVisCupoIcono(u) {
+  return u.estado === 'excede' ? 'fa-triangle-exclamation' : u.estado === 'lleno' ? 'fa-circle-exclamation' : u.evento ? 'fa-champagne-glasses' : 'fa-car';
+}
+function pcshVisCupoBadge(v, mapa) {
+  if (!pcshVisCupoCuenta(v)) return '';
+  var u = mapa[pcshVisCupoClave(v.deptLabel)];
+  if (!u || u.estado === 'ok') return '';
+  var txt = (u.evento ? 'Evento ' : 'Cupo ') + u.usados + '/' + u.limite;
+  return ' <span class="pcsh-cupo pcsh-cupo-badge is-' + u.estado + '" title="' + escapeHtml('Unidad ' + u.unidad + ': ' + u.usados + ' de ' + u.limite + ' visitas vehiculares dentro. ' + pcshVisCupoRegla(u)) + '">' +
+    '<i class="fa-solid ' + pcshVisCupoIcono(u) + '" aria-hidden="true"></i>' + txt + '</span>';
+}
+function pcshVisCupoPintarPanel(mapa) {
+  var panel = document.getElementById('vis-cupo-panel');
+  if (!panel) return;
+  var orden = { excede: 0, lleno: 1, evento: 2 };
+  var lista = Object.keys(mapa).map(function (k) { return mapa[k]; }).filter(function (u) { return u.estado !== 'ok'; });
+  lista.sort(function (a, b) { return orden[a.estado] - orden[b.estado] || a.unidad.localeCompare(b.unidad, 'es', { numeric: true }); });
+  panel.hidden = !lista.length;
+  if (pcshVxUnidad && !lista.some(function (u) { return u.unidad === pcshVxUnidad; })) pcshVxUnidad = '';
+  if (!lista.length) { panel.innerHTML = ''; return; }
+  panel.innerHTML = '<div class="pcsh-cupo-head"><strong><i class="fa-solid fa-square-parking" aria-hidden="true"></i> Cupo vehicular por unidad</strong>' +
+    '<span>Normal ' + PCSH_VIS_CUPO_NORMAL + ' · Con evento ' + PCSH_VIS_CUPO_POR_ESPACIO + ' por espacio reservado hoy</span></div>' +
+    '<div class="pcsh-cupo-grid">' + lista.map(function (u) {
+      var estado = u.estado === 'excede' ? 'Excede el cupo en ' + (u.usados - u.limite) : u.estado === 'lleno' ? 'Cupo completo' :
+        (u.limite - u.usados) + (u.limite - u.usados === 1 ? ' cupo disponible' : ' cupos disponibles');
+      var pats = u.visitas.map(function (v) { return v.plate || v.visitor || ''; }).filter(Boolean).join(' · ');
+      return '<button type="button" class="pcsh-cupo pcsh-cupo-card is-' + u.estado + (pcshVxUnidad === u.unidad ? ' on' : '') + '" data-vx-unidad="' + pcshEscapeAttr(u.unidad) + '" title="' +
+        pcshEscapeAttr(pcshVisCupoRegla(u) + (pats ? ' Dentro: ' + pats + '.' : '') + ' Pulse para ver sus visitas.') + '">' +
+        '<span class="pcsh-cupo-top"><b><i class="fa-solid ' + pcshVisCupoIcono(u) + '" aria-hidden="true" style="color:var(--cupo)"></i> Unidad ' + escapeHtml(u.unidad) + '</b><b>' + u.usados + ' / ' + u.limite + '</b></span>' +
+        pcshVisCupoBarra(u) +
+        '<span style="color:var(--text-main);font-weight:600">' + estado + '</span>' +
+        '<span>' + escapeHtml(u.evento ? u.espacios.join(', ') : 'Cupo normal') + '</span></button>';
+    }).join('') + '</div>';
+}
+function pcshVisCupoPintarAviso(el, u, conVehiculo) {
+  if (!el) return;
+  if (!u || (!conVehiculo && u.estado === 'ok')) {
+    el.hidden = true;
+    el.innerHTML = '';
+    return;
+  }
+  var titulo = u.estado === 'excede' ? 'La unidad ' + u.unidad + ' excede su cupo vehicular'
+    : u.estado === 'lleno' ? 'La unidad ' + u.unidad + ' ya completó su cupo vehicular'
+    : 'Unidad ' + u.unidad + (u.evento ? ' con evento hoy' : '');
+  var detalle = u.usados + ' de ' + u.limite + ' visitas vehiculares dentro.';
+  if (conVehiculo && u.usados >= u.limite) detalle += ' Este ingreso quedaría sobre el cupo.';
+  var pats = u.visitas.map(function (v) { return v.plate || v.visitor || ''; }).filter(Boolean).join(' · ');
+  el.className = 'pcsh-cupo pcsh-cupo-aviso is-' + u.estado;
+  el.innerHTML = '<i class="fa-solid ' + pcshVisCupoIcono(u) + '" aria-hidden="true"></i><strong>' + escapeHtml(titulo) + '.</strong> ' + escapeHtml(detalle) +
+    pcshVisCupoBarra(u) + '<small>' + escapeHtml(pcshVisCupoRegla(u)) + (pats ? ' Dentro: ' + escapeHtml(pats) + '.' : '') + '</small>';
+  el.hidden = false;
+}
+function pcshVisCupoActualizarForm(form) {
+  if (!form) return;
+  var el = form.querySelector('.pcsh-cupo-aviso');
+  if (!el) return;
+  var sel = form.querySelector('select[name="deptLabel"]');
+  var prov = form.querySelector('input[name="visitIngreso"][value="proveedor"]');
+  var veh = form.querySelector('.pcsh-vis-veh');
+  var u = sel && sel.value && !(prov && prov.checked) ? pcshVisCupoDe(sel.value) : null;
+  pcshVisCupoPintarAviso(el, u, !!(veh && veh.checked));
+  pcshVxFormSync(form);
+}
+function pcshVxFormSync(form) {
+  if (!form) return;
+  var val = function (n) { var x = form.querySelector('[name="' + n + '"]'); return x ? String(x.value || '').trim() : ''; };
+  var provEl = form.querySelector('input[name="visitIngreso"][value="proveedor"]');
+  var prov = !!(provEl && provEl.checked);
+  var vehEl = form.querySelector('.pcsh-vis-veh');
+  var veh = !!(vehEl && vehEl.checked);
+  var quien = prov ? val('proveedorEmpresa') : val('visitor');
+  var unidad = val('deptLabel');
+  form.querySelectorAll('.vx-modo-btn').forEach(function (b) {
+    var on = (b.getAttribute('data-veh') === '1') === veh;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  var pie = form.querySelector('.vx-modo-pie');
+  if (pie) pie.textContent = prov ? 'Registra salida' : 'Sin registro de salida';
+  var mv = form.querySelector('.vx-modo-veh');
+  if (mv) mv.textContent = prov ? 'Control de tiempo' : 'Hasta 5 horas';
+  form.querySelectorAll('[data-vx-step="quien"]').forEach(function (b) { b.classList.toggle('is-done', !!quien); });
+  var bu = form.querySelector('[data-vx-step="unidad"]');
+  if (bu) bu.classList.toggle('is-done', !!unidad);
+  var pk = veh ? pcshDigitsOnly(val('parkingCodeNum'), 6) : '';
+  var info = form.querySelector('.vx-pk-info');
+  if (info && veh) {
+    var ocupados = (visitasList || []).filter(function (v) { return v && v.vehicular && !v.outAt && v.parkingCode; })
+      .map(function (v) { return canonicalVisitParkingCode(v.parkingCode); }).filter(Boolean)
+      .sort(function (a, b) { return a.localeCompare(b, 'es', { numeric: true }); });
+    var choca = pk && visitParkingClashesActive('EV-' + pk, form);
+    var txt = choca ? 'EV-' + pk + ' ya está ocupado. Elija otro número.'
+      : pk ? 'EV-' + pk + ' está disponible.'
+      : ocupados.length ? 'Ocupados ahora: ' + ocupados.join(', ') + '.' : 'No hay estacionamientos de visita ocupados.';
+    info.classList.toggle('is-bad', !!choca);
+    info.classList.toggle('is-good', !!pk && !choca);
+    info.innerHTML = '<i class="fa-solid fa-square-parking" aria-hidden="true"></i><span>' + escapeHtml(txt) + '</span>';
+  }
+  var res = form.querySelector('.vx-resumen');
+  if (!res) return;
+  var falta = [];
+  if (!quien) falta.push(prov ? 'la empresa' : 'el nombre');
+  if (!unidad) falta.push('la unidad');
+  res.classList.toggle('is-ready', !falta.length);
+  if (falta.length) {
+    res.innerHTML = '<i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Falta indicar ' + falta.join(' y ') + '.</span>';
+    return;
+  }
+  var modo = veh ? 'en vehículo' + (val('plate') ? ' ' + val('plate') : '') + (pk ? ' (EV-' + pk + ')' : '') : 'a pie';
+  var salida = veh && !prov ? ' Salida antes de las ' + pcshVxHora(Date.now() + PCSH_VEH_MS_ALLOWED) + '.' : prov ? ' Deberá registrar su salida.' : '';
+  res.innerHTML = '<i class="fa-solid fa-circle-check" aria-hidden="true"></i><span><b>' + escapeHtml(quien) + '</b> ingresa a la unidad <b>' +
+    escapeHtml(unidad) + '</b> ' + escapeHtml(modo) + '.' + escapeHtml(salida) + '</span>';
+}
+function pcshVxHora(at) {
+  var ms = typeof at === 'number' ? at : pcshVisitAtToMs(at);
+  if (!isFinite(ms)) return '—';
+  var p = pcshZonedParts(ms);
+  return pad(p.hour) + ':' + pad(p.minute);
+}
+function pcshVxDiaKey(at) {
+  var ms = typeof at === 'number' ? at : pcshVisitAtToMs(at);
+  if (!isFinite(ms)) return '';
+  var p = pcshZonedParts(ms);
+  return p.year + '-' + pad(p.month) + '-' + pad(p.day);
+}
+function pcshVxDiaLabel(at) {
+  var ms = pcshVisitAtToMs(at);
+  if (!isFinite(ms)) return 'Sin fecha';
+  var k = pcshVxDiaKey(ms);
+  if (k === pcshVxDiaKey(Date.now())) return 'Hoy';
+  if (k === pcshVxDiaKey(Date.now() - 864e5)) return 'Ayer';
+  try {
+    var t = new Intl.DateTimeFormat('es-CL', { timeZone: 'America/Santiago', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(ms));
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  } catch (e) { return k; }
+}
+function pcshVxDur(ms) {
+  var min = Math.max(0, Math.ceil(ms / 60000));
+  var h = Math.floor(min / 60), m = min % 60;
+  return h ? h + ' h' + (m ? ' ' + m + ' min' : '') : m + ' min';
+}
+function pcshVxFase(v) {
+  if (!v || !v.vehicular) return 'pie';
+  var st = pcshVehTrafficPhaseForVisit(v);
+  return st ? st.phase : 'ok';
+}
+function pcshVxAtencion(v) {
+  var f = pcshVxFase(v);
+  return f === 'warn' || f === 'grace' || f === 'fine';
+}
+function pcshVxRestante(v) {
+  var st = pcshVehTrafficPhaseForVisit(v);
+  if (!st) return '';
+  var t0 = pcshVisitAtToMs(v.at);
+  if (st.phase === 'ok' || st.phase === 'warn') return 'Quedan ' + pcshVxDur(st.allowedEnd - st.elapsed) + ' · hasta las ' + pcshVxHora(t0 + st.allowedEnd);
+  if (st.phase === 'grace') return 'Gracia: ' + pcshVxDur(st.fineStart - st.elapsed) + (visitIsProveedor(v) ? '' : ' antes de la multa');
+  if (st.phase === 'prov') return 'Supera las 5 horas en ' + pcshVxDur(st.elapsed - st.allowedEnd);
+  return 'Excedido en ' + pcshVxDur(st.elapsed - st.fineStart);
+}
+function pcshVxTipo(v) {
+  if (visitIsProveedor(v)) return { ic: pcshSanitizeFaIconClass(pcshProveedorServicioIconClass(v.proveedorTipoServicio)), t: 'Proveedor', c: 'prov' };
+  return v.vehicular ? { ic: 'fa-car', t: 'Vehicular', c: 'veh' } : { ic: 'fa-person-walking', t: 'A pie', c: 'pie' };
+}
+function pcshVxNombre(v) {
+  return visitIsProveedor(v) ? (v.visitor || v.proveedorEmpresa || '—') : (v.visitor || '—');
+}
+function pcshVxVehHtml(v) {
+  if (!v.vehicular) return '';
+  var pk = v.parkingCode ? (canonicalVisitParkingCode(v.parkingCode) || String(v.parkingCode).trim()) : '';
+  return '<span class="vx-plate" title="Patente">' + escapeHtml(v.plate || 'Sin patente') + '</span>' +
+    '<span class="vx-pk' + (pk ? '' : ' is-none') + '" title="Estacionamiento"><i class="fa-solid fa-square-parking" aria-hidden="true"></i>' + escapeHtml(pk || 'Sin asignar') + '</span>';
+}
+function pcshVxAcciones(v, conEliminar) {
+  var id = escapeHtml(v.id);
+  var h = '';
+  if (v.notas && String(v.notas).trim()) h += '<button type="button" class="btn btn-secondary btn-sm pcsh-vis-notas-btn" data-id="' + id + '" title="Ver notas de la visita" aria-label="Ver notas"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i></button>';
+  if (pcshVisPuedeCorregir(v)) h += '<button type="button" class="btn btn-secondary btn-sm pcsh-vis-corregir" data-id="' + id + '" title="Corregir unidad o estacionamiento" aria-label="Corregir unidad o estacionamiento"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></button>';
+  if (esModoAdmin()) h += '<button type="button" class="btn btn-secondary btn-sm pcsh-vis-edit-times" data-id="' + id + '" title="Corregir fechas/horas de ingreso y salida" aria-label="Corregir fechas y horas"><i class="fa-solid fa-clock" aria-hidden="true"></i></button>';
+  if (conEliminar && esModoAdmin()) h += '<button type="button" class="btn btn-secondary btn-sm pcsh-vis-del" data-id="' + id + '" title="Eliminar visita" aria-label="Eliminar visita"><i class="fa-solid fa-trash" aria-hidden="true"></i><span class="btn-txt">Eliminar</span></button>';
+  if (!v.outAt && !visitIsPeatonal(v)) h += '<button type="button" class="btn btn-secondary btn-sm btn-keep-txt pcsh-vis-out" data-id="' + id + '" title="Registrar salida" aria-label="Registrar salida"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span class="btn-txt">Salida</span></button>';
+  return h;
+}
+var pcshVxFiltro = 'all';
+var pcshVxUnidad = '';
+function pcshVxAbiertas(all) {
+  return all.filter(function (v) { return v && !v.outAt && !visitIsPeatonal(v); });
+}
+function pcshVxPintarStats(all) {
+  var el = document.getElementById('vis-module-stats');
+  if (!el) return;
+  var abiertas = pcshVxAbiertas(all);
+  var hoy = all.filter(function (v) { try { return isSameDayVis(v.at); } catch (e) { return false; } });
+  var veh = abiertas.filter(function (v) { return v.vehicular; }).length;
+  var prov = abiertas.filter(visitIsProveedor).length;
+  var att = abiertas.filter(pcshVxAtencion);
+  var multas = att.filter(function (v) { return pcshVxFase(v) === 'fine'; }).length;
+  var pieHoy = hoy.filter(visitIsPeatonal).length;
+  function card(k, ic, n, lbl, sub, c) {
+    var on = k === pcshVxFiltro && k !== 'hoy';
+    return '<button type="button" class="vx-stat' + (on ? ' on' : '') + '" data-vx="' + k + '" style="--c:' + c + '">' +
+      '<span class="vx-stat-ic"><i class="fa-solid ' + ic + '" aria-hidden="true"></i></span>' +
+      '<span class="vx-stat-tx"><b>' + n + '</b><span>' + lbl + '</span><small>' + sub + '</small></span></button>';
+  }
+  el.innerHTML =
+    card('all', 'fa-door-open', abiertas.length, 'Dentro del edificio', 'Pendientes de salida', '#60a5fa') +
+    card('veh', 'fa-car', veh, 'Vehículos dentro', 'Con control de tiempo', '#a5b4fc') +
+    card('prov', 'fa-truck', prov, 'Proveedores dentro', 'Servicios en curso', '#38bdf8') +
+    card('att', att.length ? 'fa-triangle-exclamation' : 'fa-circle-check', att.length, 'Requieren atención',
+      att.length ? (multas ? multas + ' con multa' : 'Por cumplir las 5 horas') : 'Todo en norma', att.length ? (multas ? '#f87171' : '#facc15') : '#4ade80') +
+    card('hoy', 'fa-calendar-day', hoy.length, 'Ingresos de hoy', pieHoy + ' a pie', '#94a3b8');
+}
+function pcshVxPintarAbiertas(all, cupoMapa) {
+  var el = document.getElementById('vis-open-list');
+  if (!el) return;
+  var orden = { fine: 0, grace: 1, warn: 2, ok: 3, prov: 4, pie: 5 };
+  var abiertas = pcshVxAbiertas(all).sort(function (a, b) {
+    return orden[pcshVxFase(a)] - orden[pcshVxFase(b)] || pcshVisitAtToMs(a.at) - pcshVisitAtToMs(b.at);
+  });
+  var grupos = {
+    all: function () { return true; },
+    att: pcshVxAtencion,
+    veh: function (v) { return !!v.vehicular; },
+    prov: visitIsProveedor
+  };
+  var chips = document.getElementById('vx-open-chips');
+  if (chips) {
+    chips.innerHTML = [['all', 'Todas'], ['att', 'Atención'], ['veh', 'Vehículos'], ['prov', 'Proveedores']].map(function (c) {
+      var n = abiertas.filter(grupos[c[0]]).length;
+      return '<button type="button" class="vx-chip' + (pcshVxFiltro === c[0] ? ' on' : '') + '" data-vx="' + c[0] + '" aria-pressed="' + (pcshVxFiltro === c[0]) + '">' + c[1] + ' <b>' + n + '</b></button>';
+    }).join('') + (pcshVxUnidad ? '<button type="button" class="vx-chip on" data-vx-unidad="" title="Quitar filtro de unidad">Unidad ' + escapeHtml(pcshVxUnidad) + ' <i class="fa-solid fa-xmark" aria-hidden="true"></i></button>' : '');
+  }
+  if (!grupos[pcshVxFiltro]) pcshVxFiltro = 'all';
+  var q = String((document.getElementById('vx-open-q') || {}).value || '').toLowerCase().trim();
+  var lista = abiertas.filter(grupos[pcshVxFiltro] || grupos.all).filter(function (v) {
+    if (pcshVxUnidad && pcshVisCupoClave(v.deptLabel) !== pcshVisCupoClave(pcshVxUnidad)) return false;
+    if (!q) return true;
+    return [v.visitor, v.visitorRut, v.plate, v.parkingCode, v.deptLabel, v.proveedorEmpresa, v.notas].join(' ').toLowerCase().indexOf(q) >= 0;
+  });
+  var cnt = document.getElementById('vx-open-count');
+  if (cnt) cnt.textContent = lista.length === abiertas.length ? String(abiertas.length) : lista.length + ' de ' + abiertas.length;
+  if (!abiertas.length) {
+    el.innerHTML = '<div class="vx-empty"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><b>No hay visitas pendientes de salida</b><span>Aquí aparecerán los vehículos y proveedores que ingresen.</span></div>';
+    return;
+  }
+  if (!lista.length) {
+    el.innerHTML = '<div class="vx-empty"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><b>Ninguna visita coincide</b><button type="button" class="vx-chip" data-vx-reset="1">Ver todas</button></div>';
+    return;
+  }
+  el.innerHTML = '<ul class="vx-list">' + lista.map(function (v) {
+    var tipo = pcshVxTipo(v);
+    var fase = pcshVxFase(v);
+    var t0 = pcshVisitAtToMs(v.at);
+    var otroDia = pcshVxDiaKey(t0) !== pcshVxDiaKey(Date.now());
+    var ingreso = 'Ingresó ' + (otroDia ? escapeHtml(fmtVisDate(v.at)) : 'a las ' + pcshVxHora(t0));
+    var empresa = visitIsProveedor(v) && v.proveedorEmpresa && v.proveedorEmpresa !== pcshVxNombre(v) ? escapeHtml(v.proveedorEmpresa) + ' · ' : '';
+    var tiempo;
+    if (v.vehicular) {
+      var pct = isFinite(t0) ? Math.min(100, Math.max(0, (Date.now() - t0) / PCSH_VEH_MS_ALLOWED * 100)) : 0;
+      tiempo = '<div class="vx-time">' + pcshVisHtmlVehSemaforo(v) +
+        '<span class="vx-bar" aria-hidden="true"><i style="width:' + pct.toFixed(1) + '%"></i></span>' +
+        '<span class="vx-rest">' + escapeHtml(pcshVxRestante(v)) + '</span></div>';
+    } else {
+      tiempo = '<div class="vx-time"><span class="pcsh-vis-open-live-dur" data-at="' + pcshEscapeAttr(String(v.at || '')) + '" data-t0-ms="' + (isFinite(t0) ? t0 : '') + '">' + escapeHtml(pcshVisChronoFmtDentro(t0)) + '</span></div>';
+    }
+    var nota = v.notas && String(v.notas).trim() ? '<span class="vx-note" title="' + pcshEscapeAttr(String(v.notas).trim()) + '"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i>' + escapeHtml(String(v.notas).trim()) + '</span>' : '';
+    return '<li class="vx-item is-' + fase + '" data-vx-id="' + escapeHtml(v.id) + '">' +
+      '<span class="vx-unit" title="Unidad destino"><small>Unidad</small><b>' + escapeHtml(pcshVisitDeptLabelDisplay(v.deptLabel) || '—') + '</b></span>' +
+      '<div class="vx-main"><div class="vx-line"><strong class="cg-vis-open-name">' + escapeHtml(pcshVxNombre(v)) + '</strong>' +
+      '<span class="vx-tipo is-' + tipo.c + '"><i class="fa-solid ' + tipo.ic + '" aria-hidden="true"></i>' + tipo.t + '</span>' +
+      (v.visitaFrecuente ? PCSH_VIS_BADGE_FRECUENTE : '') + pcshVisCupoBadge(v, cupoMapa) + '</div>' +
+      '<div class="vx-line vx-meta">' + pcshVxVehHtml(v) + '<span>' + empresa + ingreso + '</span></div>' + nota + '</div>' +
+      tiempo + '<div class="vx-acts">' + pcshVxAcciones(v, false) + '</div></li>';
+  }).join('') + '</ul>';
+}
+function pcshVxPintarHoy(all) {
+  var el = document.getElementById('vis-hoy-list');
+  if (!el) return;
+  var hoy = all.filter(function (v) { try { return isSameDayVis(v.at); } catch (e) { return false; } })
+    .sort(function (a, b) { return pcshVisitAtToMs(b.at) - pcshVisitAtToMs(a.at); });
+  var c = document.getElementById('vx-hoy-count');
+  if (c) c.textContent = String(hoy.length);
+  var s = document.getElementById('vx-hoy-sub');
+  if (s) {
+    var n = function (f) { return hoy.filter(f).length; };
+    var nv = n(function (v) { return v.vehicular && !visitIsProveedor(v); }), np = n(visitIsProveedor);
+    s.textContent = nv + (nv === 1 ? ' vehicular · ' : ' vehiculares · ') + n(visitIsPeatonal) + ' a pie · ' + np + (np === 1 ? ' proveedor' : ' proveedores');
+  }
+  if (!hoy.length) { el.innerHTML = '<p class="vx-sub" style="margin:0">Todavía no hay ingresos registrados hoy.</p>'; return; }
+  el.innerHTML = '<ul class="vx-hoy-list">' + hoy.slice(0, 12).map(function (v) {
+    var tipo = pcshVxTipo(v);
+    var estado = visitIsPeatonal(v) ? '' : v.outAt ? '<span class="vx-st">Salió ' + pcshVxHora(v.outAt) + '</span>' : '<span class="vx-st is-in">Dentro</span>';
+    return '<li><span class="vx-hora">' + pcshVxHora(v.at) + '</span><span class="vx-tipo is-' + tipo.c + '" title="' + tipo.t + '"><i class="fa-solid ' + tipo.ic + '" aria-hidden="true"></i>' + tipo.t + '</span>' +
+      '<span class="vx-hoy-n">' + escapeHtml(pcshVxNombre(v)) + '</span><span class="vx-sub">Unidad ' + escapeHtml(pcshVisitDeptLabelDisplay(v.deptLabel) || '—') + '</span>' + estado + '</li>';
+  }).join('') + '</ul><button type="button" class="vx-chip" data-vx-hist="today"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>Ver todos en el historial</button>';
+}
+function pcshVxTick() {
+  var tab = document.getElementById('tabVisitas');
+  if (!tab || tab.style.display === 'none' || typeof visitasList === 'undefined' || !Array.isArray(visitasList)) return;
+  var items = tab.querySelectorAll('.vx-item[data-vx-id]');
+  var cambio = false;
+  var byId = {};
+  visitasList.forEach(function (v) { if (v && v.id != null) byId[String(v.id)] = v; });
+  items.forEach(function (li) {
+    var v = byId[li.getAttribute('data-vx-id')];
+    if (!v || !v.vehicular) return;
+    if (!li.classList.contains('is-' + pcshVxFase(v))) { cambio = true; return; }
+    var t0 = pcshVisitAtToMs(v.at);
+    var bar = li.querySelector('.vx-bar i');
+    if (bar && isFinite(t0)) bar.style.width = Math.min(100, Math.max(0, (Date.now() - t0) / PCSH_VEH_MS_ALLOWED * 100)).toFixed(1) + '%';
+    var r = li.querySelector('.vx-rest');
+    var txt = pcshVxRestante(v);
+    if (r && r.textContent !== txt) r.textContent = txt;
+  });
+  var firma = pcshVxAbiertas(visitasList).map(pcshVxFase).join(',');
+  if (window._pcshVxFirma != null && firma !== window._pcshVxFirma) cambio = true;
+  window._pcshVxFirma = firma;
+  if (cambio) {
+    pcshVxPintarStats(visitasList);
+    pcshVxPintarAbiertas(visitasList, pcshVisCupoMapa());
+  }
+}
+function pcshVxBind() {
+  var tab = document.getElementById('tabVisitas');
+  if (!tab || tab._vxBound) return;
+  tab._vxBound = true;
+  var repintar = function () { pcshVxPintarStats(visitasList); pcshVxPintarAbiertas(visitasList, pcshVisCupoMapa()); };
+  var q = document.getElementById('vx-open-q');
+  if (q) q.addEventListener('input', function () { pcshVxPintarAbiertas(visitasList, pcshVisCupoMapa()); });
+  var scope = document.getElementById('flt-vis-scope');
+  tab.addEventListener('click', function (e) {
+    var reglas = tab.querySelector('.vx-reglas');
+    if (reglas && reglas.open && !e.target.closest('.vx-reglas')) reglas.open = false;
+    var b = e.target.closest('[data-vx]');
+    if (b) {
+      var k = b.getAttribute('data-vx');
+      if (k === 'hoy') {
+        var hoy = document.getElementById('vx-hoy');
+        hoy.open = true;
+        hoy.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        return;
+      }
+      pcshVxFiltro = k;
+      pcshVxUnidad = '';
+      tab.querySelectorAll('.pcsh-cupo-card.on').forEach(function (c) { c.classList.remove('on'); });
+      repintar();
+      return;
+    }
+    var u = e.target.closest('[data-vx-unidad]');
+    if (u) {
+      var un = u.getAttribute('data-vx-unidad');
+      pcshVxUnidad = un === pcshVxUnidad ? '' : un;
+      pcshVxFiltro = 'all';
+      repintar();
+      tab.querySelectorAll('.pcsh-cupo-card[data-vx-unidad]').forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-vx-unidad') === pcshVxUnidad); });
+      return;
+    }
+    if (e.target.closest('[data-vx-reset]')) {
+      pcshVxFiltro = 'all'; pcshVxUnidad = ''; if (q) q.value = '';
+      tab.querySelectorAll('.pcsh-cupo-card.on').forEach(function (c) { c.classList.remove('on'); });
+      repintar();
+      return;
+    }
+    var h = e.target.closest('[data-vx-hist]');
+    if (h && scope) {
+      pcshVisLimpiarFiltros();
+      scope.value = h.getAttribute('data-vx-hist');
+      setVisitaSubPage('hist');
+      renderVisitasModule();
+      return;
+    }
+    var sc = e.target.closest('[data-scope]');
+    if (sc && scope) { scope.value = sc.getAttribute('data-scope'); renderVisitasModule(); }
+  });
+}
+function pcshVisCupoConfirmar(rec, seguir) {
+  if (!pcshVisCupoCuenta(rec)) { seguir(); return; }
+  var u = pcshVisCupoDe(rec.deptLabel);
+  if (!u || u.usados < u.limite) { seguir(); return; }
+  showConfirmDialog(
+    'La unidad ' + u.unidad + ' ya tiene ' + u.usados + ' de ' + u.limite + ' visitas vehiculares dentro del edificio.\n' +
+      pcshVisCupoRegla(u) + '\n\n¿Registrar este ingreso sobre el cupo?',
+    seguir, 'Cupo vehicular completo', 'Registrar igual'
+  );
+}
+function pcshVisCupoRefrescar() {
+  var firma = pcshSantiagoYmd() + '|' + (window.PcshAgenda && window.PcshAgenda.items ? window.PcshAgenda.items() : [])
+    .filter(function (x) { return x && x.tipo === 'espacio'; })
+    .map(function (x) { return x.id + ':' + x.fecha + ':' + x.unidad + ':' + x.espacio; }).join(',');
+  if (firma === window._pcshVisCupoFirma) return;
+  window._pcshVisCupoFirma = firma;
+  if (typeof visitasList !== 'undefined' && Array.isArray(visitasList) && document.getElementById('vis-cupo-panel')) renderVisitasModule();
+}
+
 function renderVisitasModule() {
   var allVis = visitasList.slice();
+  var cupoMapa = pcshVisCupoMapa();
+  pcshVisCupoPintarPanel(cupoMapa);
+  document.querySelectorAll('.pcsh-vis-form').forEach(pcshVisCupoActualizarForm);
   pcshVisAsegurarAniosFiltro();
   var q = ((document.getElementById('flt-vis-q') || {}).value || '').toLowerCase().trim();
   var scopeEl = document.getElementById('flt-vis-scope');
@@ -14037,89 +14800,15 @@ function renderVisitasModule() {
   var soloMulta = !!((document.getElementById('flt-vis-multa') || {}).checked);
   var todayD = getSantiagoTime();
   var histWrap = document.getElementById('tbl-vis-wrap');
-  var openListEl = document.getElementById('vis-open-list');
-  var stVis = document.getElementById('vis-module-stats');
-  if (stVis) {
-    var visToday = allVis.filter(function (v) { try { return isSameDayVis(v.at, todayD); } catch (e) { return false; } }).length;
-    var openN = allVis.filter(function (v) { return !v.outAt && !visitIsPeatonal(v); }).length;
-    var vehOpenN = allVis.filter(function (v) { return !v.outAt && v.vehicular; }).length;
-    stVis.innerHTML =
-      '<div class="cg-stat-chip"><span class="cg-stat-chip-val">' + visToday + '</span><span class="cg-stat-chip-lbl">Visitas hoy</span></div>' +
-      '<div class="cg-stat-chip"><span class="cg-stat-chip-val">' + openN + '</span><span class="cg-stat-chip-lbl">Dentro del edificio</span></div>' +
-      '<div class="cg-stat-chip"><span class="cg-stat-chip-val">' + vehOpenN + '</span><span class="cg-stat-chip-lbl">Vehíc. sin salida</span></div>';
-  }
-  if (openListEl) {
-    var openVis = allVis.filter(function (v) { return !v.outAt && !visitIsPeatonal(v); })
-      .sort(function (a, b) { return pcshVisitAtToMs(a.at) - pcshVisitAtToMs(b.at); });
-    if (!openVis.length) {
-      openListEl.innerHTML = '<p class="page-desc" style="margin:0;font-size:0.85rem;color:var(--text-secondary)">Nadie dentro que requiera <strong>salida</strong>.</p>';
-    } else {
-      openListEl.innerHTML = '<ul class="cg-vis-open-list">' + openVis.map(function (v) {
-        var isProv = visitIsProveedor(v);
-        var badge = isProv ? '<span class="badge-vis-proveedor">Proveedor</span>' : '<span class="badge-vis-persona">Persona</span>';
-        if (v.visitaFrecuente) badge += ' ' + PCSH_VIS_BADGE_FRECUENTE;
-        var displayName = isProv ? (v.visitor || v.proveedorEmpresa || '—') : (v.visitor || '—');
-        var meta = 'Depto ' + escapeHtml(pcshVisitDeptLabelDisplay(v.deptLabel) || '—') + (isProv && v.proveedorEmpresa ? ' · ' + escapeHtml(v.proveedorEmpresa) : '');
-        var pkList = v.vehicular && v.parkingCode
-          ? ' <span style="font-size:0.74rem;color:#7dd3fc">Est. ' + escapeHtml(canonicalVisitParkingCode(v.parkingCode) || String(v.parkingCode).trim()) + '</span>'
-          : '';
-        var plate = v.vehicular && v.plate ? ' <span style="font-size:0.74rem;color:#93c5fd">Pat. ' + escapeHtml(v.plate) + '</span>' : '';
-        var t0MsOpen = pcshVisitAtToMs(v.at);
-        var t0OpenAttr = isFinite(t0MsOpen) ? String(t0MsOpen) : '';
-        var live = v.vehicular
-          ? pcshVisHtmlVehSemaforo(v)
-          : '<span class="pcsh-vis-open-live-dur" style="font-weight:600;color:#93c5fd" data-at="' +
-            pcshEscapeAttr(String(v.at || '')) +
-            '" data-t0-ms="' +
-            escapeHtml(t0OpenAttr) +
-            '">' +
-            escapeHtml(pcshVisChronoFmtDentro(t0MsOpen)) +
-            '</span>';
-        var liMulta = pcshVehStateForMultaParte(v) ? ' class="pcsh-vis-open-li--multa"' : '';
-        var notasBtnOpen =
-          v.notas && String(v.notas).trim()
-            ? '<button type="button" class="btn btn-secondary btn-sm pcsh-vis-notas-btn pcsh-vis-notas-btn--compact" data-id="' +
-              escapeHtml(v.id) +
-              '" title="Ver notas de la visita" aria-label="Ver notas"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i></button>'
-            : '';
-        var editOpenBtn =
-          esModoAdmin()
-            ? '<button type="button" class="btn btn-secondary btn-sm pcsh-vis-edit-times" data-id="' +
-              escapeHtml(v.id) +
-              '" title="Corregir fechas/horas"><i class="fa-solid fa-clock" aria-hidden="true"></i></button> '
-            : '';
-        if (pcshVisPuedeCorregir(v)) {
-          editOpenBtn += '<button type="button" class="btn btn-secondary btn-sm pcsh-vis-corregir" data-id="' +
-            escapeHtml(v.id) +
-            '" title="Corregir unidad o estacionamiento" aria-label="Corregir unidad o estacionamiento"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></button> ';
-        }
-        return '<li' + liMulta + '>' + badge + '<div class="cg-vis-open-identity"><strong class="cg-vis-open-name">' + escapeHtml(displayName) + '</strong>' + plate + pkList + '</div><span class="cg-vis-open-meta">' + meta + ' · ' + live + '</span>' +
-          notasBtnOpen +
-          editOpenBtn +
-          '<button type="button" class="btn btn-secondary btn-sm pcsh-vis-out" data-id="' + escapeHtml(v.id) + '" title="Registrar salida" aria-label="Registrar salida"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span class="btn-txt">Salida</span></button></li>';
-      }).join('') + '</ul>';
-    }
-  }
-  var hoyListEl = document.getElementById('vis-hoy-list');
-  if (hoyListEl) {
-    var hoyVis = allVis.filter(function (v) {
-      try { return isSameDayVis(v.at, todayD); } catch (eHoy) { return false; }
-    }).sort(function (a, b) { return pcshVisitAtToMs(b.at) - pcshVisitAtToMs(a.at); });
-    if (!hoyVis.length) {
-      hoyListEl.innerHTML = '<p class="page-desc" style="margin:0;font-size:0.85rem;color:var(--text-secondary)">Todavía no hay ingresos registrados hoy.</p>';
-    } else {
-      hoyListEl.innerHTML = '<ul class="cg-vis-open-list">' + hoyVis.map(function (v) {
-        var esPie = visitIsPeatonal(v);
-        var esProv = visitIsProveedor(v);
-        var badge = esProv
-          ? '<span class="badge-vis-proveedor">Proveedor</span>'
-          : (v.vehicular ? '<span class="badge-vis-persona">Vehicular</span>' : '<span class="badge-vis-persona">A pie</span>');
-        var nombreHoy = esProv ? (v.visitor || v.proveedorEmpresa || '—') : (v.visitor || '—');
-        var deptoHoy = pcshVisitDeptLabelDisplay(v.deptLabel) || '—';
-        return '<li>' + badge + '<div class="cg-vis-open-identity"><strong class="cg-vis-open-name">' + escapeHtml(nombreHoy) + '</strong></div><span class="cg-vis-open-meta">Depto ' + escapeHtml(deptoHoy) + ' · ' + escapeHtml(fmtVisDate(v.at)) + (esPie ? ' · sin salida' : '') + '</span></li>';
-      }).join('') + '</ul>';
-    }
-  }
+  pcshVxPintarStats(allVis);
+  pcshVxPintarAbiertas(allVis, cupoMapa);
+  pcshVxPintarHoy(allVis);
+  window._pcshVxFirma = pcshVxAbiertas(allVis).map(pcshVxFase).join(',');
+  document.querySelectorAll('#vx-hist-chips [data-scope]').forEach(function (b) {
+    var on = b.getAttribute('data-scope') === scope;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
   if (histWrap) {
     var claveVis = pcshVisClaveConsulta(diaVal, mesVal, anioVal);
     var histCargando = false;
@@ -14162,6 +14851,7 @@ function renderVisitasModule() {
     else if (scope === 'today') rows = rows.filter(function (v) { return isSameDayVis(v.at, todayD); });
     else if (scope === 'prov') rows = rows.filter(function (v) { return visitIsProveedor(v); });
     else if (scope === 'veh') rows = rows.filter(function (v) { return v.vehicular; });
+    else if (scope === 'pie') rows = rows.filter(visitIsPeatonal);
     if (diaVal) {
       var partesDia = diaVal.split('-');
       var diaY = parseInt(partesDia[0], 10);
@@ -14227,107 +14917,59 @@ function renderVisitasModule() {
     if (pcshVisHistPag.page < 0) pcshVisHistPag.page = 0;
     var desdePag = pcshVisHistPag.page * porPagina;
     var filasPagina = rows.slice(desdePag, desdePag + porPagina);
-    var html = '<table class="pcsh-data-table"><thead><tr>' +
-      '<th data-abbr="Ing." title="Ingreso"><span class="pcsh-th-full">Ingreso</span><span class="pcsh-th-abbr" aria-hidden="true">Ing.</span></th>' +
-      '<th data-abbr="Unid." title="Unidad"><span class="pcsh-th-full">Unidad</span><span class="pcsh-th-abbr" aria-hidden="true">Unid.</span></th>' +
-      '<th data-abbr="F.ing" title="Fecha ingreso"><span class="pcsh-th-full">Fecha ingreso</span><span class="pcsh-th-abbr" aria-hidden="true">F.ing</span></th>' +
-      '<th data-abbr="Veh." title="Vehículo"><span class="pcsh-th-full">Vehíc.</span><span class="pcsh-th-abbr" aria-hidden="true">Veh.</span></th>' +
-      '<th data-abbr="Tiem." title="Tiempo / estado"><span class="pcsh-th-full">Tiempo / estado</span><span class="pcsh-th-abbr" aria-hidden="true">Tiem.</span></th>' +
-      '<th data-abbr="Sal." title="Salida"><span class="pcsh-th-full">Salida</span><span class="pcsh-th-abbr" aria-hidden="true">Sal.</span></th>' +
-      '<th data-abbr="C.ing" title="Conserje ingreso"><span class="pcsh-th-full">Conserje ingreso</span><span class="pcsh-th-abbr" aria-hidden="true">C.ing</span></th>' +
-      '<th data-abbr="C.sal" title="Conserje salida"><span class="pcsh-th-full">Conserje salida</span><span class="pcsh-th-abbr" aria-hidden="true">C.sal</span></th>' +
-      '<th data-abbr="Not." title="Notas"><span class="pcsh-th-full">Notas</span><span class="pcsh-th-abbr" aria-hidden="true">Not.</span></th>' +
-      '<th data-abbr="Acc." title="Acciones"><span class="pcsh-th-full">Acciones</span><span class="pcsh-th-abbr" aria-hidden="true">Acc.</span></th>' +
+    var html = '<table class="pcsh-data-table vx-table"><thead><tr>' +
+      '<th>Visitante</th><th>Unidad</th><th>Ingreso</th><th>Salida</th><th>Permanencia</th><th>Acciones</th>' +
       '</tr></thead><tbody>';
     if (!filasPagina.length) {
-      html += '<tr><td colspan="10" style="text-align:center;color:#888;padding:1rem">' +
+      html += '<tr><td colspan="6" class="vx-td-empty">' +
         (histCargando ? 'Buscando visitas de ese período…' : (pcshVisConsulta.key === claveVis && pcshVisConsulta.estado === 'elige-mes' ? 'Seleccione un mes.' : 'Sin resultados.')) +
         '</td></tr>';
     } else {
+      var diaPrev = null;
       filasPagina.forEach(function (v) {
+        var diaK = pcshVxDiaKey(v.at);
+        if (diaK !== diaPrev) {
+          diaPrev = diaK;
+          html += '<tr class="vx-day"><td colspan="6"><i class="fa-regular fa-calendar" aria-hidden="true"></i> ' + escapeHtml(pcshVxDiaLabel(v.at)) + '</td></tr>';
+        }
         var isP = visitIsProveedor(v);
-        var tipo = (isP ? '<span class="badge-vis-proveedor">Prov.</span> ' : '<span class="badge-vis-persona">Pers.</span> ') +
-          (v.visitaFrecuente ? PCSH_VIS_BADGE_FRECUENTE + ' ' : '');
-        var nameCell = tipo + escapeHtml(v.visitor || '—') + (v.visitorRut ? '<div style="font-size:calc(0.7rem * var(--cg-table-fs));opacity:0.85">' + (v.docExtranjero ? 'DNI/Pas. ' : 'RUT ') + escapeHtml(v.visitorRut) + '</div>' : '') + (isP && v.proveedorEmpresa ? '<div style="font-size:calc(0.68rem * var(--cg-table-fs));opacity:0.8">' + escapeHtml(v.proveedorEmpresa) + '</div>' : '');
-        var pkDisp = v.parkingCode ? (canonicalVisitParkingCode(v.parkingCode) || String(v.parkingCode).trim()) : '';
-        var veh = v.vehicular ? 'Sí · ' + escapeHtml(v.plate || '—') + (pkDisp ? ' · ' + escapeHtml(pkDisp) : '') : 'No';
+        var tp = pcshVxTipo(v);
+        var sub = [];
+        if (v.visitorRut) sub.push((v.docExtranjero ? 'DNI/Pas. ' : 'RUT ') + escapeHtml(v.visitorRut));
+        if (isP && v.proveedorEmpresa && v.proveedorEmpresa !== pcshVxNombre(v)) sub.push(escapeHtml(v.proveedorEmpresa));
+        var nameCell = '<div class="vx-who"><span class="vx-av is-' + tp.c + '" title="' + tp.t + '"><i class="fa-solid ' + tp.ic + '" aria-hidden="true"></i></span><div>' +
+          '<div class="vx-line"><strong>' + escapeHtml(pcshVxNombre(v)) + '</strong>' + (v.visitaFrecuente ? PCSH_VIS_BADGE_FRECUENTE : '') + '</div>' +
+          '<div class="vx-sub">' + tp.t + (sub.length ? ' · ' + sub.join(' · ') : '') + '</div>' +
+          (v.vehicular ? '<div class="vx-line vx-meta">' + pcshVxVehHtml(v) + '</div>' : '') +
+          (v.notas && String(v.notas).trim() ? '<span class="vx-note" title="' + pcshEscapeAttr(String(v.notas).trim()) + '"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i>' + escapeHtml(String(v.notas).trim()) + '</span>' : '') +
+          '</div></div>';
+        var pie = visitIsPeatonal(v);
+        var multa = pcshVisitaTieneMulta(v);
         var timeCell;
-        if (visitIsPeatonal(v)) timeCell = '—';
+        if (pie) timeCell = '<span class="vx-sub">No aplica</span>';
         else if (!v.outAt) {
           var t0Hist = pcshVisitAtToMs(v.at);
-          var t0HistAttr = isFinite(t0Hist) ? String(t0Hist) : '';
           timeCell = v.vehicular
             ? pcshVisHtmlVehSemaforo(v, true)
-            : '<span class="pcsh-vis-open-live-dur" data-at="' +
-              pcshEscapeAttr(String(v.at || '')) +
-              '" data-t0-ms="' +
-              escapeHtml(t0HistAttr) +
-              '">' +
-              escapeHtml(pcshVisChronoFmtDentro(t0Hist)) +
-              '</span>';
-        } else if (v.vehicular) {
-          timeCell =
-            '<div class="pcsh-vis-hist-veh-time">' +
-            '<p class="pcsh-vis-hist-tiempo-lbl">Tiempo que estuvo (ingreso–salida)</p>' +
-            '<div class="pcsh-vis-hist-stay-wrap">' +
-            '<span class="pcsh-vis-hist-stay">' +
-            escapeHtml(fmtDurStay(v.at, v.outAt)) +
-            '</span>' +
-            '</div></div>';
-        } else timeCell = escapeHtml(fmtDurStay(v.at, v.outAt));
-        var sal = visitIsPeatonal(v) ? '—' : (v.outAt ? fmtVisDate(v.outAt) : '—');
-        var salConserje = '';
-        if (visitIsPeatonal(v)) salConserje = '—';
-        else if (v.outAt && v.salidaRegistradoPor && String(v.salidaRegistradoPor).trim()) salConserje = escapeHtml(String(v.salidaRegistradoPor).trim());
-        else if (v.outAt) salConserje = '<span style="opacity:0.75">—</span>';
-        else salConserje = '<span style="opacity:0.75;font-style:italic">Pendiente</span>';
-        var actions = '';
-        if (!v.outAt && !visitIsPeatonal(v)) actions += '<button type="button" class="btn btn-secondary btn-sm pcsh-vis-out" data-id="' + escapeHtml(v.id) + '" title="Registrar salida" aria-label="Registrar salida"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i><span class="btn-txt">Salida</span></button> ';
-        if (pcshVisPuedeCorregir(v)) actions += '<button type="button" class="btn btn-secondary btn-sm pcsh-vis-corregir" data-id="' + escapeHtml(v.id) + '" title="Corregir unidad o estacionamiento" aria-label="Corregir unidad o estacionamiento"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></button> ';
-        if (esModoAdmin()) {
-          actions +=
-            '<button type="button" class="btn btn-secondary btn-sm pcsh-vis-edit-times" data-id="' +
-            escapeHtml(v.id) +
-            '" title="Corregir fechas/horas de ingreso y salida"><i class="fa-solid fa-clock" aria-hidden="true"></i></button> ';
+            : '<span class="pcsh-vis-open-live-dur" data-at="' + pcshEscapeAttr(String(v.at || '')) + '" data-t0-ms="' + (isFinite(t0Hist) ? t0Hist : '') + '">' +
+              escapeHtml(pcshVisChronoFmtDentro(t0Hist)) + '</span>';
+        } else {
+          timeCell = '<div class="vx-line"><strong>' + escapeHtml(fmtDurStay(v.at, v.outAt)) + '</strong>' +
+            (multa ? '<span class="vx-st is-multa">Multa</span>' : '') + '</div>';
         }
-        if (esModoAdmin()) actions += '<button type="button" class="btn btn-secondary btn-sm pcsh-vis-del" data-id="' + escapeHtml(v.id) + '" style="background:#7f1d1d;color:#fff" title="Eliminar visita" aria-label="Eliminar visita"><i class="fa-solid fa-trash" aria-hidden="true"></i><span class="btn-txt">Eliminar</span></button>';
-        if (v.vehicular) {
-          actions +=
-            '<span class="pcsh-vis-parte-anchor" data-visit-id="' +
-            escapeHtml(v.id) +
-            '">' +
-            pcshVisBuildMultaFineSlotHtml(v) +
-            '</span>';
-        }
-        var notasCell =
-          v.notas && String(v.notas).trim()
-            ? '<button type="button" class="btn btn-secondary btn-sm pcsh-vis-notas-btn" data-id="' +
-              escapeHtml(v.id) +
-              '"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> Ver</button>'
-            : '<span style="opacity:0.55">—</span>';
+        var ing = '<strong>' + pcshVxHora(v.at) + '</strong><div class="vx-sub">' + escapeHtml((v.registradoPor && String(v.registradoPor).trim()) || '—') + '</div>';
+        var sal;
+        if (pie) sal = '<span class="vx-sub">No aplica</span>';
+        else if (!v.outAt) sal = '<span class="vx-st is-in">Dentro</span>';
+        else sal = '<strong>' + (pcshVxDiaKey(v.outAt) === diaK ? pcshVxHora(v.outAt) : escapeHtml(fmtVisDate(v.outAt))) + '</strong><div class="vx-sub">' +
+          escapeHtml((v.salidaRegistradoPor && String(v.salidaRegistradoPor).trim()) || '—') + '</div>';
+        var actions = pcshVxAcciones(v, true);
+        if (v.vehicular) actions += '<span class="pcsh-vis-parte-anchor" data-visit-id="' + escapeHtml(v.id) + '">' + pcshVisBuildMultaFineSlotHtml(v) + '</span>';
         var trMulta = pcshVehStateForMultaParte(v) ? ' class="pcsh-vis-row--multa"' : '';
-        html +=
-          '<tr' + trMulta + '><td>' +
-          nameCell +
-          '</td><td><strong>' +
-          escapeHtml(pcshVisitDeptLabelDisplay(v.deptLabel) || '—') +
-          '</strong></td><td>' +
-          escapeHtml(fmtVisDate(v.at)) +
-          '</td><td>' +
-          veh +
-          '</td><td>' +
-          timeCell +
-          '</td><td>' +
-          sal +
-          '</td><td>' +
-          escapeHtml((v.registradoPor && String(v.registradoPor).trim()) || '—') +
-          '</td><td>' +
-          salConserje +
-          '</td><td>' +
-          notasCell +
-          '</td><td class="pcsh-vis-td-actions"><div class="pcsh-vis-actions-cell">' +
-          actions +
-          '</div></td></tr>';
+        html += '<tr' + trMulta + '><td data-l="Visitante">' + nameCell + '</td>' +
+          '<td data-l="Unidad"><strong class="vx-td-unit">' + escapeHtml(pcshVisitDeptLabelDisplay(v.deptLabel) || '—') + '</strong>' + pcshVisCupoBadge(v, cupoMapa) + '</td>' +
+          '<td data-l="Ingreso">' + ing + '</td><td data-l="Salida">' + sal + '</td><td data-l="Permanencia">' + timeCell + '</td>' +
+          '<td class="pcsh-vis-td-actions" data-l="Acciones"><div class="pcsh-vis-actions-cell">' + actions + '</div></td></tr>';
       });
     }
     html += '</tbody></table>';
@@ -15228,6 +15870,7 @@ function initVisitasUi() {
     }, 1000);
   }
   mountVisitasForms();
+  pcshVxBind();
   visitasShowBothPanels();
   var navReg = document.getElementById('visNavReg');
   var navHist = document.getElementById('visNavHist');
@@ -15393,7 +16036,8 @@ function pcshOpenVisitaCorregirModal(visitId) {
     '<div class="form-group" style="margin-bottom:0.7rem"><label style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px">Unidad destino</label>' +
     '<select name="deptLabel" style="width:100%;padding:0.5rem;border-radius:8px;background:var(--input-bg);color:var(--text-main);border:1px solid var(--input-border)">' +
     '<option value="">— Unidad —</option>' + buildVisitDeptOptions() + '</select>' +
-    '<small class="page-desc" style="display:block;margin-top:4px;font-size:0.75rem">Registrada actualmente: <strong>' + escapeHtml(deptActual || '—') + '</strong></small></div>' +
+    '<small class="page-desc" style="display:block;margin-top:4px;font-size:0.75rem">Registrada actualmente: <strong>' + escapeHtml(deptActual || '—') + '</strong></small>' +
+    '<div class="pcsh-cupo pcsh-cupo-aviso" role="status" hidden></div></div>' +
     (v.vehicular
       ? '<div class="form-group" style="margin-bottom:0.7rem"><label style="display:block;font-size:0.82rem;font-weight:600;margin-bottom:4px">Estacionamiento de visita</label>' +
         '<div style="display:flex;align-items:stretch;max-width:220px;border:1px solid var(--input-border);border-radius:8px;overflow:hidden">' +
@@ -15413,6 +16057,7 @@ function pcshOpenVisitaCorregirModal(visitId) {
   var aviso = m.querySelector('.pcsh-vis-corr-aviso');
   function actualizarAviso() {
     var cambia = sel.value && sel.value !== deptActual;
+    pcshVisCupoPintarAviso(m.querySelector('.pcsh-cupo-aviso'), cambia && pcshVisCupoCuenta(v) ? pcshVisCupoDe(sel.value, v.id) : null, true);
     if (cambia && esPersona) {
       aviso.innerHTML = '<i class="fa-solid fa-envelope" aria-hidden="true" style="margin-right:0.3rem"></i>Al guardar se enviará un <strong>correo de disculpa</strong> a la unidad <strong>' +
         escapeHtml(deptActual || '—') + '</strong> y el aviso de ingreso a la unidad <strong>' + escapeHtml(sel.value) + '</strong>.';
