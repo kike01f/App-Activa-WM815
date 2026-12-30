@@ -3873,6 +3873,28 @@
       background: color-mix(in srgb, var(--accent) 18%, transparent);
       color: var(--accent);
     }
+    /* Seguimiento de novedades generales */
+    .tl-reclamo-est .fa-solid { margin-right: 0.25rem; font-size: 0.9em; }
+    .tl-reclamo-est.es-revisada { background: rgba(56, 189, 248, 0.24); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.5); }
+    .pcsh-gest-item-ic.es-revisada { background: rgba(56, 189, 248, 0.26); color: #7dd3fc; }
+    .pcsh-gest-item[data-est="revisada"] { box-shadow: inset 3px 0 0 #38bdf8; }
+    .tl-reclamo-est.es-seguimiento { background: rgba(168, 85, 247, 0.24); color: #d8b4fe; border-color: rgba(168, 85, 247, 0.5); }
+    .pcsh-gest-item-ic.es-seguimiento { background: rgba(168, 85, 247, 0.26); color: #d8b4fe; }
+    .pcsh-gest-item[data-est="seguimiento"] { box-shadow: inset 3px 0 0 #a855f7; }
+    .tl-reclamo-est.es-accion_conserjeria { background: rgba(249, 115, 22, 0.24); color: #fdba74; border-color: rgba(249, 115, 22, 0.5); }
+    .pcsh-gest-item-ic.es-accion_conserjeria { background: rgba(249, 115, 22, 0.26); color: #fdba74; }
+    .pcsh-gest-item[data-est="accion_conserjeria"] { box-shadow: inset 3px 0 0 #f97316; }
+    .tl-reclamo-est.es-atendida { background: rgba(34, 197, 94, 0.24); color: #86efac; border-color: rgba(34, 197, 94, 0.5); }
+    .pcsh-gest-item-ic.es-atendida { background: rgba(34, 197, 94, 0.26); color: #86efac; }
+    .pcsh-gest-item[data-est="atendida"] { box-shadow: inset 3px 0 0 #22c55e; }
+    .tl-reclamo-est.es-informativa { background: rgba(100, 116, 139, 0.24); color: #cbd5e1; border-color: rgba(100, 116, 139, 0.5); }
+    .pcsh-gest-item-ic.es-informativa { background: rgba(100, 116, 139, 0.26); color: #cbd5e1; }
+    .pcsh-gest-item[data-est="informativa"] { box-shadow: inset 3px 0 0 #64748b; }
+    .tl-reclamo-est.es-nota { background: rgba(234, 179, 8, 0.24); color: #fde047; border-color: rgba(234, 179, 8, 0.5); }
+    .pcsh-gest-item-ic.es-nota { background: rgba(234, 179, 8, 0.26); color: #fde047; }
+    .pcsh-gest-item[data-est="nota"] { box-shadow: inset 3px 0 0 #eab308; }
+    .tl-seg-obs { margin: 0.4rem 0 0; padding: 0.4rem 0.55rem; border-radius: 8px; font-size: 0.76rem; line-height: 1.4; text-align: left; background: color-mix(in srgb, var(--seg-c) 12%, transparent); border-left: 3px solid var(--seg-c); color: var(--gray-800); }
+    .tl-seg-obs small { display: block; margin-top: 0.15rem; color: var(--secondary-text); font-size: 0.7rem; }
     .pcsh-gest-item-ic.is-multa {
       background: color-mix(in srgb, #059669 18%, transparent);
       color: #059669;
@@ -4435,8 +4457,8 @@ body.carga-bloqueada { overflow: hidden; }
   </style>
 </head>
 <body>
-<div class="pcsh-gest-bell-wrap" id="pcshGestBellWrap" title="Gestiones de Administración">
-  <button type="button" class="pcsh-gest-bell" id="pcshGestBell" aria-label="Ver gestiones de Administración">
+<div class="pcsh-gest-bell-wrap" id="pcshGestBellWrap" title="Gestiones y notas internas">
+  <button type="button" class="pcsh-gest-bell" id="pcshGestBell" aria-label="Ver gestiones y notas internas">
     <i class="fa-solid fa-bell" aria-hidden="true"></i>
     <span class="pcsh-gest-badge empty" id="pcshGestBadge">0</span>
   </button>
@@ -4444,7 +4466,7 @@ body.carga-bloqueada { overflow: hidden; }
 <div id="pcshGestPanelOverlay" class="pcsh-gest-panel-overlay" aria-hidden="true">
   <div class="pcsh-gest-panel" id="pcshGestPanel" role="dialog" aria-modal="true" aria-labelledby="pcshGestPanelTitle">
     <div class="pcsh-gest-panel-header">
-      <h3 id="pcshGestPanelTitle"><i class="fa-solid fa-bell" aria-hidden="true"></i> Gestiones de Administración</h3>
+      <h3 id="pcshGestPanelTitle"><i class="fa-solid fa-bell" aria-hidden="true"></i> Gestiones y notas internas</h3>
       <div class="pcsh-gest-panel-header-actions">
         <button type="button" class="pcsh-gest-panel-clear" id="pcshGestPanelClear" title="Ocultar avisos del mes (quedan en historial)">Limpiar mes</button>
         <button type="button" class="pcsh-gest-panel-close" id="pcshGestPanelClose" aria-label="Cerrar">✕</button>
@@ -4456,7 +4478,7 @@ body.carga-bloqueada { overflow: hidden; }
       <span class="pcsh-gest-mes-hint" id="pcshGestMesHint">Solo el mes actual cuenta como pendiente.</span>
     </div>
     <div class="pcsh-gest-panel-list" id="pcshGestPanelList">
-      <div class="pcsh-gest-empty">No hay avisos de gestiones todavía.</div>
+      <div class="pcsh-gest-empty">No hay gestiones ni notas internas todavía.</div>
     </div>
   </div>
 </div>
@@ -19546,6 +19568,8 @@ function pcshConserjePuedeEditarNovedad(n) {
 function pcshNovedadCategoriaFijaConserje(n) {
   if (!n) return false;
   if (n.origen && n.origen !== 'novedad') return true;
+  var gn = pcshGestionNovDe(n);
+  if (gn) return true;
   var cor = Number(n.correlativo);
   var d = pcshEsCategoriaMulta(n.categoria) ? (window._pcshMultasGestion || {})[cor]
     : (pcshEsCategoriaReclamo(n.categoria) ? (window._pcshReclamosGestion || {})[cor] : null);
@@ -20383,7 +20407,35 @@ function pcshReclamoGestionDeNovedad(n) {
   }
   return null;
 }
+/** Seguimiento de Administración para novedades generales. Reclamos y multas usan su propia gestión. */
+var PCSH_SEG_ESTADOS = {
+  revisada: { label: 'Revisada', color: '#38bdf8', icono: 'fa-eye' },
+  seguimiento: { label: 'En seguimiento', color: '#a855f7', icono: 'fa-person-walking' },
+  accion_conserjeria: { label: 'Acción de Conserjería', color: '#f97316', icono: 'fa-hand-point-right' },
+  atendida: { label: 'Atendida', color: '#22c55e', icono: 'fa-circle-check' },
+  informativa: { label: 'Informativa', color: '#64748b', icono: 'fa-circle-info' }
+};
+function pcshGestionNovDe(n) {
+  var g = n && n.gestionAdmin;
+  if (!g || !PCSH_SEG_ESTADOS[g.estado]) return null;
+  if (pcshEsCategoriaReclamo(n.categoria) || pcshEsCategoriaMulta(n.categoria)) return null;
+  return g;
+}
+function pcshSegResumen(g) {
+  var resp = { administracion: 'Administración', conserjeria: 'Conserjería', proveedor: 'Proveedor o técnico', comite: 'Comité' };
+  var out = [];
+  if (resp[g.responsable]) out.push('A cargo: ' + resp[g.responsable]);
+  if (g.prioridad === 'alta' || g.prioridad === 'baja') out.push('Prioridad ' + g.prioridad);
+  var pl = String(g.plazo || '').split('-');
+  if (pl.length === 3) out.push('Plazo: ' + pl[2] + '-' + pl[1] + '-' + pl[0]);
+  return out.join(' · ');
+}
 function pcshHtmlEstadoReclamoGestion(n) {
+  var gn = pcshGestionNovDe(n);
+  if (gn) {
+    var eG = PCSH_SEG_ESTADOS[gn.estado];
+    return '<span class="tl-reclamo-est es-' + gn.estado + '" title="Seguimiento de Administración: ' + eG.label + '"><i class="fa-solid ' + eG.icono + '" aria-hidden="true"></i> ' + eG.label + '</span>';
+  }
   if (!n || !pcshEsCategoriaReclamo(n.categoria)) return '';
   var d = pcshReclamoGestionDeNovedad(n);
   if (!d || !d.estadoGestion) return '';
@@ -20393,6 +20445,15 @@ function pcshHtmlEstadoReclamoGestion(n) {
   return '<span class="tl-reclamo-est es-' + slug + '" title="Estado de Administración: ' + escapeHtml(label) + '">Adm: ' + escapeHtml(label) + '</span>';
 }
 function pcshHtmlObsReclamoGestion(n) {
+  var gn = pcshGestionNovDe(n);
+  if (gn) {
+    var obsG = String(gn.obs || '').trim();
+    var exG = pcshSegResumen(gn);
+    if (!obsG && !exG) return '';
+    return '<div class="tl-seg-obs" style="--seg-c:' + PCSH_SEG_ESTADOS[gn.estado].color + ';">' +
+      (obsG ? '<strong>Indicaciones de Administración:</strong> ' + escapeHtml(obsG).replace(/\n/g, '<br>') : '<strong>Seguimiento de Administración</strong>') +
+      (exG ? '<small>' + escapeHtml(exG) + '</small>' : '') + '</div>';
+  }
   if (!n || !pcshEsCategoriaReclamo(n.categoria)) return '';
   var d = pcshReclamoGestionDeNovedad(n);
   if (!d || !String(d.observacionAdmin || '').trim()) return '';
@@ -20764,6 +20825,7 @@ function pcshGestionesActualizarBadge() {
 }
 function pcshGestionesItemDesdeDatos(tipo, d) {
   if (!d) return null;
+  if (tipo === 'novedad' || tipo === 'nota') return Object.assign({}, d);
   var cor = Number(d.correlativo);
   if (!isFinite(cor)) return null;
   var esMulta = tipo === 'multa';
@@ -20827,7 +20889,7 @@ function pcshGestionesRenderPanel() {
   var ym = pcshGestionesMesSeleccionado();
   var inbox = pcshGestionesListaMes(ym);
   if (!inbox.length) {
-    listEl.innerHTML = '<div class="pcsh-gest-empty">No hay gestiones en ' + escapeHtml(pcshGestionesYmLabel(ym)) + '.</div>';
+    listEl.innerHTML = '<div class="pcsh-gest-empty">No hay gestiones ni notas internas en ' + escapeHtml(pcshGestionesYmLabel(ym)) + '.</div>';
     return;
   }
   var ymNow = pcshGestionesYmActual();
@@ -20868,10 +20930,10 @@ function pcshGestionesRenderPanel() {
       escapeHtml(String(it.ym || ym)) +
       '"' + (est ? ' data-est="' + escapeHtml(est) + '"' : '') + '>' +
       '<span class="pcsh-gest-item-ic' + (it.tipo === 'multa' ? ' is-multa' : '') + (est ? ' es-' + escapeHtml(est) : '') + '" aria-hidden="true"><i class="fa-solid ' +
-      (it.tipo === 'multa' ? 'fa-gavel' : 'fa-flag') +
+      (it.tipo === 'multa' ? 'fa-gavel' : (it.tipo === 'nota' ? 'fa-note-sticky' : (it.tipo === 'novedad' ? ((PCSH_SEG_ESTADOS[est] || {}).icono || 'fa-clipboard-check') : 'fa-flag'))) +
       '"></i></span>' +
       '<span class="pcsh-gest-item-body">' +
-      '<div class="pcsh-gest-item-mod">' + (it.tipo === 'multa' ? 'Multa' : 'Reclamo') + ' · Administración' + badge + '</div>' +
+      '<div class="pcsh-gest-item-mod">' + (it.mod ? escapeHtml(it.mod) : (it.tipo === 'multa' ? 'Multa' : 'Reclamo') + ' · Administración') + badge + '</div>' +
       '<div class="pcsh-gest-item-det">' + escapeHtml(it.titulo || '') + '</div>' +
       (it.obs ? '<div class="pcsh-gest-item-obs">' + escapeHtml(it.obs) + '</div>' : '') +
       (cuando ? '<div class="pcsh-gest-item-time">' + escapeHtml(cuando) + '</div>' : '') +
@@ -21185,11 +21247,149 @@ function pcshGestionesBindUi() {
       pcshGestionesActualizarBadge();
       pcshGestionesCerrarPanel();
       if (isFinite(cor) && typeof pcshFocusNovedadDestacada === 'function') pcshFocusNovedadDestacada(cor);
+      if (isFinite(cor) && String(id || '').indexOf('t-') === 0) setTimeout(function () { verNota(cor); }, 350);
     });
   }
   pcshGestionesCompactarPorMes(false);
   pcshGestionesActualizarBadge();
 }
+/* Campana: gestiones de cualquier categoría y notas internas escritas por otras personas. */
+var PCSH_AVISOS_DESDE_LS = 'pcsh_avisos_nov_desde_v1';
+function pcshAvisosCortar(t, max) {
+  t = String(t || '').replace(/\s+/g, ' ').trim();
+  return t.length > max ? t.slice(0, max - 1) + '…' : t;
+}
+function pcshAvisosNovItems() {
+  var out = [];
+  var nums = CHAT_FLUJO_APP.numeros(novedades || []);
+  var yo = pcshNiYo();
+  try {
+    if (yo) localStorage.setItem('pcsh_avisos_yo', JSON.stringify(yo));
+    else yo = JSON.parse(localStorage.getItem('pcsh_avisos_yo') || 'null');
+  } catch (eYo) {}
+  var idx = pcshNovNotasPorCor();
+  (novedades || []).forEach(function (n) {
+    if (!n || n.turnoSep || n.tipo === 'resumen_diario' || n.minimizada) return;
+    var cor = Number(n.correlativo);
+    if (!isFinite(cor)) return;
+    var nro = nums[n.correlativo] != null ? nums[n.correlativo] : cor;
+    var g = pcshGestionNovDe(n);
+    if (g) {
+      var ts = Date.parse(g.at || '') || 0;
+      var eG = PCSH_SEG_ESTADOS[g.estado];
+      var exG = pcshSegResumen(g);
+      var obsG = String(g.obs || '').trim();
+      if (ts) out.push({
+        id: 'n-' + cor + '-' + ts, tipo: 'novedad', correlativo: cor, fp: g.estado + '|' + g.at, ts: ts, ym: pcshGestionesYmFromTs(ts), unread: true,
+        estado: g.estado, estadoLabel: eG.label, icono: eG.icono,
+        mod: pcshCategoriaLabelCatalogo(n.categoria, n.esAdmin) + ' · ' + (g.por || 'Administración'),
+        titulo: 'Novedad #' + nro + ' · ' + pcshAvisosCortar(n.texto, 90),
+        detalle: eG.label, obs: [pcshAvisosCortar(obsG, 180), exG].filter(Boolean).join(' — ')
+      });
+    }
+    var msgs = [];
+    var ni = pcshNotaInternaVisibleNovedad(n.notaInterna);
+    if (ni && n.notaInternaAutor) {
+      msgs.push({ id: 'raiz', autor: n.notaInternaAutor, origen: pcshNiOrigen({ origen: n.notaInternaOrigen, autor: n.notaInternaAutor }), texto: ni,
+        ts: pcshNotaTimestampSort({ fechaCreacion: n.notaInternaFecha, horaCreacion: n.notaInternaHora }), raiz: true });
+    }
+    pcshNiRespuestas(idx[cor] || []).forEach(function (r) {
+      msgs.push({ id: r.id || 'r', autor: r.autor || r.conserje || '', origen: pcshNiOrigen(r), texto: String(r.texto || ''), ts: pcshNotaTimestampSort(r) });
+    });
+    var ajenos = msgs.filter(function (m) { return m.ts && m.texto && !(yo && yo.autor === m.autor && yo.origen === m.origen); });
+    if (!ajenos.length) return;
+    ajenos.sort(function (a, b) { return a.ts - b.ts; });
+    var u = ajenos[ajenos.length - 1];
+    var rol = pcshNiRol(u.origen);
+    out.push({
+      id: 't-' + cor + '-' + u.id + '-' + u.ts, tipo: 'nota', correlativo: cor, fp: u.id + '|' + u.ts, ts: u.ts, ym: pcshGestionesYmFromTs(u.ts), unread: true,
+      estado: 'nota', estadoLabel: u.raiz ? 'Nueva' : 'Respuesta',
+      mod: 'Nota interna · ' + (u.autor === rol ? rol : u.autor + ' (' + rol + ')'),
+      titulo: 'Novedad #' + nro + ' · ' + pcshAvisosCortar(n.texto, 90),
+      detalle: 'Nota interna', obs: pcshAvisosCortar(u.texto, 180)
+    });
+  });
+  return out;
+}
+function pcshAvisosNovSincronizar() {
+  if (!window._pcshAvisosNovListo || !window._pcshAvisosNotasListo) return;
+  var items = pcshAvisosNovItems();
+  var desde = 0;
+  try { desde = Number(localStorage.getItem(PCSH_AVISOS_DESDE_LS)) || 0; } catch (e) {}
+  var primera = !desde;
+  if (primera) {
+    desde = Date.now();
+    try { localStorage.setItem(PCSH_AVISOS_DESDE_LS, String(desde)); } catch (e2) {}
+  }
+  var ack = pcshGestionesAckLeer();
+  var ymNow = pcshGestionesYmActual();
+  var inbox = pcshGestionesInboxLeer().slice();
+  var arch = pcshGestionesArchiveLeer();
+  var mismo = function (a, b) { return a && a.tipo === b.tipo && Number(a.correlativo) === Number(b.correlativo); };
+  var vivos = {};
+  var nuevos = [];
+  var cambio = false;
+  items.forEach(function (it) {
+    var clave = pcshGestionesAckClave(it.tipo, it.correlativo);
+    vivos[clave] = true;
+    var lista = it.ym === ymNow ? inbox : (arch[it.ym] || []);
+    var prev = lista.filter(function (x) { return mismo(x, it); })[0];
+    if (prev && prev.fp === it.fp) {
+      if (prev.titulo !== it.titulo || prev.obs !== it.obs) { prev.titulo = it.titulo; prev.obs = it.obs; cambio = true; }
+      return;
+    }
+    if (ack[clave] === it.fp) return;
+    if (prev && it.tipo === 'nota' && (prev.ts || 0) > it.ts) return;
+    var visto = it.tipo === 'nota' && (primera || it.ts < desde - 60000) || it.ym !== ymNow;
+    it.unread = !visto;
+    if (visto) ack[clave] = it.fp;
+    else nuevos.push(it);
+    if (it.ym === ymNow) {
+      inbox = inbox.filter(function (x) { return !mismo(x, it); });
+      inbox.push(it);
+    } else {
+      arch[it.ym] = (arch[it.ym] || []).filter(function (x) { return !mismo(x, it); });
+      arch[it.ym].push(it);
+    }
+    cambio = true;
+  });
+  var antes = inbox.length;
+  inbox = inbox.filter(function (x) {
+    return !(x && (x.tipo === 'novedad' || x.tipo === 'nota') && !vivos[pcshGestionesAckClave(x.tipo, x.correlativo)]);
+  });
+  if (inbox.length !== antes) cambio = true;
+  if (!cambio) return;
+  var orden = function (a, b) { return (b.ts || 0) - (a.ts || 0); };
+  inbox.sort(orden);
+  inbox.slice(60).forEach(function (x) { if (x && x.fp) ack[pcshGestionesAckClave(x.tipo, x.correlativo)] = x.fp; });
+  window._pcshGestionesInbox = inbox.slice(0, 60);
+  Object.keys(arch).forEach(function (k) {
+    if (!Array.isArray(arch[k])) return;
+    arch[k].sort(orden);
+    arch[k].slice(80).forEach(function (x) { if (x && x.fp) ack[pcshGestionesAckClave(x.tipo, x.correlativo)] = x.fp; });
+    arch[k] = arch[k].slice(0, 80);
+  });
+  window._pcshGestionesArchive = arch;
+  pcshGestionesAckGuardar(ack);
+  pcshGestionesInboxGuardar();
+  pcshGestionesArchiveGuardar();
+  pcshGestionesActualizarBadge();
+  var panel = document.getElementById('pcshGestPanelOverlay');
+  if (panel && panel.classList.contains('open')) pcshGestionesRenderPanel();
+  if (nuevos.length && window._pcshAvisosNovArrancado && typeof showMsg === 'function') {
+    var a = nuevos.sort(orden)[0];
+    showMsg((a.tipo === 'nota' ? a.mod + ': ' + a.obs : 'Seguimiento de ' + a.titulo.split(' · ')[0].toLowerCase() + ': ' + a.estadoLabel) +
+      (nuevos.length > 1 ? ' (y ' + (nuevos.length - 1) + ' más)' : ''), 'info');
+  }
+}
+function pcshAvisosNovProgramar() {
+  clearTimeout(window._pcshAvisosNovT);
+  window._pcshAvisosNovT = setTimeout(function () {
+    try { pcshAvisosNovSincronizar(); } catch (e) { console.warn('[avisos] novedades:', e); }
+    if (window._pcshAvisosNovListo && window._pcshAvisosNotasListo) window._pcshAvisosNovArrancado = true;
+  }, 250);
+}
+
 window.pcshGestionesAbrirPanel = pcshGestionesAbrirPanel;
 window.pcshGestionesActualizarBadge = pcshGestionesActualizarBadge;
 window.pcshGestionesRegistrarCambio = pcshGestionesRegistrarCambio;
@@ -22475,6 +22675,11 @@ function renderConserjes(list) {
 }
 
 function updateTurnoUiState() {
+  var quienAv = (esModoAdmin() ? 'Admin' : '') + '|' + (conserjeActivo || '');
+  if (window._pcshAvisosQuien !== quienAv) {
+    window._pcshAvisosQuien = quienAv;
+    if (window._pcshAvisosNovArrancado) pcshAvisosNovProgramar();
+  }
   var info = document.getElementById('conserjeActivoInfo');
   var nom = document.getElementById('conserjeActivoNombre');
   var ti = document.getElementById('turnoInfo');
@@ -23726,6 +23931,7 @@ document.getElementById('novedadForm').onsubmit = function (e) {
       notaInterna: notaInt || undefined,
       depto: deptoNov || undefined
     };
+    if (notaInt && pcshNiYo()) Object.assign(nov, pcshNiMeta(pcshNiYo()));
     addNovedad(nov).then(function () { return setCorrelativo(cor + 1); }).then(function () {
       document.getElementById('novedadForm').reset();
       var sel = document.getElementById('novedadCategoria');
@@ -26198,7 +26404,13 @@ var CHAT_FLUJO_APP = {
   puedeIrAlLibro: function () { return !pcshModuloOculto('tabNovedades'); },
   irAlLibro: function (cor) { pcshFocusNovedadDestacada(cor); },
   puedeNotaInterna: function () { return !pcshModuloOculto('tabNovedades'); },
-  notaInterna: function (cor) { verNota(cor); }
+  notaInterna: function (cor) { verNota(cor); },
+  seguimiento: function (n) {
+    var g = pcshGestionNovDe(n);
+    if (!g) return null;
+    var e = PCSH_SEG_ESTADOS[g.estado];
+    return { tipo: 'novedad', label: e.label, color: e.color, obs: String(g.obs || '').trim(), extra: pcshSegResumen(g) };
+  }
 };
 
 /* Chat interno: consulta de novedades, citas y seguimiento de solicitudes. */
@@ -26367,6 +26579,11 @@ var ChatFlujo = (function (app) {
     if (t.closest('[data-cx-recargar]')) return cargar(true);
     if (t.closest('[data-cx-volver]')) return volver();
     if ((b = t.closest('[data-cx-ir]'))) return irAMensaje(b.getAttribute('data-cx-ir'));
+    if ((b = t.closest('[data-cx-gn]'))) {
+      var corGn = Number(b.getAttribute('data-cx-gn'));
+      setChatOpen(false);
+      return app.gestionar(corGn);
+    }
     if ((b = t.closest('[data-cx-ni]'))) {
       var corNi = Number(b.getAttribute('data-cx-ni'));
       setChatOpen(false);
@@ -26561,11 +26778,13 @@ var ChatFlujo = (function (app) {
       var ni = notaInterna(n.notaInterna);
       html += '<div class="cx-det" style="--cx-c:' + esc(cat.color) + '">' + metaHtml(n, cat) +
         '<p class="cx-det-txt">' + esc(n.texto || '(sin texto)') + '</p>' +
+        (function () { var sg = app.seguimiento && app.seguimiento(n); return sg ? '<div class="cx-nota" style="border-left:3px solid ' + esc(sg.color || '#38bdf8') + '"><small>' + (sg.tipo === 'novedad' ? 'Seguimiento' : 'Administración') + ' · ' + esc(sg.label) + (sg.extra ? ' · ' + esc(sg.extra) : '') + '</small>' + esc(sg.obs || '') + '</div>' : ''; })() +
         (ni ? '<div class="cx-nota"><small>Nota interna · ' + esc(n.notaInternaAutor || n.conserje || '') + '</small>' + esc(ni) + '</div>' : '') + '</div>';
       html += '<div class="cx-acciones">' +
         '<button type="button" class="cx-btn is-primary" data-cx-citar="' + cor + '"><i class="fa-solid fa-quote-left" aria-hidden="true"></i> Citar en el chat</button>' +
         (app.puedeIrAlLibro(cor) ? '<button type="button" class="cx-btn" data-cx-libro="' + cor + '"><i class="fa-solid fa-book-open" aria-hidden="true"></i> ' + esc(app.libroLabel) + '</button>' : '') +
         (app.puedeNotaInterna() ? '<button type="button" class="cx-btn" data-cx-ni="' + cor + '"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> ' + (ni || app.notas(cor).length ? 'Responder nota interna' : 'Agregar nota interna') + '</button>' : '') +
+        (app.gestionar && app.puedeNotaInterna() ? '<button type="button" class="cx-btn" data-cx-gn="' + cor + '"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i> Seguimiento</button>' : '') +
         '</div>';
       var clave = function (x) { return fecha(x.fechaCreacion).split('-').reverse().join('') + String(x.horaCreacion || ''); };
       var notas = app.notas(cor).slice().sort(function (a, b) { return clave(a).localeCompare(clave(b)); });
@@ -28957,6 +29176,8 @@ listenNovedades(function (ns) {
   _pcshNovedadesRecientes = ns || [];
   pcshFusionarNovedadesParaUi();
   pcshProgramarUiNovedades();
+  window._pcshAvisosNovListo = true;
+  pcshAvisosNovProgramar();
   if (typeof pcshBackfillReclamosDesdeNovedades === 'function') pcshBackfillReclamosDesdeNovedades();
 });
 if (typeof listenReclamosGestion === 'function') listenReclamosGestion();
@@ -28983,6 +29204,8 @@ setTimeout(function () {
   listenNotas(function (ns) {
     notas = ns;
     pcshNiPintar();
+    window._pcshAvisosNotasListo = true;
+    pcshAvisosNovProgramar();
     pcshProgramarUiNovedades({ dash: false });
   });
 }, 450);
