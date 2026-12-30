@@ -1749,6 +1749,26 @@
     .sidebar-chat-badge[data-count]:not([data-count="0"]) {
       display: inline-block;
     }
+    /* Mensaje nuevo: el botón de chat palpita en ámbar hasta que se lee. */
+    #app-main #chatBtn.chat-nuevo { background: #f59e0b; border-color: #fcd34d; color: #1c1203; font-weight: 800; box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.5), 0 6px 18px rgba(245, 158, 11, 0.45); animation: pcsh-chat-palpito 1.3s ease-in-out infinite; }
+    #app-main #chatBtn.chat-nuevo:hover { background: #fbbf24; color: #1c1203; }
+    #chatBtn.chat-nuevo > i.fa-solid, #chatBtn.chat-nuevo > .cx-nav-ic { color: #1c1203; opacity: 1; animation: pcsh-chat-sacude 1.3s ease-in-out infinite; }
+    #chatBtn.chat-nuevo .sidebar-chat-badge { background: #dc2626; color: #fff; box-shadow: 0 0 0 2px #fff; }
+    @keyframes pcsh-chat-palpito {
+      0%, 100% { transform: scale(1); background-color: #f59e0b; box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.75), 0 4px 12px rgba(245, 158, 11, 0.4); }
+      50% { transform: scale(1.03); background-color: #fcd34d; box-shadow: 0 0 0 6px rgba(245, 158, 11, 0), 0 6px 24px rgba(245, 158, 11, 0.85); }
+    }
+    @keyframes pcsh-chat-sacude { 0%, 50%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(-14deg); } 20%, 40% { transform: rotate(14deg); } }
+    @media (prefers-reduced-motion: reduce) { #app-main #chatBtn.chat-nuevo, #chatBtn.chat-nuevo > i.fa-solid, #chatBtn.chat-nuevo > .cx-nav-ic { animation: none; } }
+    #pcshChatAviso { position: fixed; z-index: 4990; max-width: 21rem; display: none; align-items: stretch; background: #fffbeb; color: #1c1203; border: 2px solid #f59e0b; border-radius: 12px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4); overflow: hidden; font-family: inherit; }
+    #pcshChatAviso.is-on { display: flex; }
+    #pcshChatAviso button { background: transparent; border: 0; color: inherit; cursor: pointer; font: inherit; box-shadow: none; margin: 0; width: auto; }
+    #pcshChatAviso .pca-abrir { flex: 1; display: flex; gap: 0.7rem; align-items: center; text-align: left; padding: 0.7rem 0.4rem 0.7rem 0.85rem; min-width: 0; }
+    #pcshChatAviso .pca-abrir > i { color: #d97706; font-size: 1.3rem; }
+    #pcshChatAviso strong { display: block; font-size: 0.85rem; color: #1c1203; }
+    #pcshChatAviso .pca-txt { display: block; font-size: 0.8rem; color: #57421a; overflow-wrap: anywhere; }
+    #pcshChatAviso .pca-x { padding: 0 0.8rem; color: #92400e; }
+    @media (max-width: 760px) { #pcshChatAviso { max-width: none; } }
     .sidebar-btn.chat-sidebar:hover {
       background: color-mix(in srgb, var(--accent, #74bd20) 12%, rgba(15, 23, 42, 0.55));
       color: #e2e8f0;
@@ -3117,6 +3137,9 @@
       border: 1px solid var(--border-color);
     }
     #pcsh-admin-aus-card .pcsh-aus-chip--accent { border-color: color-mix(in srgb, var(--blue-500) 45%, transparent); color: var(--blue-400); }
+    #pcsh-admin-aus-card #pcsh-admin-aus-chip-estado[data-estado="ok"] { color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
+    #pcsh-admin-aus-card #pcsh-admin-aus-chip-estado[data-estado="esp"] { color: #fcd34d; border-color: rgba(245, 158, 11, 0.5); }
+    #pcsh-admin-aus-card #pcsh-admin-aus-chip-estado[data-estado="mal"] { color: #fca5a5; border-color: rgba(239, 68, 68, 0.55); }
     #pcsh-admin-aus-card .pcsh-aus-toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-bottom: 0.65rem; }
     #pcsh-admin-aus-card .pcsh-aus-toolbar .btn { margin: 0; }
     #pcsh-admin-aus-card .pcsh-aus-empty {
@@ -4397,6 +4420,15 @@ body.carga-bloqueada { overflow: hidden; }
     #cg-asi-admin .cg-asi-acciones { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
     #cg-asi-admin .cg-asi-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-end; }
     #cg-asi-admin .cg-asi-filters .form-group { margin: 0; min-width: 9rem; }
+    .pcsh-turno-asi { margin-top: 10px; padding: 0.5rem 0.7rem; border-radius: 8px; font-size: 0.84rem; display: flex; gap: 0.5rem; align-items: center; background: color-mix(in srgb, #22c55e 14%, transparent); border: 1px solid color-mix(in srgb, #22c55e 45%, transparent); }
+    .pcsh-turno-asi.is-warn { background: color-mix(in srgb, #d97706 16%, transparent); border-color: color-mix(in srgb, #d97706 55%, transparent); }
+    .pcsh-turno-asi[hidden], .cg-asi-turno[hidden] { display: none !important; }
+    .cg-asi-turno { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; justify-content: space-between; padding: 0.7rem 0.85rem; margin-bottom: 0.7rem; scroll-margin-top: 4.5rem; border-radius: 10px; font-size: 0.88rem; background: color-mix(in srgb, #d97706 18%, var(--card-color)); border: 1px solid color-mix(in srgb, #d97706 60%, transparent); }
+    .cg-asi-turno p { margin: 0; flex: 1 1 16rem; line-height: 1.4; }
+    #cg-asi-admin .cg-asi-c-turno { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.8rem; font-size: 0.86rem; cursor: pointer; }
+    #pcshTurnoAsiModal h3 { margin-top: 0; }
+    #pcshTurnoAsiModal p { text-align: left; color: var(--text-secondary); line-height: 1.45; }
+    #pcshTurnoAsiModal .modal-buttons button { display: inline-flex; gap: 0.4rem; align-items: center; }
     .cg-asi-visor { position: fixed; inset: 0; z-index: 100000; background: rgba(2, 6, 23, 0.82); display: flex; align-items: center; justify-content: center; padding: 1rem; }
     .cg-asi-visor[hidden] { display: none; }
     .cg-asi-visor figure { margin: 0; max-width: min(92vw, 34rem); text-align: center; color: #fff; }
@@ -4839,7 +4871,8 @@ body.carga-bloqueada { overflow: hidden; }
           <button type="button" class="btn btn-secondary" id="cerrarTurnoBtn" title="Cerrar turno" aria-label="Cerrar turno"><i class="fa-solid fa-stop" aria-hidden="true"></i><span class="btn-txt">Cerrar turno</span></button>
           <span id="turnoInfo" class="pcsh-turno-info-badge" aria-live="polite"></span>
         </div>
-        <p class="page-desc" style="margin:10px 0 0;font-size:0.88em;color:var(--text-secondary);">Conserje <strong>activo</strong> hasta <strong>Cerrar turno</strong>. Abrir y cerrar exigen el <strong>checklist de turno</strong>.</p>
+        <div id="pcshTurnoAsiEstado" class="pcsh-turno-asi" hidden aria-live="polite"></div>
+        <p class="page-desc" style="margin:10px 0 0;font-size:0.88em;color:var(--text-secondary);">Conserje <strong>activo</strong> hasta <strong>Cerrar turno</strong>. Abrir y cerrar exigen el <strong>checklist de turno</strong><span id="pcshTurnoAsiNota" hidden> y la <strong>marca de asistencia</strong></span>.</p>
       </div>
     </div>
 
@@ -7728,6 +7761,7 @@ body.carga-bloqueada { overflow: hidden; }
       <button type="button" class="btn btn-secondary btn-sm btn-keep-txt cg-asi-sub-tab" data-asi-sub="hist" role="tab" aria-selected="false"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i><span class="btn-txt">Historial</span></button>
     </nav>
     <div id="cg-asi-aviso"></div>
+    <div id="cg-asi-turno" class="cg-asi-turno" hidden aria-live="polite"></div>
     <div data-asi-page="marcar">
       <div class="cg-module-stats" id="cg-asi-stats" aria-live="polite"></div>
       <div class="card cg-card-accent--asi">
@@ -7991,6 +8025,7 @@ body.carga-bloqueada { overflow: hidden; }
           <div class="form-group" style="flex:1 1 18rem;"><label for="cg-asi-c-admin">Correo de administración para las marcas</label><input type="text" id="cg-asi-c-admin" maxlength="240" placeholder="Uno o más correos separados por coma"></div>
           <button type="submit" class="btn btn-primary btn-sm btn-keep-txt"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span class="btn-txt">Guardar correo</span></button>
         </form>
+        <label class="cg-asi-c-turno"><input type="checkbox" id="cg-asi-c-turno" checked> Exigir marca de asistencia para abrir y cerrar turno</label>
       </div>
     </div>
     </div>
@@ -8137,11 +8172,12 @@ body.carga-bloqueada { overflow: hidden; }
         <div class="pcsh-aus-chips" aria-live="polite">
           <span class="pcsh-aus-chip pcsh-aus-chip--accent" id="pcsh-admin-aus-chip-count">0 / 24 frases</span>
           <span class="pcsh-aus-chip" id="pcsh-admin-aus-chip-interval">Cada 15 s</span>
+          <span class="pcsh-aus-chip" id="pcsh-admin-aus-chip-estado" data-estado="ok">Todo guardado</span>
         </div>
         <div class="pcsh-aus-toolbar">
           <button type="button" class="btn btn-secondary btn-sm" id="pcsh-admin-aus-tab-ausencia" title="Ir a Ausencia" aria-label="Ir a Ausencia"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i><span class="btn-txt">Ir a pestaña Ausencia</span></button>
         </div>
-        <p class="pcsh-aus-lead-muted">Etiqueta: nombre corto en el menú desplegable. Texto: lo que pronuncia la voz (máx. 400 caracteres por frase).</p>
+        <p class="pcsh-aus-lead-muted">Etiqueta: nombre corto del motivo. Texto: lo que pronuncia la voz (máx. 400 caracteres por frase). Los cambios se guardan automáticamente.</p>
         <div id="pcsh-admin-aus-empty" class="pcsh-aus-empty" style="display:none;" role="status">
           <p>Aún no hay frases. Pulse <strong>Añadir</strong> o cargue los ejemplos para empezar.</p>
           <button type="button" class="btn btn-primary btn-sm" id="pcsh-admin-aus-seed-inline" title="Cargar frases de ejemplo" aria-label="Cargar frases de ejemplo"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><span class="btn-txt">Cargar frases de ejemplo</span></button>
@@ -9714,26 +9750,12 @@ var PCSH_CLOUD_MIRROR_KEYS = [
 var _pcshSettingsPushTimer = null;
 var _pcshSettingsUnsub = null;
 var pcshSettingsApplyingRemote = false;
-/** Si hubo push a la nube mientras se aplicaba snapshot, se ejecuta al terminar (evita perder guardados). */
-var _pcshMirrorPushQueued = false;
-/** Hay un guardado local aún no confirmado en la nube. Un snapshot viejo no debe pisarlo. */
-var _pcshMirrorLocalPendiente = false;
-
-function pcshMirrorMergeWithCloudMirror(cloudMirror) {
-  var base = {};
-  var i;
-  var k;
-  if (cloudMirror && typeof cloudMirror === 'object') {
-    for (i = 0; i < PCSH_CLOUD_MIRROR_KEYS.length; i++) {
-      k = PCSH_CLOUD_MIRROR_KEYS[i];
-      if (Object.prototype.hasOwnProperty.call(cloudMirror, k) && cloudMirror[k] != null) {
-        base[k] = String(cloudMirror[k]);
-      }
-    }
-  }
-  var local = pcshMirrorSettingsRead();
-  return Object.assign({}, base, local);
-}
+/** Claves editadas en este equipo que la nube aún no confirma. Se guardan para sobrevivir a recargas y cortes. */
+var PCSH_MIRROR_PENDING_LS = 'pcsh_mirror_pending_v1';
+var _pcshMirrorPendingMem = {};
+var _pcshMirrorEnviando = false;
+var _pcshMirrorReintento = 0;
+var _pcshMirrorUltimoRemoto = null;
 
 function pcshMirrorSettingsRead() {
   var mirror = {};
@@ -9746,50 +9768,48 @@ function pcshMirrorSettingsRead() {
   return mirror;
 }
 
-function pcshMirrorNormalizeForCompare(mirror) {
-  var o = {};
-  var i;
-  for (i = 0; i < PCSH_CLOUD_MIRROR_KEYS.length; i++) {
-    var k = PCSH_CLOUD_MIRROR_KEYS[i];
-    if (mirror && Object.prototype.hasOwnProperty.call(mirror, k) && mirror[k] != null) {
-      o[k] = String(mirror[k]);
-    }
+function pcshMirrorPendientes() {
+  try {
+    var o = JSON.parse(localStorage.getItem(PCSH_MIRROR_PENDING_LS) || '{}');
+    return Object.assign({}, o && typeof o === 'object' ? o : {}, _pcshMirrorPendingMem);
+  } catch (e) {
+    return Object.assign({}, _pcshMirrorPendingMem);
   }
-  return JSON.stringify(o);
 }
 
-function pcshMirrorLocalConfirmado(mirror) {
-  var local = pcshMirrorSettingsRead();
-  var i;
-  for (i = 0; i < PCSH_CLOUD_MIRROR_KEYS.length; i++) {
-    var k = PCSH_CLOUD_MIRROR_KEYS[i];
-    if (!Object.prototype.hasOwnProperty.call(local, k)) continue;
-    if (!mirror || !Object.prototype.hasOwnProperty.call(mirror, k) || String(mirror[k]) !== String(local[k])) return false;
+function pcshMirrorGuardarPendientes(p) {
+  try {
+    if (Object.keys(p).length) localStorage.setItem(PCSH_MIRROR_PENDING_LS, JSON.stringify(p));
+    else localStorage.removeItem(PCSH_MIRROR_PENDING_LS);
+    _pcshMirrorPendingMem = {};
+  } catch (e) {
+    _pcshMirrorPendingMem = p;
   }
-  return true;
 }
 
 function pcshMirrorSettingsApply(mirror) {
   if (!mirror || typeof mirror !== 'object') return;
-  if (_pcshMirrorLocalPendiente) {
-    if (!pcshMirrorLocalConfirmado(mirror)) return;
-    _pcshMirrorLocalPendiente = false;
+  _pcshMirrorUltimoRemoto = mirror;
+  var pend = pcshMirrorPendientes();
+  var cambios = [];
+  var i;
+  for (i = 0; i < PCSH_CLOUD_MIRROR_KEYS.length; i++) {
+    var k = PCSH_CLOUD_MIRROR_KEYS[i];
+    if (pend[k]) continue;
+    if (!Object.prototype.hasOwnProperty.call(mirror, k) || mirror[k] == null) continue;
+    var v = typeof mirror[k] === 'string' ? mirror[k] : JSON.stringify(mirror[k]);
+    if (localStorage.getItem(k) === v) continue;
+    try {
+      localStorage.setItem(k, v);
+      cambios.push(k);
+    } catch (e) {}
   }
-  if (pcshMirrorNormalizeForCompare(mirror) === pcshMirrorNormalizeForCompare(pcshMirrorSettingsRead())) return;
+  if (!cambios.length) return;
   pcshSettingsApplyingRemote = true;
   try {
-    var i;
-    for (i = 0; i < PCSH_CLOUD_MIRROR_KEYS.length; i++) {
-      var k = PCSH_CLOUD_MIRROR_KEYS[i];
-      if (Object.prototype.hasOwnProperty.call(mirror, k) && mirror[k] != null) {
-        try {
-          localStorage.setItem(k, String(mirror[k]));
-        } catch (e) {}
-      }
-    }
     if (typeof pcshRenderRrhhTable === 'function') pcshRenderRrhhTable();
     if (typeof window.pcshAsiRefrescarPersonal === 'function') window.pcshAsiRefrescarPersonal();
-    if (typeof renderAbsenceAdminTable === 'function') renderAbsenceAdminTable();
+    if (cambios.indexOf('pcsh_demo_v1_absence_phrases') >= 0 && typeof renderAbsenceAdminTable === 'function') renderAbsenceAdminTable();
     if (typeof renderPcshDashBannerAdmin === 'function') renderPcshDashBannerAdmin();
     if (typeof pcshAlarmasPintarAdmin === 'function') pcshAlarmasPintarAdmin();
     if (typeof pcshAlarmasRevisar === 'function') pcshAlarmasRevisar();
@@ -9798,63 +9818,96 @@ function pcshMirrorSettingsApply(mirror) {
     if (typeof pcshRenderFestiveAdmin === 'function') pcshRenderFestiveAdmin();
     if (typeof pcshRefreshReservasAfterSpacesChange === 'function') pcshRefreshReservasAfterSpacesChange();
     var ta = document.getElementById('tabAusencia');
-    if (ta && ta.style.display !== 'none' && typeof refreshAusenciaPanel === 'function') refreshAusenciaPanel();
+    if (cambios.indexOf('pcsh_demo_v1_absence_phrases') >= 0 && ta && ta.style.display !== 'none' && typeof refreshAusenciaPanel === 'function') refreshAusenciaPanel();
   } finally {
     setTimeout(function () {
       pcshSettingsApplyingRemote = false;
-      if (_pcshMirrorPushQueued) {
-        _pcshMirrorPushQueued = false;
-        pcshPushMirrorSettingsToCloud();
-      }
     }, 100);
   }
 }
 
-function pcshPushMirrorSettingsToCloud() {
+/** Sube solo la clave que el usuario acaba de editar, para no pisar con datos viejos o de ejemplo el resto de la configuración. */
+function pcshPushMirrorSettingsToCloud(key) {
   if (window.pcshDbBackend !== 'firestore' || typeof firebase === 'undefined') return;
-  _pcshMirrorLocalPendiente = true;
-  if (pcshSettingsApplyingRemote) {
-    _pcshMirrorPushQueued = true;
-    return;
-  }
-  ArturoCarga.cancelarDiferido(_pcshSettingsPushTimer);
-  _pcshSettingsPushTimer = ArturoCarga.diferir(function () {
-    try {
-      var ref = db.collection('pcsh_settings').doc('global');
-      return ref
-        .get()
-        .then(function (snap) {
-          var cloudM = snap.exists && snap.data() ? snap.data().mirror : null;
-          var mirror = pcshMirrorMergeWithCloudMirror(cloudM);
-          return ref.set(
-            {
-              mirror: mirror,
-              updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-            },
-            { merge: true }
-          );
-        })
-        .catch(function (e) {
-          console.warn('[pcsh] mirror settings push', e);
-        });
-    } catch (e) {
-      console.warn('[pcsh] mirror settings push', e);
-    }
-  }, 400);
+  if (PCSH_CLOUD_MIRROR_KEYS.indexOf(key) < 0) return;
+  var p = pcshMirrorPendientes();
+  p[key] = Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+  pcshMirrorGuardarPendientes(p);
+  _pcshMirrorReintento = 0;
+  pcshMirrorProgramarEnvio(400);
 }
 
-function pcshBootstrapSettingsMirrorIfEmpty() {
+function pcshMirrorProgramarEnvio(ms) {
+  ArturoCarga.cancelarDiferido(_pcshSettingsPushTimer);
+  _pcshSettingsPushTimer = ArturoCarga.diferir(pcshMirrorEnviarPendientes, ms);
+}
+
+function pcshMirrorEnviarPendientes() {
   if (window.pcshDbBackend !== 'firestore' || typeof firebase === 'undefined') return;
-  db.collection('pcsh_settings')
-    .doc('global')
-    .get()
+  if (_pcshMirrorEnviando) return;
+  var p = pcshMirrorPendientes();
+  var enviado = {};
+  var mirror = {};
+  Object.keys(p).forEach(function (k) {
+    var v = localStorage.getItem(k);
+    if (PCSH_CLOUD_MIRROR_KEYS.indexOf(k) >= 0 && v != null) {
+      mirror[k] = v;
+      enviado[k] = p[k];
+    } else delete p[k];
+  });
+  pcshMirrorGuardarPendientes(p);
+  if (!Object.keys(mirror).length) return;
+  _pcshMirrorEnviando = true;
+  var ref = db.collection('pcsh_settings').doc('global');
+  return Promise.resolve()
+    .then(function () {
+      return ref.set({ mirror: mirror, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+    })
+    .then(function () {
+      var ahora = pcshMirrorPendientes();
+      Object.keys(enviado).forEach(function (k) {
+        if (ahora[k] === enviado[k]) delete ahora[k];
+      });
+      pcshMirrorGuardarPendientes(ahora);
+      _pcshMirrorUltimoRemoto = Object.assign({}, _pcshMirrorUltimoRemoto || {}, mirror);
+      _pcshMirrorEnviando = false;
+      _pcshMirrorReintento = 0;
+      if (Object.keys(ahora).length) pcshMirrorProgramarEnvio(200);
+      else pcshMirrorSettingsApply(_pcshMirrorUltimoRemoto);
+      if (typeof pcshAusAdminUpdateSummary === 'function') pcshAusAdminUpdateSummary();
+    })
+    .catch(function (e) {
+      console.warn('[pcsh] mirror settings push', e);
+      _pcshMirrorEnviando = false;
+      _pcshMirrorReintento++;
+      if (typeof pcshAusAdminUpdateSummary === 'function') pcshAusAdminUpdateSummary();
+      if (_pcshMirrorReintento === 1 && typeof showMsg === 'function') showMsg('El cambio quedó en este equipo, pero no se pudo subir a la nube. Se reintentará automáticamente.', 'error');
+      pcshMirrorProgramarEnvio(Math.min(60000, 5000 * _pcshMirrorReintento));
+    });
+}
+
+/** Sube las claves que existen solo en este equipo y faltan en la nube. Nunca reemplaza una clave ya guardada. */
+function pcshBootstrapSettingsMirrorIfEmpty() {
+  if (window.pcshDbBackend !== 'firestore' || typeof firebase === 'undefined' || typeof db.runTransaction !== 'function') return;
+  var ref = db.collection('pcsh_settings').doc('global');
+  var faltantes = function (snap) {
+    var cloud = (snap.exists && snap.data() && snap.data().mirror) || {};
+    var local = pcshMirrorSettingsRead();
+    var out = {};
+    Object.keys(local).forEach(function (k) {
+      if (cloud[k] == null) out[k] = local[k];
+    });
+    return out;
+  };
+  ref
+    .get({ source: 'server' })
     .then(function (snap) {
-      if (snap.exists) return;
-      var m = pcshMirrorSettingsRead();
-      if (!Object.keys(m).length) return;
-      return db.collection('pcsh_settings').doc('global').set({
-        mirror: m,
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+      if (!Object.keys(faltantes(snap)).length) return;
+      return db.runTransaction(function (tx) {
+        return tx.get(ref).then(function (s) {
+          var m = faltantes(s);
+          if (Object.keys(m).length) tx.set(ref, { mirror: m, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+        });
       });
     })
     .catch(function (e) {
@@ -9870,6 +9923,7 @@ function pcshInitSettingsMirrorSync() {
     } catch (e) {}
     _pcshSettingsUnsub = null;
   }
+  if (Object.keys(pcshMirrorPendientes()).length) pcshMirrorProgramarEnvio(400);
   _pcshSettingsUnsub = db
     .collection('pcsh_settings')
     .doc('global')
@@ -9884,9 +9938,16 @@ function pcshInitSettingsMirrorSync() {
       },
       function (err) {
         console.warn('[pcsh] pcsh_settings/global', err);
+        _pcshSettingsUnsub = null;
+        setTimeout(function () {
+          if (!_pcshSettingsUnsub) pcshInitSettingsMirrorSync();
+        }, 15000);
       }
     );
 }
+window.addEventListener('online', function () {
+  if (Object.keys(pcshMirrorPendientes()).length) pcshMirrorProgramarEnvio(500);
+});
 window.pcshPushMirrorSettingsToCloud = pcshPushMirrorSettingsToCloud;
 
 window.__pcshMejorasGestion = window.__pcshMejorasGestion || null;
@@ -11014,7 +11075,7 @@ function pcshSetReservaCommonSpaces(arr) {
   try {
     localStorage.setItem(PCSH_RES_SPACES_LS_KEY, JSON.stringify(arr));
   } catch (e) {}
-  if (typeof pcshPushMirrorSettingsToCloud === 'function') pcshPushMirrorSettingsToCloud();
+  if (typeof pcshPushMirrorSettingsToCloud === 'function') pcshPushMirrorSettingsToCloud(PCSH_RES_SPACES_LS_KEY);
   if (typeof pcshRefreshReservasAfterSpacesChange === 'function') pcshRefreshReservasAfterSpacesChange();
 }
 let reservasList = [];
@@ -11048,7 +11109,7 @@ function pcshSaveChileFeriadoPanelSettings(obj) {
   try {
     localStorage.setItem(PCSH_CHILE_FERIADO_PANEL_LS_KEY, JSON.stringify(obj));
   } catch (e) {}
-  if (typeof pcshPushMirrorSettingsToCloud === 'function') pcshPushMirrorSettingsToCloud();
+  if (typeof pcshPushMirrorSettingsToCloud === 'function') pcshPushMirrorSettingsToCloud(PCSH_CHILE_FERIADO_PANEL_LS_KEY);
 }
 var PCSH_DASH_BANNER_ICON_PRESETS = [
   'fa-moon',
@@ -11322,7 +11383,7 @@ function pcshSaveDashBanners(obj) {
   try {
     localStorage.setItem(PCSH_DASH_BANNER_LS_KEY, JSON.stringify(obj));
   } catch (e) {}
-  if (typeof pcshPushMirrorSettingsToCloud === 'function') pcshPushMirrorSettingsToCloud();
+  if (typeof pcshPushMirrorSettingsToCloud === 'function') pcshPushMirrorSettingsToCloud(PCSH_DASH_BANNER_LS_KEY);
 }
 function pcshNormalizeDashBannerRecord(b) {
   if (!b || typeof b !== 'object') return null;
@@ -17509,9 +17570,11 @@ function pcshAusPintarHistorial() {
   var box = document.getElementById('ausHistorial');
   if (!box) return;
   var rows = typeof pcshLoadAusenciaActivLogLocal === 'function' ? pcshLoadAusenciaActivLogLocal() : [];
+  var remoto = window.__pcshAusActivLogFromFirestore;
+  if (remoto && remoto.length) rows = pcshMergeAusenciaActivLogs(rows, remoto);
   rows = rows.slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); }).slice(0, 5);
   if (!rows.length) {
-    box.innerHTML = '<p class="aus-help" style="margin:0">Todavía no hay ausencias registradas en este equipo.</p>';
+    box.innerHTML = '<p class="aus-help" style="margin:0">Todavía no hay ausencias registradas.</p>';
     return;
   }
   box.innerHTML = rows.map(function (r) {
@@ -17829,6 +17892,18 @@ function pcshAusAdminUpdateSummary() {
   var intChip = document.getElementById('pcsh-admin-aus-chip-interval');
   var admInt = document.getElementById('pcsh-admin-aus-interval');
   if (cnt) cnt.textContent = n + ' / ' + PCSH_ABSENCE_MAX_ITEMS + ' frases';
+  var est = document.getElementById('pcsh-admin-aus-chip-estado');
+  if (est && typeof _pcshAusEd !== 'undefined' && _pcshAusEd) {
+    var nube = pcshMirrorPendientes()[PCSH_ABSENCE_LS_KEY];
+    var t = 'Todo guardado', c = 'ok';
+    if (_pcshAusEd.error) { t = 'No se pudo guardar'; c = 'mal'; }
+    else if (_pcshAusEd.timer) { t = 'Guardando…'; c = 'esp'; }
+    else if (_pcshAusEd.sucio) { t = 'Falta completar el texto de una frase'; c = 'esp'; }
+    else if (nube && _pcshMirrorReintento) { t = 'Guardado en este equipo, pendiente de subir'; c = 'mal'; }
+    else if (nube) { t = 'Guardando…'; c = 'esp'; }
+    est.textContent = t;
+    est.setAttribute('data-estado', c);
+  }
   if (intChip) intChip.textContent = 'Cada ' + sec + ' s';
   if (admInt) admInt.textContent = String(sec);
 }
@@ -18073,6 +18148,7 @@ function pcshMergeAusenciaActivLogs(a, b) {
 }
 
 function pcshRenderAusenciaActivLogTable() {
+  if (typeof pcshAusPintarHistorial === 'function') pcshAusPintarHistorial();
   var tb = document.getElementById('pcsh-admin-aus-activ-tbody');
   if (!tb) return;
   var local = pcshLoadAusenciaActivLogLocal();
@@ -18163,6 +18239,10 @@ function pcshInitAusenciaActivLogFirestore() {
   }
 }
 
+var PCSH_ABSENCE_DRAFT_LS = 'pcsh_absence_draft_v1';
+/** Estado del editor: `base` es la lista guardada sobre la que se edita; `filas` es lo que hay en pantalla. */
+var _pcshAusEd = { base: [], filas: [], timer: null, sucio: false, error: false };
+
 function pcshAusRenumberRows() {
   var tb = document.getElementById('pcsh-admin-aus-tbody');
   if (!tb) return;
@@ -18173,50 +18253,187 @@ function pcshAusRenumberRows() {
   }
 }
 
-function pcshAusApplySeedPhrases() {
-  try {
-    localStorage.setItem(PCSH_ABSENCE_LS_KEY, JSON.stringify(PCSH_DEFAULT_ABSENCE_PHRASES));
-  } catch (e) {
-    showMsg('No se pudo guardar las frases.', 'error');
-    return;
-  }
-  renderAbsenceAdminTable();
-  var ta = document.getElementById('tabAusencia');
-  if (ta && ta.style.display !== 'none') refreshAusenciaPanel();
-  showMsg('Frases de ejemplo cargadas.', 'success');
-  if (typeof pcshPushMirrorSettingsToCloud === 'function') pcshPushMirrorSettingsToCloud();
+function pcshAusEdLeer() {
+  return Array.prototype.map.call(document.querySelectorAll('#pcsh-admin-aus-tbody tr'), function (tr) {
+    return {
+      id: tr.getAttribute('data-aus-id') || '',
+      label: (tr.querySelector('.pcsh-aus-label') || {}).value || '',
+      text: (tr.querySelector('.pcsh-aus-text') || {}).value || ''
+    };
+  });
 }
 
-function renderAbsenceAdminTable() {
+function pcshAusEdMapa(list) {
+  var m = Object.create(null);
+  (list || []).forEach(function (p) { if (p && p.id) m[p.id] = p; });
+  return m;
+}
+
+function pcshAusEdIgual(a, b) {
+  var x = normalizeAbsenceAlertPhrasesArray([a])[0];
+  var y = normalizeAbsenceAlertPhrasesArray([b])[0];
+  return !!x && !!y && x.label === y.label && x.text === y.text;
+}
+
+/** Aplica sobre `actual` solo las filas que este editor agregó, cambió o quitó respecto de `base`. */
+function pcshAusEdFusionar(base, filas, actual) {
+  var mb = pcshAusEdMapa(base), mf = pcshAusEdMapa(filas), ma = pcshAusEdMapa(actual);
+  var out = [];
+  actual.forEach(function (p) {
+    if (mb[p.id] && !mf[p.id]) return;
+    if (mb[p.id] && mf[p.id] && !pcshAusEdIgual(mb[p.id], mf[p.id])) out.push(mf[p.id]);
+    else out.push(p);
+  });
+  filas.forEach(function (p) {
+    if (!mb[p.id] && !ma[p.id]) out.push(p);
+  });
+  return out.slice(0, PCSH_ABSENCE_MAX_ITEMS);
+}
+
+function pcshAusEdGuardarBorrador() {
+  try {
+    if (_pcshAusEd.sucio) localStorage.setItem(PCSH_ABSENCE_DRAFT_LS, JSON.stringify({ base: _pcshAusEd.base, filas: _pcshAusEd.filas }));
+    else localStorage.removeItem(PCSH_ABSENCE_DRAFT_LS);
+  } catch (e) {}
+}
+
+function pcshAusEdRecuperarBorrador() {
+  try {
+    var d = JSON.parse(localStorage.getItem(PCSH_ABSENCE_DRAFT_LS) || 'null');
+    if (d && Array.isArray(d.base) && Array.isArray(d.filas)) {
+      _pcshAusEd.base = d.base;
+      _pcshAusEd.filas = d.filas;
+      _pcshAusEd.sucio = true;
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+function pcshAusGuardarLista(list) {
+  try {
+    localStorage.setItem(PCSH_ABSENCE_LS_KEY, JSON.stringify(list));
+  } catch (e) {
+    _pcshAusEd.error = true;
+    showMsg('No se pudo guardar las frases.', 'error');
+    return false;
+  }
+  _pcshAusEd.error = false;
+  if (typeof pcshPushMirrorSettingsToCloud === 'function') pcshPushMirrorSettingsToCloud(PCSH_ABSENCE_LS_KEY);
+  var ta = document.getElementById('tabAusencia');
+  if (ta && ta.style.display !== 'none') refreshAusenciaPanel();
+  return true;
+}
+
+/** Guarda las filas completas. Las incompletas quedan como borrador y conservan su versión anterior. */
+function pcshAusEdGuardar() {
+  clearTimeout(_pcshAusEd.timer);
+  _pcshAusEd.timer = null;
+  if (!_pcshAusEd.sucio) return true;
+  var mb = pcshAusEdMapa(_pcshAusEd.base);
+  var listas = [];
+  var pendientes = false;
+  _pcshAusEd.filas.forEach(function (f) {
+    var n = normalizeAbsenceAlertPhrasesArray([f])[0];
+    if (n) listas.push(n);
+    else {
+      if (mb[f.id]) listas.push(mb[f.id]);
+      if (mb[f.id] || String(f.label || '').trim()) pendientes = true;
+    }
+  });
+  var actual = loadAbsencePhrases();
+  var nueva = pcshAusEdFusionar(_pcshAusEd.base, listas, actual);
+  if (JSON.stringify(nueva) !== JSON.stringify(actual) && !pcshAusGuardarLista(nueva)) return false;
+  var mn = pcshAusEdMapa(nueva);
+  var filas = [];
+  _pcshAusEd.filas.forEach(function (f) {
+    if (!String(f.text || '').trim()) { filas.push(f); return; }
+    if (!mn[f.id]) return;
+    filas.push(pcshAusEdIgual(f, mn[f.id]) ? f : mn[f.id]);
+  });
+  var mf = pcshAusEdMapa(filas);
+  nueva.forEach(function (p) { if (!mf[p.id]) filas.push(p); });
+  _pcshAusEd.base = nueva;
+  _pcshAusEd.filas = filas;
+  _pcshAusEd.sucio = pendientes;
+  pcshAusEdGuardarBorrador();
+  pcshAusAdminUpdateSummary();
+  return true;
+}
+
+function pcshAusEdCambio(espera) {
+  _pcshAusEd.filas = pcshAusEdLeer();
+  _pcshAusEd.sucio = true;
+  pcshAusEdGuardarBorrador();
+  clearTimeout(_pcshAusEd.timer);
+  _pcshAusEd.timer = setTimeout(function () {
+    var antes = pcshAusEdFirma(_pcshAusEd.filas);
+    pcshAusEdGuardar();
+    if (pcshAusEdFirma(_pcshAusEd.filas) !== antes) pcshAusEdPintar();
+  }, espera);
+  pcshAusAdminUpdateSummary();
+}
+
+function pcshAusEdFirma(list) {
+  return JSON.stringify(list.map(function (p) { return [p.id, p.label, p.text]; }));
+}
+
+function pcshAusApplySeedPhrases() {
+  clearTimeout(_pcshAusEd.timer);
+  _pcshAusEd.timer = null;
+  if (!pcshAusGuardarLista(normalizeAbsenceAlertPhrasesArray(PCSH_DEFAULT_ABSENCE_PHRASES))) return;
+  _pcshAusEd.sucio = false;
+  pcshAusEdGuardarBorrador();
+  renderAbsenceAdminTable(true);
+  showMsg('Frases de ejemplo cargadas.', 'success');
+}
+
+function pcshAusEdFilaHtml(p, idx) {
+  return (
+    '<tr data-aus-id="' + pcshEscapeAttr(p.id) + '"><td class="pcsh-aus-col-num">' + (idx + 1) +
+    '</td><td><input type="text" class="pcsh-aus-label" value="' + pcshEscapeAttr(p.label || '') +
+    '" placeholder="Etiqueta corta" aria-label="Etiqueta" maxlength="80" /></td><td><textarea class="pcsh-aus-text" rows="2" maxlength="400" aria-label="Texto a pronunciar" placeholder="Texto que leerá la voz">' +
+    escapeHtml(p.text || '') +
+    '</textarea></td><td class="pcsh-aus-col-actions"><button type="button" class="btn btn-secondary btn-sm pcsh-aus-remove" title="Quitar" aria-label="Quitar frase"><i class="fa-solid fa-trash" aria-hidden="true"></i></button></td></tr>'
+  );
+}
+
+function pcshAusEdPintar() {
   var tbody = document.getElementById('pcsh-admin-aus-tbody');
   var empty = document.getElementById('pcsh-admin-aus-empty');
   var wrap = document.getElementById('pcsh-admin-aus-table-wrap');
   if (!tbody) return;
-  var phrases = loadAbsencePhrases();
-  if (!phrases.length) {
-    tbody.innerHTML = '';
-    if (empty) empty.style.display = '';
-    if (wrap) wrap.style.display = 'none';
-  } else {
-    if (empty) empty.style.display = 'none';
-    if (wrap) wrap.style.display = '';
-    tbody.innerHTML = phrases
-      .map(function (p, idx) {
-        return (
-          '<tr data-aus-id="' +
-          escapeHtml(p.id) +
-          '"><td class="pcsh-aus-col-num">' +
-          (idx + 1) +
-          '</td><td><input type="text" class="pcsh-aus-label" value="' +
-          escapeHtml(p.label || '') +
-          '" placeholder="Etiqueta corta" maxlength="80" /></td><td><textarea class="pcsh-aus-text" rows="2" placeholder="Texto que leerá la voz (Web Speech)">' +
-          escapeHtml(p.text || '') +
-          '</textarea></td><td class="pcsh-aus-col-actions"><button type="button" class="btn btn-secondary btn-sm pcsh-aus-remove" title="Quitar"><i class="fa-solid fa-trash" aria-hidden="true"></i></button></td></tr>'
-        );
-      })
-      .join('');
+  var filas = _pcshAusEd.filas;
+  if (empty) empty.style.display = filas.length ? 'none' : '';
+  if (wrap) wrap.style.display = filas.length ? '' : 'none';
+  if (pcshAusEdFirma(pcshAusEdLeer()) !== pcshAusEdFirma(filas)) {
+    var act = document.activeElement;
+    var foco = act && tbody.contains(act) && act.closest('tr') ? { id: act.closest('tr').getAttribute('data-aus-id'), cls: act.className, a: act.selectionStart, b: act.selectionEnd } : null;
+    tbody.innerHTML = filas.map(pcshAusEdFilaHtml).join('');
+    if (foco) {
+      Array.prototype.forEach.call(tbody.querySelectorAll('tr'), function (tr) {
+        if (tr.getAttribute('data-aus-id') !== foco.id) return;
+        var el = tr.querySelector(foco.cls === 'pcsh-aus-label' ? '.pcsh-aus-label' : '.pcsh-aus-text');
+        el.focus();
+        try { el.setSelectionRange(foco.a, foco.b); } catch (e) {}
+      });
+    }
   }
+  pcshAusRenumberRows();
   pcshAusAdminUpdateSummary();
+}
+
+function renderAbsenceAdminTable(forzar) {
+  if (!document.getElementById('pcsh-admin-aus-tbody')) return;
+  var actual = loadAbsencePhrases();
+  if (_pcshAusEd.sucio) {
+    pcshAusEdGuardar();
+  } else {
+    var vacias = forzar === true ? [] : _pcshAusEd.filas.filter(function (f) { return !String(f.text || '').trim() && !String(f.label || '').trim(); });
+    _pcshAusEd.base = actual;
+    _pcshAusEd.filas = actual.concat(vacias).slice(0, PCSH_ABSENCE_MAX_ITEMS);
+  }
+  pcshAusEdPintar();
 }
 
 function initPcshAbsenceAdmin() {
@@ -18229,33 +18446,23 @@ function initPcshAbsenceAdmin() {
   if (add) {
     add.onclick = function () {
       if (!tbody) return;
-      var n = tbody.querySelectorAll('tr').length;
-      if (n >= PCSH_ABSENCE_MAX_ITEMS) {
+      var filas = pcshAusEdLeer();
+      if (filas.length >= PCSH_ABSENCE_MAX_ITEMS) {
         showMsg('Límite de ' + PCSH_ABSENCE_MAX_ITEMS + ' frases. Elimine una fila para añadir otra.', 'error');
         return;
       }
-      var empty = document.getElementById('pcsh-admin-aus-empty');
-      var wrap = document.getElementById('pcsh-admin-aus-table-wrap');
-      if (empty) empty.style.display = 'none';
-      if (wrap) wrap.style.display = '';
-      var tr = document.createElement('tr');
-      tr.setAttribute('data-aus-id', 'aa_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7));
-      tr.innerHTML =
-        '<td class="pcsh-aus-col-num"></td><td><input type="text" class="pcsh-aus-label" placeholder="Etiqueta corta" maxlength="80" /></td>' +
-        '<td><textarea class="pcsh-aus-text" rows="2" placeholder="Texto que leerá la voz"></textarea></td>' +
-        '<td class="pcsh-aus-col-actions"><button type="button" class="btn btn-secondary btn-sm pcsh-aus-remove" title="Quitar"><i class="fa-solid fa-trash" aria-hidden="true"></i></button></td>';
-      tbody.appendChild(tr);
-      pcshAusRenumberRows();
-      pcshAusAdminUpdateSummary();
+      filas.push({ id: 'aa_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7), label: '', text: '' });
+      _pcshAusEd.filas = filas;
+      pcshAusEdPintar();
+      var inp = tbody.lastElementChild && tbody.lastElementChild.querySelector('.pcsh-aus-label');
+      if (inp) inp.focus();
     };
   }
-  function bindSeed(btn) {
-    if (!btn) return;
-    btn.onclick = function () {
+  if (seedInline) {
+    seedInline.onclick = function () {
       pcshAusApplySeedPhrases();
     };
   }
-  bindSeed(seedInline);
   if (restore) {
     restore.onclick = function () {
       showConfirmDialog(
@@ -18270,51 +18477,52 @@ function initPcshAbsenceAdmin() {
   }
   if (goAus) {
     goAus.onclick = function () {
+      pcshAusEdGuardar();
       if (typeof setChatOpen === 'function') setChatOpen(false);
       if (typeof showTab === 'function') showTab('tabAusencia');
     };
   }
   if (save) {
     save.onclick = function () {
-      var rows = document.querySelectorAll('#pcsh-admin-aus-tbody tr');
-      var raw = [];
-      rows.forEach(function (tr) {
-        var taEl = tr.querySelector('.pcsh-aus-text');
-        raw.push({
-          id: tr.getAttribute('data-aus-id') || '',
-          label: (tr.querySelector('.pcsh-aus-label') || {}).value || '',
-          text: taEl ? taEl.value : ''
-        });
-      });
-      var norm = normalizeAbsenceAlertPhrasesArray(raw);
-      try {
-        localStorage.setItem(PCSH_ABSENCE_LS_KEY, JSON.stringify(norm));
-      } catch (e) {
-        showMsg('No se pudo guardar las frases.', 'error');
+      _pcshAusEd.filas = pcshAusEdLeer();
+      _pcshAusEd.sucio = true;
+      if (!pcshAusEdGuardar()) return;
+      var incompleta = _pcshAusEd.filas.filter(function (f) { return !String(f.text || '').trim(); })[0];
+      if (incompleta) {
+        pcshAusEdPintar();
+        var n = _pcshAusEd.filas.indexOf(incompleta);
+        var ta = tbody.querySelectorAll('.pcsh-aus-text')[n];
+        if (ta) ta.focus();
+        showMsg('Falta el texto a pronunciar en la frase ' + (n + 1) + '. Escríbalo para guardarla o quite la fila.', 'error');
         return;
       }
+      if (localStorage.getItem(PCSH_ABSENCE_LS_KEY) != null && !pcshMirrorPendientes()[PCSH_ABSENCE_LS_KEY] && _pcshMirrorUltimoRemoto && _pcshMirrorUltimoRemoto[PCSH_ABSENCE_LS_KEY] == null) {
+        pcshPushMirrorSettingsToCloud(PCSH_ABSENCE_LS_KEY);
+      }
+      renderAbsenceAdminTable(true);
       showMsg('Frases guardadas.', 'success');
-      renderAbsenceAdminTable();
-      var ta = document.getElementById('tabAusencia');
-      if (ta && ta.style.display !== 'none') refreshAusenciaPanel();
-      if (typeof pcshPushMirrorSettingsToCloud === 'function') pcshPushMirrorSettingsToCloud();
     };
   }
   if (tbody) {
+    tbody.addEventListener('input', function () { pcshAusEdCambio(900); });
     tbody.addEventListener('click', function (e) {
       var btn = e.target.closest('.pcsh-aus-remove');
       if (!btn) return;
       var tr = btn.closest('tr');
-      if (tr) tr.remove();
-      pcshAusRenumberRows();
-      var left = tbody.querySelectorAll('tr').length;
-      if (!left) {
-        renderAbsenceAdminTable();
-      } else {
-        pcshAusAdminUpdateSummary();
-      }
+      if (!tr) return;
+      var quitar = function () {
+        tr.remove();
+        pcshAusEdCambio(0);
+        pcshAusEdGuardar();
+        pcshAusEdPintar();
+      };
+      var nombre = ((tr.querySelector('.pcsh-aus-label') || {}).value || (tr.querySelector('.pcsh-aus-text') || {}).value || '').trim();
+      if (!nombre) return quitar();
+      showConfirmDialog('¿Quitar la frase "' + nombre.slice(0, 80) + '"?', quitar, 'Quitar frase', 'Sí, quitar');
     });
   }
+  window.addEventListener('pagehide', function () { if (_pcshAusEd.timer) pcshAusEdGuardar(); });
+  pcshAusEdRecuperarBorrador();
   renderAbsenceAdminTable();
 }
 
@@ -18617,7 +18825,7 @@ function pcshSaveStaffBirthdays(list) {
   } catch (e) {
     showMsg('No se pudo guardar RRHH.', 'error');
   }
-  if (typeof pcshPushMirrorSettingsToCloud === 'function') pcshPushMirrorSettingsToCloud();
+  if (typeof pcshPushMirrorSettingsToCloud === 'function') pcshPushMirrorSettingsToCloud(PCSH_RRHH_LS);
 }
 
 function pcshClavePersonal(n) {
@@ -20299,6 +20507,7 @@ function pcshCargarModulosOcultos(data) {
   });
   pcshModulosOcultos = next;
   pcshAplicarModulosOcultos();
+  if (typeof window.pcshAsiPintarTurno === 'function') window.pcshAsiPintarTurno();
 }
 function pcshGuardarModulosOcultos(cambios, msgOk) {
   if (!esModoAdmin()) {
@@ -23643,8 +23852,8 @@ function pcshNotaTimestampSort(n) {
   return 0;
 }
 
-function pcshPersistTurnoToCloud() {
-  if (window.pcshDbBackend !== 'firestore' || typeof firebase === 'undefined' || pcshTurnoApplyingRemote) return;
+function pcshPersistTurnoToCloud(forzar) {
+  if (window.pcshDbBackend !== 'firestore' || typeof firebase === 'undefined' || (pcshTurnoApplyingRemote && forzar !== true)) return;
   try {
     db.collection('pcsh_turno').doc('state').set(
       {
@@ -23897,6 +24106,7 @@ function updateTurnoUiState() {
     }
   }
   if (typeof pcshApplyFestiveAmbienceToDom === 'function') pcshApplyFestiveAmbienceToDom();
+  if (typeof window.pcshAsiPintarTurno === 'function') window.pcshAsiPintarTurno();
   if (window._pcshNovRenderConserje !== undefined && window._pcshNovRenderConserje !== (conserjeActivo || '') && !window._pcshNovTurnoRenderT) {
     window._pcshNovTurnoRenderT = setTimeout(function () {
       window._pcshNovTurnoRenderT = null;
@@ -23940,9 +24150,11 @@ function renderConserjeSelect(list) {
   sel.innerHTML = html || '<option value="">— Agregue conserjes —</option>';
   if (selA) selA.innerHTML = html || '<option value="">—</option>';
   if (selAbrir) {
+    var prevAbrir = selAbrir.value;
     selAbrir.innerHTML = '<option value="">— Elija un conserje —</option>' + L.map(function (c) {
       return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>';
     }).join('');
+    if (prevAbrir && L.indexOf(prevAbrir) >= 0) selAbrir.value = prevAbrir;
   }
   if (conserjeActivo && L.indexOf(conserjeActivo) >= 0) {
     sel.value = conserjeActivo;
@@ -25735,7 +25947,7 @@ function pcshEjecutarAperturaTurno(nombre, turnoId) {
     localStorage.setItem('pcsh_conserje_activo', nombre);
     localStorage.setItem('pcsh_turno_id', turnoId);
   } catch (e) {}
-  pcshPersistTurnoToCloud();
+  pcshPersistTurnoToCloud(true);
   renderConserjeSelect(conserjes);
   showMsg('Turno abierto. El conserje activo es «' + nombre + '» hasta cerrar turno.', 'success');
 }
@@ -25749,12 +25961,55 @@ function pcshEjecutarCierreTurno() {
         localStorage.removeItem('pcsh_conserje_activo');
         localStorage.removeItem('pcsh_turno_id');
       } catch (e) {}
-      pcshPersistTurnoToCloud();
+      pcshPersistTurnoToCloud(true);
       var sa = document.getElementById('abrirTurnoConserje');
       if (sa) sa.value = '';
       renderConserjeSelect(conserjes);
       showMsg('Turno cerrado.', 'success');
     });
+  });
+}
+
+/** Comprueba la marca de asistencia antes de abrir o cerrar el turno. */
+function pcshTurnoExigirAsistencia(accion, nombre, turnoId, seguir) {
+  if (typeof window.pcshAsiExigirTurno === 'function') window.pcshAsiExigirTurno(accion, nombre, turnoId, seguir);
+  else seguir();
+}
+
+function pcshIniciarAperturaTurno(nombre) {
+  if (conserjeActivo) return;
+  if (conserjes.indexOf(nombre) < 0) {
+    showMsg('Ese conserje no está en el listado.', 'error');
+    return;
+  }
+  var turnoId = pcshChecklistNuevoTurnoId(nombre);
+  pcshTurnoExigirAsistencia('abrir', nombre, turnoId, function () {
+    if (conserjeActivo) { showMsg('Ya hay un turno abierto por «' + conserjeActivo + '».', 'warn'); return; }
+    pcshChecklistAbrirModal({
+      tipo: 'apertura',
+      conserje: nombre,
+      turnoId: turnoId,
+      onOk: function () { pcshEjecutarAperturaTurno(nombre, turnoId); }
+    });
+  });
+}
+
+function pcshIniciarCierreTurno() {
+  if (!conserjeActivo) return;
+  var nombre = conserjeActivo;
+  var turnoId = pcshTurnoIdActivo || pcshChecklistNuevoTurnoId(conserjeActivo);
+  pcshTurnoIdActivo = turnoId;
+  try { localStorage.setItem('pcsh_turno_id', turnoId); } catch (eT) {}
+  /* La salida se marca después del checklist, para que quede dentro de la jornada. */
+  pcshChecklistAbrirModal({
+    tipo: 'cierre',
+    conserje: nombre,
+    turnoId: turnoId,
+    onOk: function () {
+      pcshTurnoExigirAsistencia('cerrar', nombre, turnoId, function () {
+        if (conserjeActivo === nombre) pcshEjecutarCierreTurno();
+      });
+    }
   });
 }
 
@@ -25766,30 +26021,11 @@ document.getElementById('abrirTurnoBtn').onclick = function () {
     showMsg('Seleccione un conserje para abrir el turno.', 'error');
     return;
   }
-  if (conserjes.indexOf(nombre) < 0) {
-    showMsg('Ese conserje no está en el listado.', 'error');
-    return;
-  }
-  var turnoId = pcshChecklistNuevoTurnoId(nombre);
-  pcshChecklistAbrirModal({
-    tipo: 'apertura',
-    conserje: nombre,
-    turnoId: turnoId,
-    onOk: function () { pcshEjecutarAperturaTurno(nombre, turnoId); }
-  });
+  pcshIniciarAperturaTurno(nombre);
 };
 
 document.getElementById('cerrarTurnoBtn').onclick = function () {
-  if (!conserjeActivo) return;
-  var turnoId = pcshTurnoIdActivo || pcshChecklistNuevoTurnoId(conserjeActivo);
-  pcshTurnoIdActivo = turnoId;
-  try { localStorage.setItem('pcsh_turno_id', turnoId); } catch (eT) {}
-  pcshChecklistAbrirModal({
-    tipo: 'cierre',
-    conserje: conserjeActivo,
-    turnoId: turnoId,
-    onOk: function () { pcshEjecutarCierreTurno(); }
-  });
+  pcshIniciarCierreTurno();
 };
 
 var _pcshFiltroDebounce = null;
@@ -25945,11 +26181,14 @@ function pcshChatApplyPresenciaUiConserjeria() {
   if (btn) {
     btn.classList.toggle('has-presencia', !!u);
     var tipChat = u ? ('Chat interno · ' + u.nombre + ' · ' + line) : 'Chat interno';
+    var nuevosChat = pcshChatSinLeer ? pcshChatSinLeer + (pcshChatSinLeer === 1 ? ' mensaje nuevo' : ' mensajes nuevos') : '';
+    if (nuevosChat) tipChat += ' · ' + nuevosChat;
     btn.setAttribute('title', tipChat);
     btn.setAttribute('aria-label', tipChat);
   }
   var lab = document.getElementById('chatBtnLabel');
-  if (lab) lab.textContent = u ? 'Chat · ' + (u.escribiendo ? 'Escribiendo…' : (String(p.estadoLabel || '').trim() || 'En línea')) : 'Chat interno';
+  if (lab && pcshChatSinLeer) lab.textContent = 'Chat · ' + (pcshChatSinLeer === 1 ? 'Nuevo mensaje' : 'Nuevos mensajes');
+  else if (lab) lab.textContent = u ? 'Chat · ' + (u.escribiendo ? 'Escribiendo…' : (String(p.estadoLabel || '').trim() || 'En línea')) : 'Chat interno';
 }
 
 function pcshChatStartPresenciaListenerConserjeria() {
@@ -25983,56 +26222,95 @@ function pcshChatStartPresenciaListenerConserjeria() {
   );
 }
 
-function pcshChatLastReadStorageKey() {
-  var who = '';
-  if (typeof pcshChatAutorActual === 'function') who = pcshChatAutorActual();
-  who = String(who || 'anon').toLowerCase().replace(/[^a-z0-9@._-]+/g, '_');
-  return 'pcsh_wm_chat_last_read_ts:' + who;
-}
-
-function pcshChatLecturaDocId() {
-  return pcshChatLastReadStorageKey().replace(/[^a-z0-9]+/gi, '_').slice(0, 80);
-}
+/* Lectura del chat: una sola marca para el puesto de conserjería, compartida entre turnos y equipos. */
+var PCSH_CHAT_LECTURA_DOC = 'conserjeria_puesto';
+var PCSH_CHAT_LECTURA_LS = 'pcsh_wm_chat_leido_puesto';
+var pcshChatLeidoMem = 0;
+var pcshChatLeidoNube = 0;
+var pcshChatLeidoTimer = 0;
+var pcshChatMigrarLectura = false;
+var pcshChatSinLeer = 0;
 
 function pcshChatReadLastTs() {
-  var keys = [pcshChatLastReadStorageKey(), PCSH_CHAT_LAST_READ_KEY, 'pcsh_gestion_v1_chat_last_read_ts', 'pcsh_demo_v1_chat_last_read_ts'];
-  var best = 0;
-  var i;
-  for (i = 0; i < keys.length; i++) {
-    try {
-      var n = parseInt(localStorage.getItem(keys[i]) || '0', 10) || 0;
-      if (n > best) best = n;
-    } catch (eR) {}
-  }
-  return best;
+  try {
+    var n = parseInt(localStorage.getItem(PCSH_CHAT_LECTURA_LS) || '0', 10) || 0;
+    if (n > pcshChatLeidoMem) pcshChatLeidoMem = n;
+  } catch (e) {}
+  return pcshChatLeidoMem;
 }
 
-function pcshChatPersistLastReadNube(n) {
-  try {
-    if (typeof db === 'undefined' || !db) return;
-    db.collection('chat_lecturas').doc(pcshChatLecturaDocId()).set({ ts: n, at: Date.now() }, { merge: true }).catch(function () {});
-  } catch (eP) {}
+function pcshChatGuardarLeidoLocal(n) {
+  if (!(n > pcshChatReadLastTs())) return;
+  pcshChatLeidoMem = n;
+  try { localStorage.setItem(PCSH_CHAT_LECTURA_LS, String(n)); } catch (e) {}
+}
+
+function pcshChatPersistLastReadNube() {
+  clearTimeout(pcshChatLeidoTimer);
+  pcshChatLeidoTimer = setTimeout(function () {
+    try {
+      if (typeof db === 'undefined' || !db) return;
+      var v = pcshChatReadLastTs();
+      if (!(v > pcshChatLeidoNube)) return;
+      pcshChatLeidoNube = v;
+      db.collection('chat_lecturas').doc(PCSH_CHAT_LECTURA_DOC).set({ ts: v, at: Date.now() }, { merge: true }).catch(function () { pcshChatLeidoNube = 0; });
+    } catch (e) {}
+  }, 600);
+}
+
+function pcshChatWriteLastTs(ts) {
+  var n = Number(ts) || 0;
+  if (n <= 0) return;
+  pcshChatGuardarLeidoLocal(n);
+  if (pcshChatReadLastTs() > pcshChatLeidoNube) pcshChatPersistLastReadNube();
+}
+
+/** Claves antiguas por usuario que pertenecen a conserjería (las de Gestión usan un correo). */
+function pcshChatClaveAntiguaPropia(id) {
+  var pre = 'pcsh_wm_chat_last_read_ts_';
+  if (id.indexOf(pre) !== 0) return false;
+  var who = id.slice(pre.length);
+  if (!who || who === 'admin') return false;
+  return !/_(com|cl|net|org|es)$/.test(who);
 }
 
 function pcshChatHydrateLastReadNube(sdb) {
   var xdb = sdb || (typeof db !== 'undefined' ? db : null);
   if (!xdb) return Promise.resolve();
-  return xdb.collection('chat_lecturas').doc(pcshChatLecturaDocId()).get().then(function (doc) {
-    if (!doc || !doc.exists) return;
-    var ts = Number((doc.data() || {}).ts) || 0;
+  var col = xdb.collection('chat_lecturas');
+  var ref = col.doc(PCSH_CHAT_LECTURA_DOC);
+  function aplicar(doc) {
+    var ts = doc && doc.exists ? Number((doc.data() || {}).ts) || 0 : 0;
+    if (!(ts > 0)) return false;
+    pcshChatMigrarLectura = false;
+    if (ts > pcshChatLeidoNube) pcshChatLeidoNube = ts;
     if (ts > pcshChatReadLastTs()) {
-      try { localStorage.setItem(pcshChatLastReadStorageKey(), String(ts)); } catch (eS) {}
+      pcshChatGuardarLeidoLocal(ts);
+      if (chatLastSnapshotDocs.length) pcshChatRefrescarNoLeidos();
     }
+    return true;
+  }
+  var carga = ref.get().then(function (doc) {
+    if (aplicar(doc)) return;
+    if (pcshChatReadLastTs() > 0) return;
+    pcshChatMigrarLectura = true;
+    try {
+      pcshChatGuardarLeidoLocal(parseInt(localStorage.getItem(PCSH_CHAT_LAST_READ_KEY) || '0', 10) || 0);
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i) || '';
+        if (k.indexOf('pcsh_wm_chat_last_read_ts:') === 0 && pcshChatClaveAntiguaPropia(k.replace(/[^a-z0-9]+/gi, '_'))) {
+          pcshChatGuardarLeidoLocal(parseInt(localStorage.getItem(k) || '0', 10) || 0);
+        }
+      }
+    } catch (eL) {}
+    return col.get().then(function (snap) {
+      snap.forEach(function (d) {
+        if (pcshChatClaveAntiguaPropia(String(d.id || ''))) pcshChatGuardarLeidoLocal(Number((d.data() || {}).ts) || 0);
+      });
+    }).catch(function () {});
   }).catch(function () {});
-}
-
-function pcshChatWriteLastTs(ts) {
-  var n = Number(ts) || 0;
-  var prev = pcshChatReadLastTs();
-  if (n < prev) n = prev;
-  try { localStorage.setItem(pcshChatLastReadStorageKey(), String(n)); } catch (e) {}
-  try { localStorage.setItem(PCSH_CHAT_LAST_READ_KEY, String(n)); } catch (e2) {}
-  pcshChatPersistLastReadNube(n);
+  try { ref.onSnapshot(aplicar, function () {}); } catch (e) {}
+  return Promise.race([carga, new Promise(function (r) { setTimeout(r, 5000); })]);
 }
 
 function pcshChatFormatDayLabel(ts) {
@@ -26080,32 +26358,102 @@ function pcshChatMsgTimestamp(m) {
   return 0;
 }
 
-function pcshChatContarNoLeidos(rows) {
-  if (typeof chatVisible !== 'undefined' && chatVisible) return 0;
-  var lastRead = pcshChatReadLastTs();
-  var me = typeof pcshChatAutorActual === 'function' ? pcshChatAutorActual() : '';
-  var unread = 0;
+/** Mensaje escrito desde el puesto de conserjería, por cualquier conserje. */
+function pcshChatEsDelPuesto(m) {
+  if (!m) return false;
+  var o = String(m.origen || '');
+  if (o === 'conserjeria-wm') return true;
+  if (o.indexOf('gestion') === 0 || m.usuarioId) return false;
+  var a = String(m.autor || '').trim();
+  return !!a && a !== 'Admin';
+}
+
+/** ¿Alguien del puesto reaccionó o marcó «Enterado»? */
+function pcshChatVistoPorPuesto(m) {
+  if (!m) return false;
+  var quienes = (Array.isArray(m.enterados) ? m.enterados : []).concat((Array.isArray(m.reacciones) ? m.reacciones : []).map(function (r) { return r && r.por; }));
+  if (!quienes.length) return false;
+  var staff = { Invitado: 1 };
+  try { (conserjes || []).forEach(function (c) { staff[String(c).trim()] = 1; }); } catch (e) {}
+  if (conserjeActivo) staff[String(conserjeActivo).trim()] = 1;
+  return quienes.some(function (q) { return staff[String(q || '').trim()] === 1; });
+}
+
+/** Último instante leído: la marca guardada o la última interacción del puesto. */
+function pcshChatLeidoEfectivo(rows) {
+  var best = pcshChatReadLastTs();
   (rows || []).forEach(function (r) {
     var d = r && (r.d || r);
-    if (!d) return;
-    var tsm = pcshChatMsgTimestamp(d);
-    if (!tsm || tsm <= lastRead) return;
-    var author = d.autor || '';
-    if (!author || author === me) return;
-    unread += 1;
+    var t = pcshChatMsgTimestamp(d);
+    if (t > best && (pcshChatEsDelPuesto(d) || pcshChatVistoPorPuesto(d))) best = t;
   });
+  return best;
+}
+
+function pcshChatEsNoLeido(d, lastRead) {
+  if (!d || !d.autor) return false;
+  var t = pcshChatMsgTimestamp(d);
+  if (!t || t <= lastRead) return false;
+  if (pcshChatEsDelPuesto(d)) return false;
+  return d.autor !== pcshChatAutorActual();
+}
+
+function pcshChatContarNoLeidos(rows) {
+  var lastRead = pcshChatLeidoEfectivo(rows);
+  var unread = 0;
+  (rows || []).forEach(function (r) { if (pcshChatEsNoLeido(r && (r.d || r), lastRead)) unread += 1; });
   return unread;
 }
 
-function pcshChatSembrarLeidosSiVacio(rows) {
-  if (pcshChatReadLastTs()) return;
+function pcshChatMaxTs(rows) {
   var maxTs = 0;
   (rows || []).forEach(function (r) {
     var t = pcshChatMsgTimestamp(r && (r.d || r));
     if (t > maxTs) maxTs = t;
   });
-  pcshChatWriteLastTs(maxTs || Date.now());
+  return maxTs;
 }
+
+function pcshChatSembrarLeidosSiVacio(rows) {
+  var maxTs = pcshChatMaxTs(rows);
+  if (!maxTs) return;
+  if (!pcshChatReadLastTs()) {
+    pcshChatMigrarLectura = false;
+    pcshChatWriteLastTs(maxTs);
+    return;
+  }
+  if (pcshChatMigrarLectura) {
+    pcshChatMigrarLectura = false;
+    /* Limpieza única de pendientes arrastrados por el registro antiguo. */
+    var corte = Date.now() - 24 * 3600000;
+    var base = pcshChatLeidoEfectivo(rows);
+    (rows || []).forEach(function (r) {
+      var t = pcshChatMsgTimestamp(r && (r.d || r));
+      if (t < corte && t > base) base = t;
+    });
+    pcshChatWriteLastTs(base);
+  }
+}
+
+/** La conversación está realmente a la vista del usuario. */
+function pcshChatConversacionVisible() {
+  if (typeof chatVisible === 'undefined' || !chatVisible || document.hidden) return false;
+  var dock = document.getElementById('chatDock');
+  return !(dock && (dock.classList.contains('cx-nov-on') || dock.classList.contains('cx-art-on')));
+}
+
+function pcshChatRefrescarNoLeidos() {
+  var rows = chatLastSnapshotDocs || [];
+  if (pcshChatConversacionVisible()) {
+    var maxTs = pcshChatMaxTs(rows);
+    if (maxTs > pcshChatReadLastTs()) pcshChatWriteLastTs(maxTs);
+  }
+  pcshChatUpdateFabBadge(pcshChatContarNoLeidos(rows));
+}
+
+document.addEventListener('visibilitychange', function () {
+  if (!document.hidden) pcshChatRefrescarNoLeidos();
+});
 
 /** Solo URLs https para mostrar stickers ya enviados (evita javascript: y datos maliciosos). */
 function pcshChatSanitizeStickerUrl(u) {
@@ -26115,6 +26463,45 @@ function pcshChatSanitizeStickerUrl(u) {
   } catch (e) {
     return '';
   }
+}
+
+var pcshChatAvisoTimer = 0;
+function pcshChatOcultarAviso() {
+  clearTimeout(pcshChatAvisoTimer);
+  var el = document.getElementById('pcshChatAviso');
+  if (el) el.classList.remove('is-on');
+}
+
+/** Aviso breve junto al botón de chat cuando llega un mensaje con el panel cerrado. */
+function pcshChatMostrarAviso(m) {
+  if (typeof pcshModuloOculto === 'function' && pcshModuloOculto('chat')) return;
+  var el = document.getElementById('pcshChatAviso');
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'pcshChatAviso';
+    el.setAttribute('role', 'status');
+    el.innerHTML = '<button type="button" class="pca-abrir"><i class="fa-solid fa-comments" aria-hidden="true"></i><span><strong></strong><span class="pca-txt"></span></span></button><button type="button" class="pca-x" aria-label="Cerrar aviso" title="Cerrar aviso"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>';
+    el.querySelector('.pca-abrir').onclick = function () { setChatOpen(true); };
+    el.querySelector('.pca-x').onclick = pcshChatOcultarAviso;
+    document.body.appendChild(el);
+  }
+  el.querySelector('strong').textContent = 'Nuevo mensaje de ' + (m.displayName || (m.autor === 'Admin' ? 'Administración' : m.autor) || 'Administración');
+  var txt = String(m.texto || m.stickerAlt || '').replace(/\s+/g, ' ').trim() || 'Te envió un mensaje';
+  el.querySelector('.pca-txt').textContent = txt.length > 110 ? txt.slice(0, 110) + '…' : txt;
+  var b = document.getElementById('chatBtn');
+  var r = b ? b.getBoundingClientRect() : null;
+  var aside = b && b.closest('aside') ? b.closest('aside').getBoundingClientRect() : r;
+  if (r && r.width && window.innerWidth > 760 && aside.right < window.innerWidth / 2) {
+    el.style.left = Math.round(aside.right + 12) + 'px';
+    el.style.right = 'auto';
+    el.style.top = Math.round(Math.max(12, Math.min(window.innerHeight - 120, r.top - 10))) + 'px';
+    el.style.bottom = 'auto';
+  } else {
+    el.style.left = '12px'; el.style.right = '12px'; el.style.top = 'auto'; el.style.bottom = '16px';
+  }
+  el.classList.add('is-on');
+  clearTimeout(pcshChatAvisoTimer);
+  pcshChatAvisoTimer = setTimeout(pcshChatOcultarAviso, 10000);
 }
 
 function pcshChatUpdateFabBadge(unread) {
@@ -26127,6 +26514,13 @@ function pcshChatUpdateFabBadge(unread) {
   }
   applyBadge(document.getElementById('chatFabBadge'));
   applyBadge(document.getElementById('chatSidebarBadge'));
+  var btn = document.getElementById('chatBtn');
+  if (btn) btn.classList.toggle('chat-nuevo', n > 0);
+  if (!n || chatVisible) pcshChatOcultarAviso();
+  if (n !== pcshChatSinLeer) {
+    pcshChatSinLeer = n;
+    pcshChatApplyPresenciaUiConserjeria();
+  }
 }
 
 function pcshChatPrefersReducedMotion() {
@@ -26813,7 +27207,7 @@ function pcshChatRenderMessages(snap) {
     box.appendChild(msgRow);
   });
 
-  pcshChatUpdateFabBadge(pcshChatContarNoLeidos(all));
+  pcshChatRefrescarNoLeidos();
 
   ChatFlujo.despuesDePintar(box, all, items, cxAntes);
 }
@@ -26881,13 +27275,7 @@ function setChatOpen(open, opts) {
         }
       }
     } catch (e) {}
-    var maxTs = 0;
-    chatLastSnapshotDocs.forEach(function (r) {
-      var t = pcshChatMsgTimestamp(r.d);
-      if (t > maxTs) maxTs = t;
-    });
-    pcshChatWriteLastTs(maxTs || Date.now());
-    pcshChatUpdateFabBadge(0);
+    pcshChatRefrescarNoLeidos();
     requestAnimationFrame(function () {
       requestAnimationFrame(function () {
         if (typeof pcshChatAnchorStackToSidebarBtn === 'function') pcshChatAnchorStackToSidebarBtn();
@@ -26930,18 +27318,23 @@ function initChat() {
         pcshChatRenderMessages(snap);
         return;
       }
-      var huboAjeno = false;
-      nuevos.forEach(function (doc) {
-        var d = doc.data() || {};
-        var autor = d.autor || '';
-        if (!autor || autor === pcshChatAutorActual()) return;
-        huboAjeno = true;
+      var nuevoMsg = null;
+      if (nuevos.length) {
+        var filas = [];
+        snap.forEach(function (doc) { filas.push({ id: doc.id, d: doc.data() }); });
+        var leidoPrev = pcshChatLeidoEfectivo(filas);
+        nuevos.forEach(function (doc) {
+          var d = doc.data() || {};
+          if (pcshChatEsNoLeido(d, leidoPrev)) nuevoMsg = d;
+        });
+      }
+      if (nuevoMsg && chatVisible && ChatFlujo) ChatFlujo.vista('chat');
+      pcshChatRenderMessages(snap);
+      if (nuevoMsg) {
         pcshChatPlayIncomingSound();
         pcshChatVibrateIncoming();
-      });
-      pcshChatRenderMessages(snap);
-      if (huboAjeno && typeof setChatOpen === 'function') {
-        setChatOpen(true, { incoming: true });
+        if (chatVisible) setChatOpen(true, { incoming: true });
+        else pcshChatMostrarAviso(nuevoMsg);
       }
     }, function (err) {
       console.warn('[pcsh] chat listener', err);
@@ -27462,6 +27855,7 @@ document.getElementById('chatForm').onsubmit = function (e) {
   }
   var payload = {
     autor: pcshChatAutorActual(),
+    origen: 'conserjeria-wm',
     texto: textoOut,
     fecha: fechaActual(),
     hora: horaActual(),
@@ -28193,7 +28587,7 @@ var ChatFlujo = (function (app) {
     rapidas(false);
   }
   function alAbrir() {
-    sm.leido = pcshChatReadLastTs() || 0;
+    sm.leido = pcshChatLeidoEfectivo(mensajes()) || 0;
     cerrarVisor();
     if (adj.menu) menuAdj(false);
     if ($('cxGuia')) guia(false);
@@ -28572,7 +28966,7 @@ var ChatFlujo = (function (app) {
     }
     var l = mensajes();
     var obj = chatReplyTarget ? msgPorId(chatReplyTarget.id) : l[l.length - 1];
-    if (!obj || esMio(obj.d) || obj.d.tipo === 'sticker') return null;
+    if (!obj || esMio(obj.d) || (!chatReplyTarget && pcshChatEsDelPuesto(obj.d)) || obj.d.tipo === 'sticker') return null;
     if (!chatReplyTarget && Date.now() - pcshChatMsgTimestamp(obj.d) > 12 * 3600000) return null;
     respuestasPara(obj.d).forEach(function (o) { out.push({ t: o, fn: function () { responderCon(obj.id, o); } }); });
     return out.length ? { clave: 'r' + obj.id, titulo: '', items: out } : null;
@@ -29171,13 +29565,13 @@ var ChatFlujo = (function (app) {
     var desde = Date.now() - 48 * 3600000;
     l.forEach(function (r, i) {
       var m = r.d, ts = pcshChatMsgTimestamp(m);
-      if (ts < desde || esMio(m) || m.tipo === 'sticker') return;
+      if (ts < desde || esMio(m) || pcshChatEsDelPuesto(m) || pcshChatVistoPorPuesto(m) || m.tipo === 'sticker') return;
       var t = String(m.texto || '');
       if (!/[?¿]/.test(t) && !intencion(t)) return;
       if (enterados(m).indexOf(yo()) >= 0) return;
       for (var j = i + 1; j < l.length; j++) {
         var n = l[j].d;
-        if ((n.replyTo && n.replyTo.id === r.id) || (esMio(n) && pcshChatMsgTimestamp(n) - ts < 2 * 3600000)) return;
+        if ((n.replyTo && n.replyTo.id === r.id) || ((esMio(n) || pcshChatEsDelPuesto(n)) && pcshChatMsgTimestamp(n) - ts < 2 * 3600000)) return;
       }
       out.push(r);
     });
@@ -29247,7 +29641,7 @@ var ChatFlujo = (function (app) {
   function rResumen() {
     var l = mensajes();
     var r = R('Resumen del chat');
-    var desde = sm.leido && l.filter(function (x) { return pcshChatMsgTimestamp(x.d) > sm.leido && !esMio(x.d); }).length >= 3 ? sm.leido : 0;
+    var desde = sm.leido && l.filter(function (x) { return pcshChatEsNoLeido(x.d, sm.leido); }).length >= 3 ? sm.leido : 0;
     var tramo = l.filter(function (x) { return pcshChatMsgTimestamp(x.d) > (desde || Date.now() - 24 * 3600000); });
     var etiqueta = desde ? 'desde tu última visita' : 'en las últimas 24 horas';
     if (!tramo.length) { tramo = l.slice(-10); etiqueta = 'en los últimos mensajes'; }
@@ -29778,7 +30172,7 @@ var ChatFlujo = (function (app) {
     if (!sm.leido || st.vista !== 'chat' || chatSearchQuery) return;
     var l = mensajes();
     for (var i = 0; i < l.length; i++) {
-      if (pcshChatMsgTimestamp(l[i].d) > sm.leido && !esMio(l[i].d)) {
+      if (pcshChatEsNoLeido(l[i].d, sm.leido)) {
         var row = filaDe(l[i].id);
         if (row) row.insertAdjacentHTML('beforebegin', '<div class="cx-nuevos"><span>Mensajes nuevos</span></div>');
         return;
@@ -30061,7 +30455,7 @@ var ChatFlujo = (function (app) {
     var t = inp.value.trim();
     var cit = pcshChatCitaNovedadPayloadFromTarget();
     var cola = adj.cola.slice();
-    var payload = Object.assign({ autor: pcshChatAutorActual() }, app.identidad ? app.identidad() : {}, { texto: t, fecha: fechaActual(), hora: horaActual(), timestamp: Date.now() });
+    var payload = Object.assign({ autor: pcshChatAutorActual(), origen: 'conserjeria-wm' }, app.identidad ? app.identidad() : {}, { texto: t, fecha: fechaActual(), hora: horaActual(), timestamp: Date.now() });
     if (chatReplyTarget) payload.replyTo = { id: chatReplyTarget.id, autor: chatReplyTarget.autor, texto: (chatReplyTarget.texto || '').slice(0, 200) };
     if (cit) payload.citaNovedad = cit;
     completarEnvio(payload);
@@ -32918,7 +33312,7 @@ function pcshAlarmasSave(list) {
   try {
     localStorage.setItem(PCSH_ALARMAS_LS_KEY, JSON.stringify(list.slice(0, 40)));
   } catch (e) {}
-  if (typeof pcshPushMirrorSettingsToCloud === 'function') pcshPushMirrorSettingsToCloud();
+  if (typeof pcshPushMirrorSettingsToCloud === 'function') pcshPushMirrorSettingsToCloud(PCSH_ALARMAS_LS_KEY);
   pcshAlarmasPintarAdmin();
   if (typeof pcshRenderDashboard === 'function') pcshRenderDashboard();
   pcshAlarmasRevisar();
@@ -35693,7 +36087,7 @@ window.applyUniversalImport = applyUniversalImport;
     try {
       localStorage.setItem(PCSH_FERIADO_TEST_YMD_LS, JSON.stringify(obj));
     } catch (e) {}
-    if (typeof window.pcshPushMirrorSettingsToCloud === 'function') window.pcshPushMirrorSettingsToCloud();
+    if (typeof window.pcshPushMirrorSettingsToCloud === 'function') window.pcshPushMirrorSettingsToCloud(PCSH_FERIADO_TEST_YMD_LS);
   }
 
   /** Aplica sustituciones de fecha de prueba sobre la lista ya fusionada de un año. */
@@ -35867,12 +36261,15 @@ window.applyUniversalImport = applyUniversalImport;
     try {
       localStorage.setItem(PCSH_FESTIVE_LS, JSON.stringify(obj));
     } catch (e) {}
-    if (typeof window.pcshPushMirrorSettingsToCloud === 'function') window.pcshPushMirrorSettingsToCloud();
+    if (typeof window.pcshPushMirrorSettingsToCloud === 'function') window.pcshPushMirrorSettingsToCloud(PCSH_FESTIVE_LS);
   }
 
   function pcshMigrateFestiveOnce() {
     if (localStorage.getItem(PCSH_FESTIVE_LS) !== null) return;
-    pcshSaveFestiveRaw({ globalEnabled: false, rules: [] });
+    /* Valor inicial solo local: subirlo desde un navegador nuevo pisaría la configuración de la nube. */
+    try {
+      localStorage.setItem(PCSH_FESTIVE_LS, JSON.stringify({ globalEnabled: false, rules: [] }));
+    } catch (e) {}
   }
 
   function pcshGetFestiveAmbienceNormalized() {
@@ -47071,7 +47468,8 @@ pcshInitModulosOcultos();
     hoy: [], mesHoy: '', unsubHoy: null,
     hist: [], mesHist: '', unsubHist: null,
     tipo: 'entrada', stream: null, foto: null, abriendoCam: false,
-    guardando: false, reloj: null, carga: null
+    guardando: false, reloj: null, carga: null,
+    exigirTurno: true, perListo: false, perError: false, cargaBase: null, flujo: null
   };
 
   function $(id) { return document.getElementById(id); }
@@ -47168,23 +47566,39 @@ pcshInitModulosOcultos();
     $('cg-asi-hist').innerHTML = '<p class="page-desc" style="margin:0">Cargando marcas…</p>';
     st.unsubHist = escucharMes(mes, function (l) { st.hist = l; renderHist(); }).unsub;
   }
-  function iniciar() {
-    if (st.iniciado) return st.carga;
-    st.iniciado = true;
+  /* Personal y configuración se escuchan desde el arranque para validar el turno. */
+  function iniciarBase() {
+    if (st.cargaBase) return st.cargaBase;
     var per = new Promise(function (ok) {
       db.collection(COL_PER).onSnapshot(function (snap) {
         st.datos = leerLista(snap);
-        renderPersonal();
+        st.perListo = true;
+        st.perError = false;
+        if (st.iniciado) renderPersonal(); else armarPersonal();
+        pintarTurno();
+        revisarFlujo();
         ok();
-      }, function (e) { console.warn('[asistencia] personal', e); aviso('No se pudo leer la lista de personal.'); ok(); });
+      }, function (e) { console.warn('[asistencia] personal', e); st.perError = true; aviso('No se pudo leer la lista de personal.'); pintarTurno(); ok(); });
     });
-    db.collection(COL_CFG).doc('config').onSnapshot(function (snap) {
-      var d = snap.exists ? snap.data() || {} : {};
-      st.correoAdmin = d.correoAdmin || ADMIN_BASE;
-      var inp = $('cg-asi-c-admin');
-      if (document.activeElement !== inp) inp.value = st.correoAdmin;
-    }, function (e) { console.warn('[asistencia] config', e); });
-    st.carga = Promise.all([per, escucharHoy()]);
+    var cfg = new Promise(function (ok) {
+      db.collection(COL_CFG).doc('config').onSnapshot(function (snap) {
+        var d = snap.exists ? snap.data() || {} : {};
+        st.correoAdmin = d.correoAdmin || ADMIN_BASE;
+        st.exigirTurno = d.exigirTurno !== false;
+        var inp = $('cg-asi-c-admin');
+        if (document.activeElement !== inp) inp.value = st.correoAdmin;
+        $('cg-asi-c-turno').checked = st.exigirTurno;
+        pintarTurno();
+        ok();
+      }, function (e) { console.warn('[asistencia] config', e); ok(); });
+    });
+    st.cargaBase = Promise.all([per, cfg]);
+    return st.cargaBase;
+  }
+  function iniciar() {
+    if (st.iniciado) return st.carga;
+    st.iniciado = true;
+    st.carga = Promise.all([iniciarBase(), escucharHoy()]);
     return st.carga;
   }
 
@@ -47496,6 +47910,7 @@ pcshInitModulosOcultos();
       fijarTipo('entrada');
       pintarEstadoEmp();
       ArturoCarga.enFondo(enviarCorreos)(reg, foto.data);
+      try { trasMarcar(emp, tipo, ms, refReg.id); } catch (eT) { console.warn('[asistencia] turno', eT); }
     }).catch(function (e) {
       fallo(e, 'No se registró la asistencia');
     }).then(function () {
@@ -47941,6 +48356,7 @@ pcshInitModulosOcultos();
   };
   window.pcshAsiRefrescarPersonal = function () {
     if (st.iniciado) renderPersonal();
+    pintarTurno();
   };
   window.pcshAsiDatosPersonal = function () { return st.datos.slice(); };
   window.pcshAsiGuardarPersona = function (p) {
@@ -47967,11 +48383,244 @@ pcshInitModulosOcultos();
     prepararUi();
     if (!fsOk()) { $('cg-asi-personal').innerHTML = '<p class="page-desc" style="margin:0">El control de asistencia necesita la base de datos en la nube (Firestore).</p>'; $('cg-asi-p-guardar').hidden = true; return; }
     $('cg-asi-c-admin').value = st.correoAdmin;
+    $('cg-asi-c-turno').checked = st.exigirTurno;
     iniciar();
     renderPersonal();
   };
+  /* ---------- Vínculo con el control de turno ---------- */
+  function turnoExige() {
+    return !!fsOk() && st.exigirTurno && !(typeof pcshModuloOculto === 'function' && pcshModuloOculto('tabAsistencia'));
+  }
+  function tokens(n) { return clave(n).split('-').filter(Boolean); }
+  /* Busca a la persona del conserje; acepta un nombre abreviado si coincide con una sola ficha de RRHH. */
+  function personaDe(nombre) {
+    var k = clave(nombre);
+    var p = st.personal.filter(function (x) { return clave(x.nombre) === k; })[0] || null;
+    if (p && (p.ultimaMarcaMs || p.origen.indexOf('RRHH') >= 0 || !p.activo)) return p;
+    var t = tokens(nombre);
+    if (!t.length) return p;
+    var cand = st.personal.filter(function (x) {
+      if (x === p || x.origen.indexOf('Conserjería') >= 0 || !x.activo) return false;
+      var o = tokens(x.nombre);
+      var corto = t.length <= o.length ? t : o, largo = t.length <= o.length ? o : t;
+      return corto[0] === largo[0] && corto.every(function (w) { return largo.indexOf(w) >= 0; });
+    });
+    if (cand.length !== 1) return p;
+    var otros = st.personal.filter(function (x) {
+      return x !== p && x.origen.indexOf('Conserjería') >= 0 && x.origen.indexOf('RRHH') < 0 && tokens(x.nombre)[0] === tokens(cand[0].nombre)[0];
+    });
+    return otros.length ? p : cand[0];
+  }
+  function conserjeDe(emp) {
+    var l = (typeof conserjes !== 'undefined' && conserjes) || [];
+    for (var i = 0; i < l.length; i++) { var p = personaDe(l[i]); if (p && p.id === emp.id) return l[i]; }
+    return '';
+  }
+  function inicioTurno(turnoId) {
+    var m = /^t_(\d{12,})/.exec(String(turnoId || ''));
+    return m ? Number(m[1]) : 0;
+  }
+  function horaMarca(p) {
+    var u = partes(Number(p.ultimaMarcaMs) || 0);
+    return u.fecha === partes(Date.now()).fecha ? u.hora : u.hora + ' del ' + u.vis;
+  }
+  /* 'ok' | 'libre' | 'entrada' | 'salida' | 'sin-entrada' */
+  function evaluar(accion, p, turnoId) {
+    if (!p || !p.activo) return 'libre';
+    if (accion === 'abrir') return enTurno(p) ? 'ok' : 'entrada';
+    if (enTurno(p)) return 'salida';
+    var ini = inicioTurno(turnoId), ult = Number(p.ultimaMarcaMs) || 0;
+    if (p.ultimaMarca === 'salida' && (ini ? ult >= ini - 5 * 60000 : Date.now() - ult < MAX_TURNO_MS)) return 'ok';
+    return 'sin-entrada';
+  }
+
+  var autoSel = '';
+  function pintarTurno() {
+    var el = $('pcshTurnoAsiEstado'), nota = $('pcshTurnoAsiNota'), sel = $('abrirTurnoConserje');
+    if (!el || !sel) return;
+    var exige = turnoExige() && st.perListo && !st.perError;
+    if (nota) nota.hidden = !exige;
+    if (!exige) { el.hidden = true; return; }
+    armarPersonal();
+    var activo = conserjeActivo || '';
+    if (!activo && (!sel.value || sel.value === autoSel)) {
+      var presentes = (conserjes || []).filter(function (n) { var x = personaDe(n); return x && x.activo && enTurno(x); });
+      autoSel = presentes.length === 1 ? presentes[0] : '';
+      sel.value = autoSel;
+    }
+    var nombre = activo || sel.value;
+    var p = nombre ? personaDe(nombre) : null;
+    var r = p ? evaluar(activo ? 'cerrar' : 'abrir', p, pcshTurnoIdActivo) : 'libre';
+    if (r === 'libre') { el.hidden = true; return; }
+    var txt, ok = true;
+    if (r === 'ok') txt = activo ? 'Salida registrada a las ' + horaMarca(p) + '. Puede cerrar el turno.' : 'Entrada registrada a las ' + horaMarca(p) + '. Puede abrir el turno.';
+    else if (r === 'entrada') { ok = false; txt = 'Falta marcar la entrada en Control de Asistencia. Se le pedirá al abrir el turno.'; }
+    else if (r === 'salida') txt = 'Entrada registrada a las ' + horaMarca(p) + '. Al cerrar el turno se le pedirá marcar la salida.';
+    else { ok = false; txt = 'Este turno no tiene una entrada vigente en Control de Asistencia.'; }
+    el.classList.toggle('is-warn', !ok);
+    el.innerHTML = '<i class="fa-solid ' + (ok ? 'fa-user-check' : 'fa-triangle-exclamation') + '" aria-hidden="true"></i><span>' + esc(txt) + '</span>';
+    el.hidden = false;
+  }
+  window.pcshAsiPintarTurno = pintarTurno;
+  $('abrirTurnoConserje').addEventListener('change', function () { autoSel = ''; pintarTurno(); });
+
+  function cerrarDialogo() { var m = $('pcshTurnoAsiModal'); if (m) m.remove(); }
+  function dialogo(titulo, texto, botones) {
+    cerrarDialogo();
+    var m = document.createElement('div');
+    m.id = 'pcshTurnoAsiModal';
+    m.className = 'modal';
+    m.style.display = 'flex';
+    m.setAttribute('role', 'dialog');
+    m.setAttribute('aria-modal', 'true');
+    m.innerHTML = '<div class="modal-content"><h3><i class="fa-solid fa-user-check" aria-hidden="true" style="margin-right:0.4rem"></i>' + esc(titulo) + '</h3><p>' + esc(texto).replace(/\n/g, '<br>') + '</p><div class="modal-buttons">' +
+      botones.map(function (b, i) { return '<button type="button" class="btn ' + (b.c || 'btn-secondary') + '" data-i="' + i + '">' + esc(b.t) + '</button>'; }).join('') + '</div></div>';
+    m.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-i]');
+      if (!b) { if (e.target === m) cerrarDialogo(); return; }
+      cerrarDialogo();
+      var fn = botones[Number(b.getAttribute('data-i'))].fn;
+      if (fn) fn();
+    });
+    m.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); cerrarDialogo(); } });
+    document.body.appendChild(m);
+    m.querySelector('button').focus();
+  }
+
+  function soltarFlujo() {
+    st.flujo = null;
+    var sel = $('cg-asi-emp');
+    if (sel) sel.disabled = false;
+    var b = $('cg-asi-turno');
+    if (b) { b.hidden = true; b.innerHTML = ''; }
+  }
+  function terminarFlujo() {
+    var fl = st.flujo;
+    if (!fl) return;
+    soltarFlujo();
+    showTab('tabNovedades');
+    setTimeout(fl.seguir, 250);
+  }
+  /* Si la marca se hizo desde otro equipo mientras esperaba, continúa solo. */
+  function revisarFlujo() {
+    var fl = st.flujo;
+    if (!fl || st.guardando) return;
+    var p = personaDe(fl.nombre);
+    if (evaluar(fl.accion, p, fl.turnoId) === 'ok') {
+      $('cg-asi-emp').value = '';
+      limpiarFoto();
+      pintarEstadoEmp();
+      terminarFlujo();
+    }
+  }
+  function irAMarcar(fl) {
+    showTab('tabAsistencia');
+    Promise.resolve(iniciar()).then(function () {
+      if (pcshModulosTabActual !== 'tabAsistencia') return;
+      mostrarSub('marcar');
+      renderPersonal();
+      var p = personaDe(fl.nombre);
+      st.flujo = fl;
+      if (evaluar(fl.accion, p, fl.turnoId) === 'ok') { terminarFlujo(); return; }
+      var abrir = fl.accion === 'abrir';
+      var b = $('cg-asi-turno');
+      b.innerHTML = '<p><strong>' + esc(fl.nombre) + '</strong>: ' + (abrir
+        ? 'marque su <strong>entrada</strong> para abrir el turno. Después continuará automáticamente con el checklist de apertura.'
+        : 'marque su <strong>salida</strong> para terminar. El turno se cerrará automáticamente.') + '</p>' +
+        '<button type="button" class="btn btn-secondary btn-sm btn-keep-txt" id="cg-asi-turno-cancelar"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i><span class="btn-txt">Volver sin marcar</span></button>';
+      b.hidden = false;
+      $('cg-asi-turno-cancelar').onclick = function () {
+        $('cg-asi-emp').value = '';
+        limpiarFoto();
+        pintarEstadoEmp();
+        showTab('tabNovedades');
+        showMsg(abrir ? 'El turno no se abrió: falta marcar la entrada.' : 'El turno sigue abierto: falta marcar la salida. Su checklist quedó guardado.', 'warn');
+      };
+      var sel = $('cg-asi-emp');
+      sel.value = p.id;
+      sel.disabled = true;
+      alElegirEmp();
+      try { b.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
+    });
+  }
+  function trasMarcar(emp, tipo, ms, id) {
+    var d = st.datos.filter(function (x) { return x.id === emp.id; })[0];
+    if (!d) { d = { id: emp.id, nombre: emp.nombre, rrhhId: emp.rrhhId || '' }; st.datos.push(d); }
+    if ((Number(d.ultimaMarcaMs) || 0) <= ms) { d.ultimaMarca = tipo; d.ultimaMarcaMs = ms; d.ultimaMarcaId = id; }
+    armarPersonal();
+    pintarTurno();
+    if (st.flujo) { setTimeout(revisarFlujo, 0); return; }
+    if (!turnoExige() || pcshModuloOculto('tabNovedades')) return;
+    var nombre = conserjeDe(emp);
+    if (!nombre || pcshModulosTabActual !== 'tabAsistencia') return;
+    if (tipo === 'entrada' && !conserjeActivo) {
+      dialogo('Entrada registrada', '¿Desea abrir ahora el turno de ' + nombre + '?', [
+        { t: 'Abrir turno', c: 'btn-primary', fn: function () { showTab('tabNovedades'); $('abrirTurnoConserje').value = nombre; pintarTurno(); pcshIniciarAperturaTurno(nombre); } },
+        { t: 'Más tarde' }
+      ]);
+    } else if (tipo === 'salida' && conserjeActivo === nombre) {
+      dialogo('Salida registrada', 'El turno de ' + nombre + ' sigue abierto en el libro de novedades. ¿Desea cerrarlo ahora?', [
+        { t: 'Cerrar turno', c: 'btn-primary', fn: function () { showTab('tabNovedades'); pcshIniciarCierreTurno(); } },
+        { t: 'Más tarde' }
+      ]);
+    }
+  }
+
+  var verificando = false;
+  window.pcshAsiExigirTurno = function (accion, nombre, turnoId, seguir) {
+    if (!turnoExige()) { seguir(); return; }
+    if (verificando) return;
+    verificando = true;
+    var abrir = accion === 'abrir';
+    var excepcion = { t: 'Continuar sin marca (Admin)', c: 'btn-warning', fn: seguir };
+    Promise.race([iniciarBase(), new Promise(function (r) { setTimeout(r, 8000); })]).then(function () {
+      verificando = false;
+      if (!turnoExige()) { seguir(); return; }
+      if (!st.perListo || st.perError) {
+        var bs = [{ t: 'Reintentar', c: 'btn-primary', fn: function () { window.pcshAsiExigirTurno(accion, nombre, turnoId, seguir); } }];
+        if (esAdmin()) bs.push(excepcion);
+        bs.push({ t: 'Cancelar' });
+        dialogo('No se pudo verificar la asistencia', 'Revise la conexión a internet e intente de nuevo.', bs);
+        return;
+      }
+      armarPersonal();
+      var p = personaDe(nombre);
+      var r = evaluar(accion, p, turnoId);
+      if (r === 'ok' || r === 'libre') { seguir(); return; }
+      if (r === 'sin-entrada') {
+        dialogo('Turno sin entrada registrada', nombre + ' no tiene una entrada vigente en Control de Asistencia para este turno, por lo que no es posible marcar la salida.\n\nPuede cerrar el turno igualmente. En el próximo turno se pedirá la entrada al abrirlo.', [
+          { t: 'Cerrar turno', c: 'btn-warning', fn: seguir }, { t: 'Cancelar' }
+        ]);
+        return;
+      }
+      var fl = { accion: accion, nombre: nombre, turnoId: turnoId, seguir: seguir };
+      var botones = [{ t: abrir ? 'Marcar entrada' : 'Marcar salida', c: 'btn-primary', fn: function () { irAMarcar(fl); } }];
+      if (esAdmin()) botones.push(excepcion);
+      botones.push({ t: 'Cancelar' });
+      var previo = abrir && p.ultimaMarca === 'entrada' && p.ultimaMarcaMs ? '\n\nSu entrada anterior (' + horaMarca(p) + ') quedó sin salida, así que debe marcar una nueva.' : '';
+      dialogo(abrir ? 'Falta marcar la entrada' : 'Falta marcar la salida', abrir
+        ? nombre + ' debe registrar su entrada en Control de Asistencia antes de abrir el turno.' + previo
+        : 'Checklist guardado. Para cerrar el turno, ' + nombre + ' debe registrar su salida en Control de Asistencia.', botones);
+    });
+  };
+  $('cg-asi-c-turno').addEventListener('change', function () {
+    var chk = this;
+    if (!esAdmin() || !fsOk()) { chk.checked = st.exigirTurno; return; }
+    var v = chk.checked;
+    db.collection(COL_CFG).doc('config').set({ exigirTurno: v, actualizadoAt: new Date().toISOString() }, { merge: true }).then(function () {
+      st.exigirTurno = v;
+      pintarTurno();
+      showMsg(v ? 'Ahora se exige asistencia para abrir y cerrar turno.' : 'Ya no se exige asistencia para abrir y cerrar turno.', 'success');
+    }).catch(function (e) { chk.checked = st.exigirTurno; fallo(e, 'No se pudo guardar'); });
+  });
+  setTimeout(function () {
+    if (fsOk()) iniciarBase();
+    setInterval(pintarTurno, 60000);
+  }, 1200);
+
   window.pcshAsiCerrar = function () {
     if (!st.ui) return;
+    if (st.flujo) soltarFlujo();
     apagarCam();
     if (st.reloj) { clearInterval(st.reloj); st.reloj = null; }
   };
