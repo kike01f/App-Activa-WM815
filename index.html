@@ -1474,23 +1474,32 @@
     .chat-fab {
       display: none !important;
     }
-    .nota-badge {
-      display: inline-flex; align-items: center; gap: 0.35rem; background: color-mix(in srgb, var(--blue-500) 35%, var(--gray-200)); color: #f8fafc;
-      padding: 0.2rem 0.45rem; border-radius: 8px; font-size: 0.78rem; cursor: pointer; margin-right: 0.25rem; font-weight: 600;
-    }
-    .nota-badge .fa-solid { font-size: 0.85em; opacity: 0.95; }
-    #modalVerNota .pcsh-nota-item {
-      border-bottom: 1px solid var(--border-color, #334155);
-      padding: 0.65rem 0;
-    }
-    #modalVerNota .pcsh-nota-item:last-child { border-bottom: none; }
-    #modalVerNota .pcsh-nota-meta {
-      font-size: 0.78rem; font-weight: 600; color: var(--secondary-text); margin-bottom: 0.35rem;
-    }
-    #modalVerNota .pcsh-nota-body { font-size: 0.92rem; line-height: 1.45; color: var(--text-main); }
-    #modalVerNota .pcsh-nota-list-actions {
-      margin-top: 0.45rem; display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;
-    }
+    #modalVerNota { z-index: 10045; }
+    #modalVerNota .modal-content { max-width: 560px; max-height: calc(100dvh - 2rem); display: flex; flex-direction: column; text-align: left; }
+    #modalVerNota h3 { margin: 0 0 0.3rem; }
+    #modalVerNota .ni-info { margin: 0 0 0.6rem; color: var(--secondary-text); font-size: 0.82rem; line-height: 1.4; }
+    #notaConversacion { flex: 1 1 auto; min-height: 0; max-height: min(50vh, 380px); overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.2rem; }
+    #modalVerNota .ni-item { padding: 0.55rem 0.7rem; border-radius: 10px; background: var(--gray-100); border: 1px solid var(--gray-300); }
+    #modalVerNota .ni-item.is-raiz { background: rgba(234, 179, 8, 0.1); border-color: rgba(234, 179, 8, 0.45); }
+    #modalVerNota .ni-item.is-resp { margin-left: 0.9rem; }
+    #modalVerNota .ni-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem; font-size: 0.74rem; color: var(--secondary-text); margin-bottom: 0.25rem; }
+    #modalVerNota .ni-meta strong { color: var(--gray-800); font-size: 0.8rem; }
+    #modalVerNota .ni-rol { padding: 0.05rem 0.4rem; border-radius: 999px; font-size: 0.66rem; font-weight: 700; background: color-mix(in srgb, var(--blue-500) 22%, transparent); color: var(--gray-800); }
+    #modalVerNota .ni-rol.is-gestion { background: rgba(16, 185, 129, 0.22); }
+    #modalVerNota .ni-rol.is-admin { background: rgba(212, 160, 23, 0.28); }
+    #modalVerNota .ni-acc { margin-left: auto; display: inline-flex; gap: 0.2rem; }
+    #modalVerNota .ni-acc button { border: 0; background: transparent; color: var(--secondary-text); cursor: pointer; padding: 0.2rem 0.35rem; border-radius: 6px; font-size: 0.75rem; }
+    #modalVerNota .ni-acc button:hover { background: var(--gray-200); color: var(--gray-800); }
+    #modalVerNota .ni-body { font-size: 0.9rem; line-height: 1.45; color: var(--gray-800); white-space: pre-wrap; overflow-wrap: anywhere; }
+    #modalVerNota .ni-vacio { margin: 0; padding: 0.7rem; font-size: 0.86rem; color: var(--secondary-text); border: 1px dashed var(--gray-300); border-radius: 10px; }
+    #niComposer { margin-top: 0.6rem; }
+    #niComposer[hidden], #niAviso[hidden], #guardarNota[hidden] { display: none; }
+    #niComposer label { margin: 0; font-size: 0.84rem; font-weight: 600; }
+    #modalVerNota textarea#notaTexto { width: 100%; box-sizing: border-box; resize: vertical; text-transform: none; }
+    #niAviso { margin: 0.6rem 0 0; font-size: 0.84rem; color: var(--secondary-text); }
+    .tl-nov-note .ni-tl-resp { margin-top: 0.35rem; padding-top: 0.35rem; border-top: 1px solid rgba(234, 179, 8, 0.3); color: var(--gray-700, inherit); }
+    #mainApp .pcsh-fabrica-panel .tl-nov-note .btn.btn-secondary.ni-tl-btn { margin: 0.35rem 0 0; display: flex; width: fit-content; align-items: center; gap: 0.35rem; padding: 0.2rem 0.5rem; font-size: 0.74rem; line-height: 1.3; }
+    .ni-celda { display: block; max-width: 14rem; font-size: 0.78rem; line-height: 1.35; margin-bottom: 0.25rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
     .pcsh-fabrica-panel .tl-actions .pcsh-nov-act-btn {
       display: inline-flex; align-items: center; justify-content: center;
       min-width: 1.65rem; height: 1.65rem; padding: 0 0.28rem; line-height: 1;
@@ -2206,7 +2215,7 @@
     #novedadAdminForm textarea#textoAdmin,
     #modalEditarNovedadAdmin textarea#pcshEditNovTexto,
     #modalEditarNovedadAdmin textarea#pcshEditNovNotaInt,
-    #modalAgregarNota textarea#notaTexto {
+    #novedadAdminForm textarea#novedadAdminNotaInt {
       text-transform: none;
     }
     .pcsh-fabrica-panel .btn { padding: 0.55rem 1rem; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.92rem; border: none; font-family: inherit; }
@@ -4582,8 +4591,8 @@ body.carga-bloqueada { overflow: hidden; }
             <textarea id="texto" name="text" rows="4" required placeholder="Detalle de la novedad…" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off"></textarea>
           </div>
           <div class="form-group">
-            <label for="novedadNotaOpcional">Nota <span style="font-weight:400;opacity:0.85">(opcional)</span></label>
-            <textarea id="novedadNotaOpcional" name="cgNovNote" rows="2" placeholder="Aclaraciones o referencia interna…" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off"></textarea>
+            <label for="novedadNotaOpcional">Nota interna <span style="font-weight:400;opacity:0.85">(opcional)</span></label>
+            <textarea id="novedadNotaOpcional" name="cgNovNote" rows="2" placeholder="Aclaración interna. Conserjería y Gestión podrán responderla…" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off"></textarea>
           </div>
           <button type="submit" class="btn btn-primary" title="Registrar novedad" aria-label="Registrar novedad"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span class="btn-txt">Registrar</span></button>
         </form>
@@ -4678,7 +4687,7 @@ body.carga-bloqueada { overflow: hidden; }
         </div>
         <div class="pcsh-table-pdf" aria-hidden="true">
           <table id="tablaNovedades">
-            <thead><tr><th>#</th><th>Fecha</th><th>Hora</th><th>Categoría</th><th>Conserje</th><th>Novedad</th><th>Notas</th></tr></thead>
+            <thead><tr><th>#</th><th>Fecha</th><th>Hora</th><th>Categoría</th><th>Conserje</th><th>Novedad</th><th>Nota interna</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
@@ -7362,6 +7371,10 @@ body.carga-bloqueada { overflow: hidden; }
             <label for="textoAdmin">Texto</label>
             <textarea id="textoAdmin" rows="4" required autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off"></textarea>
           </div>
+          <div class="form-group">
+            <label for="novedadAdminNotaInt">Nota interna <span style="font-weight:400;opacity:0.85">(opcional)</span></label>
+            <textarea id="novedadAdminNotaInt" rows="2" placeholder="Aclaración interna. Conserjería y Gestión podrán responderla…" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off"></textarea>
+          </div>
           <button type="submit" class="btn btn-primary" style="background:#d4a017;color:#111;" title="Registrar administrativa" aria-label="Registrar administrativa"><i class="fa-solid fa-thumbtack" aria-hidden="true"></i><span class="btn-txt">Registrar administrativa</span></button>
         </form>
       </div>
@@ -7448,7 +7461,7 @@ body.carga-bloqueada { overflow: hidden; }
             <th data-abbr="Cat." title="Categoría"><span class="pcsh-th-full">Categoría</span><span class="pcsh-th-abbr" aria-hidden="true">Cat.</span></th>
             <th data-abbr="Cons." title="Conserje"><span class="pcsh-th-full">Conserje</span><span class="pcsh-th-abbr" aria-hidden="true">Cons.</span></th>
             <th data-abbr="Nov." title="Novedad"><span class="pcsh-th-full">Novedad</span><span class="pcsh-th-abbr" aria-hidden="true">Nov.</span></th>
-            <th data-abbr="Not." title="Notas"><span class="pcsh-th-full">Notas</span><span class="pcsh-th-abbr" aria-hidden="true">Not.</span></th>
+            <th data-abbr="Not." title="Nota interna"><span class="pcsh-th-full">Nota interna</span><span class="pcsh-th-abbr" aria-hidden="true">Not.</span></th>
             <th data-abbr="Acc." title="Acciones"><span class="pcsh-th-full">Acciones</span><span class="pcsh-th-abbr" aria-hidden="true">Acc.</span></th>
           </tr></thead>
           <tbody></tbody>
@@ -7829,24 +7842,19 @@ body.carga-bloqueada { overflow: hidden; }
   </div>
 </div>
 
-<div id="modalAgregarNota" class="modal">
+<div id="modalVerNota" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalVerNotaTitle">
   <div class="modal-content">
-    <h3><i class="fa-solid fa-note-sticky" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Agregar nota</h3>
-    <p id="notaNovedadInfo" style="color:var(--text-secondary);font-size:0.9em;"></p>
-    <textarea id="notaTexto" rows="4" style="width:100%;" placeholder="Texto de la nota" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off"></textarea>
-    <div class="modal-buttons">
-      <button type="button" id="guardarNota">Guardar</button>
-      <button type="button" id="cancelarNota" class="btn-secondary">Cancelar</button>
+    <h3 id="modalVerNotaTitle">Nota interna</h3>
+    <p id="notaNovedadInfo" class="ni-info"></p>
+    <div id="notaConversacion" aria-live="polite"></div>
+    <div id="niComposer">
+      <label for="notaTexto" id="niLabel">Respuesta interna</label>
+      <textarea id="notaTexto" rows="3" maxlength="1500" autocomplete="off" autocapitalize="none" spellcheck="false" autocorrect="off"></textarea>
     </div>
-  </div>
-</div>
-
-<div id="modalVerNota" class="modal">
-  <div class="modal-content" style="max-width:560px;">
-    <h3 id="modalVerNotaTitle"><i class="fa-solid fa-comments" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Notas de la novedad</h3>
-    <div id="notaConversacion" style="max-height:min(62vh,420px);overflow-y:auto;text-align:left;font-size:0.95em;"></div>
+    <p id="niAviso" hidden>Abra su turno para escribir en la nota interna.</p>
     <div class="modal-buttons">
-      <button type="button" id="cerrarModalNota" class="btn-secondary">Cerrar</button>
+      <button type="button" id="guardarNota" class="btn btn-primary">Responder</button>
+      <button type="button" id="cerrarModalNota" class="btn btn-secondary">Cerrar</button>
     </div>
   </div>
 </div>
@@ -10155,6 +10163,7 @@ function pcshProgramarUiNovedades(opts) {
         renderNovedadesGestion();
       }
     } catch (eG) {}
+    try { pcshNiPintar(); } catch (eNi) {}
     window._pcshNovSkipAnim = false;
     if (opts.dash === false) return;
     clearTimeout(window._pcshDashPaintT);
@@ -22429,9 +22438,13 @@ function listenNovedadesDestacadas() {
   onField('destacada');
 }
 function listenNotas(cb) {
-  db.collection('notas').orderBy('fechaCreacion', 'desc').limit(250).onSnapshot(function (snap) {
+  db.collection('notas').onSnapshot(function (snap) {
     var list = [];
-    snap.forEach(function (doc) { list.push(doc.data()); });
+    snap.forEach(function (doc) {
+      var d = doc.data() || {};
+      d.id = doc.id;
+      list.push(d);
+    });
     cb(list);
   });
 }
@@ -22821,7 +22834,8 @@ function pcshNovNotasPorCor() {
   var map = {};
   src.forEach(function (x) {
     if (!x || x.novedadCorrelativo == null) return;
-    (map[x.novedadCorrelativo] = map[x.novedadCorrelativo] || []).push(x);
+    var k = Number(x.novedadCorrelativo);
+    (map[k] = map[k] || []).push(x);
   });
   window._pcshNovNotasIdx = { src: src, len: src.length, map: map };
   return map;
@@ -23027,26 +23041,14 @@ function renderNovedades() {
       }
       return;
     }
-    var notasDeNov = notasIdx[n.correlativo] || [];
-    var notasHtml = notasDeNov.length
-      ? '<span class="nota-badge" data-c="' +
-        n.correlativo +
-        '"><i class="fa-solid fa-comments" aria-hidden="true"></i> Notas (' +
-        notasDeNov.length +
-        ')</span>'
-      : '';
-    var puedeNota =
-      novedadEsFilaBitacoraEditable(n) &&
-      (esModoAdmin()
-        ? true
-        : (!n.esAdmin &&
-            novedadPermiteAccionesDesdeBitacora(n) &&
-            conserjeEsAutorNovedad(conserjeActivo, n)));
+    var notasDeNov = pcshNiRespuestas(notasIdx[n.correlativo] || []);
+    var notaIntVis = pcshNotaInternaVisibleNovedad(n.notaInterna);
+    var hayNota = !!(notaIntVis || notasDeNov.length);
     var btnNota =
-      puedeNota
+      !hayNota && novedadEsFilaBitacoraEditable(n)
         ? '<button type="button" class="btn btn-secondary btn-sm pcsh-nov-act-btn" data-add-nota="' +
-          n.correlativo +
-          '" title="Añadir nota"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i><span class="sr-only"> Añadir nota</span></button>'
+          Number(n.correlativo) +
+          '" title="Agregar nota interna" aria-label="Agregar nota interna"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i></button>'
         : '';
     var puedeEditar =
       novedadEsFilaBitacoraEditable(n) &&
@@ -23089,8 +23091,7 @@ function renderNovedades() {
       (typeof pcshHtmlEstadoReclamoGestion === 'function' ? pcshHtmlEstadoReclamoGestion(n) : '') +
       (typeof pcshHtmlEstadoMultaGestion === 'function' ? pcshHtmlEstadoMultaGestion(n) : '') +
       (esDest ? ' <span class="tl-dest-badge"><i class="fa-solid fa-star" aria-hidden="true"></i> Destacada</span>' : '');
-    var notaIntVis = typeof pcshNotaInternaVisibleNovedad === 'function' ? pcshNotaInternaVisibleNovedad(n.notaInterna) : String(n.notaInterna || '').trim();
-    var notaInternaHtml = notaIntVis ? '<div class="tl-nov-note"><strong>Nota:</strong> ' + escapeHtml(notaIntVis).replace(/\n/g, '<br>') + '</div>' : '';
+    var notaInternaHtml = hayNota ? pcshNiResumenHtml(n, notaIntVis, notasDeNov) : '';
     var reclamoObsHtml = (typeof pcshHtmlObsReclamoGestion === 'function' ? pcshHtmlObsReclamoGestion(n) : '') +
       (typeof pcshHtmlObsMultaGestion === 'function' ? pcshHtmlObsMultaGestion(n) : '');
     var item3 = document.createElement('div');
@@ -23102,14 +23103,14 @@ function renderNovedades() {
     var card3 = document.createElement('div');
     card3.className = 'tl-card ' + cardClass;
     if (cardStyle) card3.setAttribute('style', cardStyle);
-    card3.innerHTML = '<div class="tl-meta">' + meta + '</div>' + pcshNovedadCuerpoHtml(n) + notaInternaHtml + reclamoObsHtml + '<div class="tl-actions">' + notasHtml + ' ' + btnNota + ' ' + btnEdit + ' ' + btnDest + ' ' + (n.minimizada ? '' : '<button type="button" class="btn btn-secondary btn-sm pcsh-nov-act-btn" data-pcsh-modulo="chat" data-cx-citar-ext="' + Number(n.correlativo) + '" title="Citar en el chat" aria-label="Citar en el chat"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></button>') + '</div>';
+    card3.innerHTML = '<div class="tl-meta">' + meta + '</div>' + pcshNovedadCuerpoHtml(n) + notaInternaHtml + reclamoObsHtml + '<div class="tl-actions">' + btnNota + ' ' + btnEdit + ' ' + btnDest + ' ' + (n.minimizada ? '' : '<button type="button" class="btn btn-secondary btn-sm pcsh-nov-act-btn" data-pcsh-modulo="chat" data-cx-citar-ext="' + Number(n.correlativo) + '" title="Citar en el chat" aria-label="Citar en el chat"><i class="fa-solid fa-comment-dots" aria-hidden="true"></i></button>') + '</div>';
     item3.appendChild(card3);
     frag.appendChild(item3);
     if (fillPdf) {
       var tr3 = document.createElement('tr');
       if (n.esAdmin) tr3.className = 'novedad-admin';
       var catCell = n.esAdmin ? 'Admin' : catLabel;
-      tr3.innerHTML = '<td>' + escapeHtml(numStr) + '</td><td>' + escapeHtml(normalizarFecha(n.fecha)) + '</td><td>' + escapeHtml(n.hora) + '</td><td>' + escapeHtml(catCell) + '</td><td>' + escapeHtml(n.conserje) + '</td><td style="text-align:left;">' + escapeHtml(n.texto).replace(/\n/g, '<br>') + '</td><td>' + notasHtml + ' ' + btnNota + ' ' + btnEdit + ' ' + btnDest + '</td>';
+      tr3.innerHTML = '<td>' + escapeHtml(numStr) + '</td><td>' + escapeHtml(normalizarFecha(n.fecha)) + '</td><td>' + escapeHtml(n.hora) + '</td><td>' + escapeHtml(catCell) + '</td><td>' + escapeHtml(n.conserje) + '</td><td style="text-align:left;">' + escapeHtml(n.texto).replace(/\n/g, '<br>') + '</td><td style="text-align:left;">' + (notaIntVis ? escapeHtml(notaIntVis) : '') + notasDeNov.map(function (r) { return '<br>' + escapeHtml((r.autor || r.conserje || '') + ': ' + (r.texto || '')); }).join('') + '</td>';
       tbody.appendChild(tr3);
     }
   });
@@ -23167,9 +23168,6 @@ function renderNovedades() {
     });
   }
 
-  tlHost.querySelectorAll('.nota-badge').forEach(function (b) {
-    b.onclick = function () { verNota(parseInt(b.getAttribute('data-c'), 10)); };
-  });
   tlHost.querySelectorAll('[data-add-nota]').forEach(function (b) {
     b.onclick = function () { abrirModalNota(parseInt(b.getAttribute('data-add-nota'), 10)); };
   });
@@ -23291,13 +23289,7 @@ function renderNovedadesGestion() {
       '</td><td style="text-align:left;">' +
       pcshNovedadCuerpoHtml(n) +
       '</td><td style="vertical-align:middle">' +
-      (nn.length
-        ? '<span style="margin-right:0.35rem">' +
-          nn.length +
-          ' nota(s)</span><button type="button" class="btn btn-secondary btn-sm pcsh-gestion-ver-notas" data-cor="' +
-          n.correlativo +
-          '">Ver</button>'
-        : '—') +
+      pcshNiCeldaHtml(n, nn) +
       '</td><td style="white-space:nowrap">' +
       btnEdit +
       '<button type="button" class="delete-btn" data-del="' +
@@ -23340,195 +23332,245 @@ function renderNovedadesGestion() {
   });
 }
 
-function verNota(cor) {
-  var lista = notas.filter(function (x) { return x.novedadCorrelativo === cor; });
-  if (!lista.length) {
-    showMsg('Sin notas.', 'info');
-    return;
-  }
-  lista.sort(function (a, b) {
-    return pcshNotaTimestampSort(a) - pcshNotaTimestampSort(b);
+/* Nota interna de novedades: `notaInterna` es la nota y la colección `notas` guarda sus respuestas. */
+function pcshNiOrigen(x) {
+  var o = String((x && x.origen) || '');
+  if (o === 'gestion' || o === 'admin' || o === 'conserjeria') return o;
+  var a = String((x && (x.autor || x.conserje)) || '');
+  if (/^gesti[oó]n/i.test(a)) return 'gestion';
+  return a === 'Admin' ? 'admin' : 'conserjeria';
+}
+function pcshNiRol(o) { return o === 'gestion' ? 'Gestión' : (o === 'admin' ? 'Admin' : 'Conserjería'); }
+function pcshNiRespuestas(lista) {
+  var out = [];
+  (lista || []).forEach(function (x) {
+    if (!x) return;
+    out.push(x);
+    (Array.isArray(x.respuestas) ? x.respuestas : []).forEach(function (r) {
+      if (r && r.texto) out.push(Object.assign({}, r, { id: '', _anidada: true }));
+    });
   });
-  var tit = document.getElementById('modalVerNotaTitle');
-  if (tit) {
-    tit.innerHTML =
-      '<i class="fa-solid fa-comments" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Notas · novedad #' +
-      escapeHtml(String(cor)) +
-      ' <span style="font-weight:600;opacity:0.85">(' +
-      lista.length +
-      ')</span>';
+  return out.sort(function (a, b) { return pcshNotaTimestampSort(a) - pcshNotaTimestampSort(b); });
+}
+function pcshNiDe(cor) { return pcshNiRespuestas(pcshNovNotasPorCor()[Number(cor)] || []); }
+function pcshNiNov(cor) { return (novedades || []).filter(function (x) { return x && Number(x.correlativo) === Number(cor); })[0] || null; }
+function pcshNiYo() {
+  if (esModoAdmin()) return { autor: 'Admin', origen: 'admin' };
+  return conserjeActivo ? { autor: String(conserjeActivo), origen: 'conserjeria' } : null;
+}
+function pcshNiPuede(n) { return novedadEsFilaBitacoraEditable(n) && !!pcshNiYo(); }
+function pcshNiMeta(yo) {
+  return { notaInternaAutor: yo.autor, notaInternaOrigen: yo.origen, notaInternaFecha: fechaActual(), notaInternaHora: horaActual() };
+}
+function pcshNiAjustarEdicion(nov, payload) {
+  var antes = pcshNotaInternaVisibleNovedad(nov.notaInterna);
+  var despues = pcshNotaInternaVisibleNovedad(payload.notaInterna);
+  if (!despues && nov.notaInterna && !antes) payload.notaInterna = nov.notaInterna;
+  if (antes === despues) return;
+  if (!despues) {
+    Object.assign(payload, { notaInternaAutor: '', notaInternaOrigen: '', notaInternaFecha: '', notaInternaHora: '' });
+  } else if (!antes || !nov.notaInternaAutor) {
+    var yo = pcshNiYo();
+    if (yo && !antes) Object.assign(payload, pcshNiMeta(yo));
   }
+}
+function pcshNiCuenta(k) { return k + (k === 1 ? ' respuesta' : ' respuestas'); }
+function pcshNiResumenHtml(n, ni, resp) {
+  var ult = resp[resp.length - 1];
+  var html = '<div class="tl-nov-note"><strong>Nota interna' + (ni ? ':' : '') + '</strong>' + (ni ? ' ' + escapeHtml(ni).replace(/\n/g, '<br>') : '');
+  if (ult) {
+    var t = String(ult.texto || '');
+    if (t.length > 140) t = t.slice(0, 140) + '…';
+    html += '<div class="ni-tl-resp"><i class="fa-solid fa-reply" aria-hidden="true"></i> <strong>' + escapeHtml(ult.autor || ult.conserje || '—') + ':</strong> ' + escapeHtml(t) + '</div>';
+  }
+  var lbl = resp.length ? pcshNiCuenta(resp.length) + (pcshNiPuede(n) ? ' · Responder' : ' · Ver') : (pcshNiPuede(n) ? 'Responder' : 'Ver nota interna');
+  return html + '<button type="button" class="btn btn-secondary btn-sm ni-tl-btn" data-add-nota="' + Number(n.correlativo) + '"><i class="fa-solid fa-comments" aria-hidden="true"></i> ' + lbl + '</button></div>';
+}
+function pcshNiCeldaHtml(n, nn) {
+  var ni = pcshNotaInternaVisibleNovedad(n.notaInterna);
+  var resp = pcshNiRespuestas(nn);
+  if (!novedadEsFilaBitacoraEditable(n) && !ni && !resp.length) return '—';
+  var muestra = ni || (resp.length ? String(resp[0].texto || '') : '');
+  var lbl = !muestra ? 'Agregar' : (resp.length ? 'Ver · ' + pcshNiCuenta(resp.length) : 'Ver / responder');
+  return (muestra ? '<span class="ni-celda">' + escapeHtml(muestra) + '</span>' : '') +
+    '<button type="button" class="btn btn-secondary btn-sm pcsh-gestion-ver-notas" data-cor="' + Number(n.correlativo) + '">' + lbl + '</button>';
+}
+function pcshNiEsMia(autor, origen) {
+  var yo = pcshNiYo();
+  return !!yo && yo.origen === origen && yo.autor === String(autor || '');
+}
+function pcshNiItemHtml(it, raiz, idx) {
+  var acc = '';
+  if (it.editable) {
+    acc = '<span class="ni-acc"><button type="button" data-ni-edit="' + idx + '" title="Editar" aria-label="Editar"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>' +
+      '<button type="button" data-ni-del="' + idx + '" title="Eliminar" aria-label="Eliminar"><i class="fa-solid fa-trash" aria-hidden="true"></i></button></span>';
+  }
+  var cuando = [it.fecha, String(it.hora || '').slice(0, 5)].filter(Boolean).join(' ');
+  return '<div class="ni-item ' + (raiz ? 'is-raiz' : 'is-resp') + '"><div class="ni-meta"><strong>' + escapeHtml(it.autor || '—') + '</strong>' +
+    (it.autor === pcshNiRol(it.origen) ? '' : '<span class="ni-rol is-' + it.origen + '">' + pcshNiRol(it.origen) + '</span>') + '<span>' + escapeHtml(cuando) + '</span>' + acc + '</div>' +
+    '<div class="ni-body">' + escapeHtml(it.texto) + '</div></div>';
+}
+function pcshNiPintar(alFinal) {
+  var m = document.getElementById('modalVerNota');
+  if (!m || m.style.display !== 'flex') return;
+  var cor = Number(m.getAttribute('data-cor'));
+  var n = pcshNiNov(cor);
+  if (!n) { m.style.display = 'none'; return; }
+  var ni = pcshNotaInternaVisibleNovedad(n.notaInterna);
+  var resp = pcshNiDe(cor);
+  var puede = pcshNiPuede(n);
+  var adm = esModoAdmin();
+  var items = [];
+  if (ni) {
+    var autor = n.notaInternaAutor || n.conserje || '';
+    var origen = pcshNiOrigen({ origen: n.notaInternaOrigen, autor: autor });
+    items.push({ raiz: true, autor: autor, origen: origen, fecha: n.notaInternaFecha || n.fecha, hora: n.notaInternaHora || n.hora, texto: ni,
+      editable: puede && (adm || pcshConserjePuedeEditarNovedad(n) || (!!n.notaInternaAutor && pcshNiEsMia(autor, origen))) });
+  }
+  resp.forEach(function (r) {
+    var o = pcshNiOrigen(r);
+    var a = r.autor || r.conserje || '';
+    items.push({ id: r.id, autor: a, origen: o, fecha: r.fechaCreacion, hora: r.horaCreacion, texto: String(r.texto || ''),
+      editable: puede && !r._anidada && !!r.id && (adm || pcshNiEsMia(a, o)) });
+  });
+  window._pcshNiItems = items;
   var host = document.getElementById('notaConversacion');
-  var html = '';
-  var i;
-  for (i = 0; i < lista.length; i++) {
-    var n = lista[i];
-    var nid = n.id != null ? String(n.id) : '';
-    var autor = n.autor || n.conserje || '—';
-    var cuando = (n.fechaCreacion || '—') + ' · ' + String(n.horaCreacion || '').slice(0, 8);
-    var cerr = n.cerrada ? ' <span style="opacity:0.75;font-size:0.72rem">(cerrada)</span>' : '';
-    var adm =
-      esModoAdmin() && nid
-        ? '<div class="pcsh-nota-list-actions">' +
-          '<button type="button" class="btn btn-secondary btn-sm pcsh-nota-edit" data-nota-id="' +
-          escapeHtml(nid) +
-          '"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar</button> ' +
-          '<button type="button" class="btn btn-secondary btn-sm delete-btn pcsh-nota-del" data-nota-id="' +
-          escapeHtml(nid) +
-          '"><i class="fa-solid fa-trash" aria-hidden="true"></i> Eliminar</button></div>'
-        : '';
-    html +=
-      '<div class="pcsh-nota-item">' +
-      '<div class="pcsh-nota-meta">' +
-      escapeHtml(autor) +
-      ' · ' +
-      escapeHtml(cuando) +
-      cerr +
-      '</div>' +
-      '<div class="pcsh-nota-body">' +
-      escapeHtml(n.texto || '').replace(/\n/g, '<br>') +
-      '</div>' +
-      adm +
-      '</div>';
+  var html = items.length ? items.map(function (it, i) { return pcshNiItemHtml(it, !!it.raiz, i); }).join('')
+    : '<p class="ni-vacio">Esta novedad aún no tiene nota interna. Escriba una para iniciar la conversación con Conserjería y Gestión.</p>';
+  if (host._html !== html) {
+    host._html = html;
+    host.innerHTML = html;
+    if (alFinal !== false) host.scrollTop = host.scrollHeight;
   }
-  host.innerHTML = html;
-  document.getElementById('modalVerNota').style.display = 'flex';
-  document.getElementById('modalVerNota').setAttribute('data-cor', String(cor));
-  host.querySelectorAll('.pcsh-nota-edit').forEach(function (btn) {
-    btn.onclick = function () {
-      var id = btn.getAttribute('data-nota-id');
-      var notaObj = notas.filter(function (x) { return String(x.id) === String(id); })[0];
-      if (!notaObj) return;
-      showPromptDialog(
-        'Edite el texto de la nota.',
-        notaObj.texto || '',
-        function (t) {
-          if (t == null) return;
-          var nt = pcshNovFormatearTextoRegistro(String(t));
-          if (!nt.trim()) {
-            showMsg('El texto no puede quedar vacío.', 'error');
-            return;
-          }
-          updateNota(id, { texto: nt })
-            .then(function () {
-              showMsg('Nota actualizada.', 'success');
-              setTimeout(function () {
-                verNota(cor);
-              }, 200);
-            })
-            .catch(function () {
-              showMsg('No se pudo guardar la nota.', 'error');
-            });
-        },
-        'Editar nota'
-      );
-    };
-  });
-  host.querySelectorAll('.pcsh-nota-del').forEach(function (btn) {
-    btn.onclick = function () {
-      var id = btn.getAttribute('data-nota-id');
-      showConfirmDialog(
-        '¿Eliminar esta nota? No se puede deshacer.',
-        function () {
-          deleteNota(id)
-            .then(function () {
-              showMsg('Nota eliminada.', 'success');
-              var j;
-              for (j = notas.length - 1; j >= 0; j--) {
-                if (String(notas[j].id) === String(id)) {
-                  notas.splice(j, 1);
-                  break;
-                }
-              }
-              var lista = notas.filter(function (x) {
-                return x.novedadCorrelativo === cor;
-              });
-              if (!lista.length) {
-                var m = document.getElementById('modalVerNota');
-                if (m) m.style.display = 'none';
-              } else {
-                verNota(cor);
-              }
-            })
-            .catch(function () {
-              showMsg('No se pudo eliminar la nota.', 'error');
-            });
-        },
-        'Eliminar nota',
-        'Sí, eliminar',
-        function () {}
-      );
-    };
-  });
+  var nueva = !items.length && !String(n.notaInterna || '').trim();
+  document.getElementById('niComposer').hidden = !puede;
+  document.getElementById('niAviso').hidden = puede;
+  var btn = document.getElementById('guardarNota');
+  btn.hidden = !puede;
+  btn.textContent = nueva ? 'Guardar nota interna' : 'Responder';
+  var yo = pcshNiYo();
+  document.getElementById('niLabel').textContent = (nueva ? 'Nota interna' : 'Respuesta interna') + (yo ? ' · como ' + yo.autor : '');
+  document.getElementById('notaTexto').placeholder = nueva ? 'Escriba la nota interna…' : 'Escriba una respuesta interna…';
 }
-
-function abrirModalNota(cor) {
-  var nov = novedades.filter(function (x) { return x.correlativo === cor; })[0];
-  if (!nov) return;
-  if (esModoAdmin()) {
-    if (!novedadEsFilaBitacoraEditable(nov)) {
-      showMsg('No se pueden añadir notas a este tipo de entrada.', 'error');
-      return;
-    }
-  } else {
-    if (!novedadPermiteAccionesDesdeBitacora(nov)) {
-      showMsg('En turnos cerrados no puede añadir notas desde aquí. Use Administración → Gestión completa si corresponde.', 'error');
-      return;
-    }
-    if (!conserjeEsAutorNovedad(conserjeActivo, nov)) {
-      showMsg('Solo puede añadir notas a las novedades que usted registró en el turno abierto.', 'error');
-      return;
-    }
-  }
-  document.getElementById('notaNovedadInfo').textContent = 'Novedad #' + cor;
+function verNota(cor) {
+  var n = pcshNiNov(cor);
+  if (!n) return;
+  var m = document.getElementById('modalVerNota');
+  var num = CHAT_FLUJO_APP.numeros(novedades)[n.correlativo];
+  document.getElementById('modalVerNotaTitle').innerHTML = '<i class="fa-solid fa-note-sticky" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>Nota interna' + (num ? ' · Novedad #' + num : '');
+  var txt = String(n.texto || '');
+  document.getElementById('notaNovedadInfo').textContent = (n.conserje || '') + ' · ' + normalizarFecha(n.fecha) + ' — ' + (txt.length > 160 ? txt.slice(0, 160) + '…' : txt);
   document.getElementById('notaTexto').value = '';
-  document.getElementById('modalAgregarNota').style.display = 'flex';
-  document.getElementById('modalAgregarNota').setAttribute('data-cor', String(cor));
+  document.getElementById('notaConversacion')._html = '';
+  m.setAttribute('data-cor', String(n.correlativo));
+  m.style.display = 'flex';
+  pcshNiPintar(true);
+  if (pcshNiPuede(n)) setTimeout(function () { document.getElementById('notaTexto').focus(); }, 30);
 }
-
-document.getElementById('guardarNota').onclick = function () {
-  var cor = parseInt(document.getElementById('modalAgregarNota').getAttribute('data-cor'), 10);
-  var texto = pcshNovFormatearTextoRegistro(document.getElementById('notaTexto').value);
-  if (!texto) return;
-  var nov = novedades.filter(function (x) { return x.correlativo === cor; })[0];
-  if (!nov) return;
-  if (esModoAdmin()) {
-    if (!novedadEsFilaBitacoraEditable(nov)) {
-      showMsg('No se puede guardar la nota en este tipo de entrada.', 'error');
-      return;
+function abrirModalNota(cor) { verNota(cor); }
+async function pcshNiGuardar() {
+  var m = document.getElementById('modalVerNota');
+  var cor = Number(m.getAttribute('data-cor'));
+  var n = pcshNiNov(cor);
+  var yo = pcshNiYo();
+  var ta = document.getElementById('notaTexto');
+  var btn = document.getElementById('guardarNota');
+  if (!n || !yo || !pcshNiPuede(n)) { pcshNiPintar(); return; }
+  var texto = pcshNovFormatearTextoRegistro(ta.value).trim();
+  if (!texto) { showMsg('Escriba el texto de la nota interna.', 'error'); ta.focus(); return; }
+  if (btn.disabled) return;
+  btn.disabled = true;
+  try {
+    var creada = null;
+    if (!String(n.notaInterna || '').trim() && !pcshNiDe(cor).length) {
+      var ref = db.collection('novedades').doc(String(cor));
+      var datos = Object.assign({ notaInterna: texto }, pcshNiMeta(yo));
+      if (typeof db.runTransaction === 'function') {
+        creada = await db.runTransaction(function (tx) {
+          return tx.get(ref).then(function (snap) {
+            if (!snap.exists) throw new Error('La novedad ya no existe.');
+            if (String((snap.data() || {}).notaInterna || '').trim()) return null;
+            tx.update(ref, datos);
+            return datos;
+          });
+        });
+      } else {
+        var snap = await ref.get();
+        if (!String(((snap && snap.data && snap.data()) || {}).notaInterna || '').trim()) {
+          await updateNovedad(cor, datos);
+          creada = datos;
+        }
+      }
     }
-  } else {
-    if (!novedadPermiteAccionesDesdeBitacora(nov)) {
-      showMsg('No se puede guardar la nota: el turno de esa novedad ya está cerrado. Use Gestión completa en Administración si aplica.', 'error');
-      return;
+    if (creada) {
+      Object.assign(pcshNiNov(cor) || n, creada);
+    } else {
+      var nota = { id: generarIdNota(), novedadCorrelativo: cor, conserje: n.conserje || '', autor: yo.autor, origen: yo.origen,
+        texto: texto, fechaCreacion: fechaActual(), horaCreacion: horaActual(), creadoAt: new Date().toISOString(), cerrada: false, respuestas: [] };
+      await addNota(nota);
+      if (!notas.some(function (x) { return String(x.id) === nota.id; })) notas = notas.concat([nota]);
     }
-    if (!conserjeEsAutorNovedad(conserjeActivo, nov)) {
-      showMsg('Solo puede añadir notas a sus propias novedades del turno abierto.', 'error');
-      return;
-    }
+    ta.value = '';
+    pcshNiPintar(true);
+    pcshProgramarUiNovedades({ dash: false });
+    ta.focus();
+  } catch (e) {
+    console.warn('[novedades] nota interna:', e);
+    showMsg('No se pudo guardar la nota interna. Revise la conexión e intente de nuevo.', 'error');
+  } finally {
+    btn.disabled = false;
   }
-  var nota = {
-    id: generarIdNota(),
-    novedadCorrelativo: cor,
-    conserje: nov ? nov.conserje : '',
-    autor: esModoAdmin() ? 'Admin' : (conserjeActivo || 'conserje'),
-    texto: texto,
-    fechaCreacion: fechaActual(),
-    horaCreacion: horaActual(),
-    cerrada: false,
-    respuestas: []
+}
+document.getElementById('notaConversacion').addEventListener('click', function (ev) {
+  var b = ev.target.closest('[data-ni-edit],[data-ni-del]');
+  if (!b) return;
+  var cor = Number(document.getElementById('modalVerNota').getAttribute('data-cor'));
+  var editar = b.hasAttribute('data-ni-edit');
+  var it = (window._pcshNiItems || [])[Number(b.getAttribute(editar ? 'data-ni-edit' : 'data-ni-del'))];
+  var n = pcshNiNov(cor);
+  if (!it || !it.editable || !pcshNiPuede(n)) return;
+  var aplicar = async function (texto) {
+    try {
+      if (it.raiz) {
+        var datos = texto ? { notaInterna: texto } : { notaInterna: '', notaInternaAutor: '', notaInternaOrigen: '', notaInternaFecha: '', notaInternaHora: '' };
+        await updateNovedad(cor, datos);
+        Object.assign(pcshNiNov(cor) || n, datos);
+      } else if (texto) {
+        await updateNota(it.id, { texto: texto });
+        notas = notas.map(function (x) { return String(x.id) === String(it.id) ? Object.assign({}, x, { texto: texto }) : x; });
+      } else {
+        await deleteNota(it.id);
+        notas = notas.filter(function (x) { return String(x.id) !== String(it.id); });
+      }
+      pcshNiPintar(false);
+      pcshProgramarUiNovedades({ dash: false });
+    } catch (e) {
+      console.warn('[novedades] nota interna:', e);
+      showMsg('No se pudo actualizar la nota interna.', 'error');
+    }
   };
-  addNota(nota).then(function () {
-    document.getElementById('modalAgregarNota').style.display = 'none';
-    showMsg('Nota guardada.', 'success');
-  });
-};
-document.getElementById('cancelarNota').onclick = function () {
-  document.getElementById('modalAgregarNota').style.display = 'none';
-};
+  var que = it.raiz ? 'nota interna' : 'respuesta interna';
+  if (editar) {
+    showPromptDialog('Corrija el texto de la ' + que + '.', it.texto, function (v) {
+      if (v == null) return;
+      var t = pcshNovFormatearTextoRegistro(v).trim();
+      if (!t) { showMsg('El texto no puede quedar vacío.', 'error'); return; }
+      aplicar(t);
+    }, 'Editar ' + que);
+  } else {
+    showConfirmDialog('¿Eliminar esta ' + que + '?', function () { aplicar(''); }, 'Eliminar ' + que, 'Eliminar');
+  }
+});
+document.getElementById('guardarNota').onclick = pcshNiGuardar;
+document.getElementById('notaTexto').addEventListener('keydown', function (ev) {
+  if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); pcshNiGuardar(); }
+});
 document.getElementById('cerrarModalNota').onclick = function () {
   document.getElementById('modalVerNota').style.display = 'none';
 };
+document.getElementById('modalVerNota').addEventListener('click', function (ev) {
+  if (ev.target === this) this.style.display = 'none';
+});
 
 document.getElementById('pcshEditNovCancelar').onclick = function () {
   cerrarModalEditarNovedadAdmin();
@@ -23547,6 +23589,7 @@ function pcshGuardarEdicionNovedadConserje(cor, nov, texto) {
     editadoPor: conserjeActivo,
     editadoAt: new Date().toISOString()
   };
+  pcshNiAjustarEdicion(nov, payload);
   if (!pcshNovedadCategoriaFijaConserje(nov)) {
     var cat = document.getElementById('pcshEditNovCat').value || nov.categoria || 'General';
     if (nov.categoria && pcshSlugEtiquetaNovedad(cat) === pcshSlugEtiquetaNovedad(nov.categoria)) cat = nov.categoria;
@@ -23628,6 +23671,7 @@ document.getElementById('pcshEditNovGuardar').onclick = function () {
     }
     payload.depto = chkAd.depto;
   }
+  pcshNiAjustarEdicion(nov, payload);
   updateNovedad(cor, payload).then(function () {
     cerrarModalEditarNovedadAdmin();
     showMsg('Novedad actualizada.', 'success');
@@ -23712,6 +23756,8 @@ document.getElementById('novedadAdminForm').onsubmit = function (e) {
   if (!texto) return;
   getCorrelativo().then(function (cor) {
     var nov = { correlativo: cor, fecha: fechaActual(), hora: horaActual(), mes: typeof pcshMesCalendarioChile === 'function' ? pcshMesCalendarioChile() : '', conserje: 'Admin', texto: texto, esAdmin: true, categoria: 'General' };
+    var niAdm = pcshNovFormatearTextoRegistro(document.getElementById('novedadAdminNotaInt').value).trim();
+    if (niAdm) Object.assign(nov, { notaInterna: niAdm }, pcshNiMeta({ autor: 'Admin', origen: 'admin' }));
     addNovedad(nov).then(function () { return setCorrelativo(cor + 1); }).then(function () {
       document.getElementById('novedadAdminForm').reset();
       showMsg('Registrada.', 'success');
@@ -26150,7 +26196,9 @@ var CHAT_FLUJO_APP = {
   },
   abrir: function () { setChatOpen(true); },
   puedeIrAlLibro: function () { return !pcshModuloOculto('tabNovedades'); },
-  irAlLibro: function (cor) { pcshFocusNovedadDestacada(cor); }
+  irAlLibro: function (cor) { pcshFocusNovedadDestacada(cor); },
+  puedeNotaInterna: function () { return !pcshModuloOculto('tabNovedades'); },
+  notaInterna: function (cor) { verNota(cor); }
 };
 
 /* Chat interno: consulta de novedades, citas y seguimiento de solicitudes. */
@@ -26319,6 +26367,11 @@ var ChatFlujo = (function (app) {
     if (t.closest('[data-cx-recargar]')) return cargar(true);
     if (t.closest('[data-cx-volver]')) return volver();
     if ((b = t.closest('[data-cx-ir]'))) return irAMensaje(b.getAttribute('data-cx-ir'));
+    if ((b = t.closest('[data-cx-ni]'))) {
+      var corNi = Number(b.getAttribute('data-cx-ni'));
+      setChatOpen(false);
+      return app.notaInterna(corNi);
+    }
     if ((b = t.closest('[data-cx-libro]'))) {
       var cor = Number(b.getAttribute('data-cx-libro'));
       setChatOpen(false);
@@ -26469,7 +26522,7 @@ var ChatFlujo = (function (app) {
       var notas = app.notas(cor).length;
       var info = [];
       if (h.length) info.push('<i class="fa-solid fa-comments" aria-hidden="true"></i> ' + h.length + (h.length === 1 ? ' mensaje' : ' mensajes'));
-      if (notas) info.push(notas + (notas === 1 ? ' nota' : ' notas'));
+      if (notas || notaInterna(n.notaInterna)) info.push('<i class="fa-solid fa-note-sticky" aria-hidden="true"></i> Nota interna' + (notas ? ' · ' + notas + (notas === 1 ? ' respuesta' : ' respuestas') : ''));
       return '<div class="cx-nov" style="--cx-c:' + esc(cat.color) + '">' +
         '<button type="button" class="cx-nov-main" data-cx-ver="' + cor + '" title="Ver novedad completa">' + metaHtml(n, cat) +
         '<span class="cx-snip">' + esc(String(n.texto || '').replace(/\s+/g, ' ').trim() || '(sin texto)') + '</span></button>' +
@@ -26508,14 +26561,16 @@ var ChatFlujo = (function (app) {
       var ni = notaInterna(n.notaInterna);
       html += '<div class="cx-det" style="--cx-c:' + esc(cat.color) + '">' + metaHtml(n, cat) +
         '<p class="cx-det-txt">' + esc(n.texto || '(sin texto)') + '</p>' +
-        (ni ? '<div class="cx-nota"><small>Nota interna</small>' + esc(ni) + '</div>' : '') + '</div>';
+        (ni ? '<div class="cx-nota"><small>Nota interna · ' + esc(n.notaInternaAutor || n.conserje || '') + '</small>' + esc(ni) + '</div>' : '') + '</div>';
       html += '<div class="cx-acciones">' +
         '<button type="button" class="cx-btn is-primary" data-cx-citar="' + cor + '"><i class="fa-solid fa-quote-left" aria-hidden="true"></i> Citar en el chat</button>' +
         (app.puedeIrAlLibro(cor) ? '<button type="button" class="cx-btn" data-cx-libro="' + cor + '"><i class="fa-solid fa-book-open" aria-hidden="true"></i> ' + esc(app.libroLabel) + '</button>' : '') +
+        (app.puedeNotaInterna() ? '<button type="button" class="cx-btn" data-cx-ni="' + cor + '"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> ' + (ni || app.notas(cor).length ? 'Responder nota interna' : 'Agregar nota interna') + '</button>' : '') +
         '</div>';
-      var notas = app.notas(cor);
+      var clave = function (x) { return fecha(x.fechaCreacion).split('-').reverse().join('') + String(x.horaCreacion || ''); };
+      var notas = app.notas(cor).slice().sort(function (a, b) { return clave(a).localeCompare(clave(b)); });
       if (notas.length) {
-        html += '<p class="cx-h">Notas (' + notas.length + ')</p>' + notas.map(function (nt) {
+        html += '<p class="cx-h">Respuestas internas (' + notas.length + ')</p>' + notas.map(function (nt) {
           var resp = (Array.isArray(nt.respuestas) ? nt.respuestas : []).map(function (r) {
             return '<div class="cx-nota"><small>' + esc([(r && (r.autor || r.conserje)) || '', fecha(r && r.fechaCreacion)].filter(Boolean).join(' · ')) + '</small>' + esc((r && r.texto) || '') + '</div>';
           }).join('');
@@ -28927,6 +28982,7 @@ if (typeof pcshInitLimpiezaCachePeriodica === 'function') pcshInitLimpiezaCacheP
 setTimeout(function () {
   listenNotas(function (ns) {
     notas = ns;
+    pcshNiPintar();
     pcshProgramarUiNovedades({ dash: false });
   });
 }, 450);
