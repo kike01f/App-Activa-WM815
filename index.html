@@ -169,13 +169,13 @@
       border-color: var(--blue-400);
       box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue-500) 22%, transparent);
     }
-    #mainApp button:not(.sidebar-btn):not(.chat-send):not(.chat-emoji-toggle):not(.chat-cita-nov-toggle):not(.cg-nov-dest-item):not(.pcsh-dash-tile--btn):not(:where(#pcshAgenda button, #tabVisitas :is(.vx-stat, .vx-chip, .vx-modo-btn, .pcsh-cupo-card))),
+    #mainApp button:not(.sidebar-btn):not(.chat-send):not(.chat-emoji-toggle):not(.chat-cita-nov-toggle):not(.cg-nov-dest-item):not(.pcsh-dash-tile--btn):not(:where(#pcshAgenda button, #tabVisitas :is(.vx-stat, .vx-chip, .vx-modo-btn, .pcsh-cupo-card), #tabAusencia button, #pcshAusBanner button, #tabResidentes button)),
     .modal-content button {
       background: var(--blue-500); color: var(--on-accent); border: none; font-weight: 700; cursor: pointer;
       padding: 0.55rem 1rem; border-radius: 8px; font-family: inherit;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
     }
-    #mainApp button:not(.sidebar-btn):not(.chat-send):not(.chat-emoji-toggle):not(.chat-cita-nov-toggle):not(.cg-nov-dest-item):not(.pcsh-dash-tile--btn):not(:where(#pcshAgenda button, #tabVisitas :is(.vx-stat, .vx-chip, .vx-modo-btn, .pcsh-cupo-card))):hover,
+    #mainApp button:not(.sidebar-btn):not(.chat-send):not(.chat-emoji-toggle):not(.chat-cita-nov-toggle):not(.cg-nov-dest-item):not(.pcsh-dash-tile--btn):not(:where(#pcshAgenda button, #tabVisitas :is(.vx-stat, .vx-chip, .vx-modo-btn, .pcsh-cupo-card), #tabAusencia button, #pcshAusBanner button, #tabResidentes button)):hover,
     .modal-content button:hover { background: var(--blue-400); }
     .msg { margin: 10px 0; padding: 10px; border-radius: 10px; font-weight: 600; text-align: center; max-width: 420px; margin-left: auto; margin-right: auto; }
     /* Avisos siempre visibles en el campo visual (no quedan fuera al hacer scroll) */
@@ -3050,6 +3050,54 @@
     #tabAusencia select#cg-aus-mode, #tabAusencia select#cg-aus-phrase {
       width: 100%; max-width: 100%; padding: 0.45rem 0.55rem; border-radius: 8px; background: var(--input-bg); color: var(--text-main); border: 1px solid var(--input-border); font: inherit;
     }
+    #pcshAusBanner {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem 0.75rem;
+      margin: 0 0 0.75rem; padding: 0.65rem 0.8rem; border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      background: linear-gradient(135deg, rgba(180, 83, 9, 0.35), rgba(15, 23, 42, 0.2));
+      color: var(--text-main);
+    }
+    #pcshAusBanner[hidden] { display: none !important; }
+    #pcshAusBanner p { margin: 0; flex: 1 1 12rem; font-size: 0.86rem; line-height: 1.35; }
+    #pcshAusBanner strong { display: block; font-size: 0.92rem; }
+    #pcshAusBanner button, #tabAusencia button {
+      appearance: none; border: 1px solid var(--border); background: var(--input-bg); color: var(--text-main);
+      border-radius: 10px; font: inherit; font-weight: 700; cursor: pointer; padding: 0.55rem 0.85rem;
+    }
+    #pcshAusBanner button:hover, #tabAusencia button:hover { border-color: #a5b4fc; }
+    #pcshAusBanner .aus-btn-back, #tabAusencia .aus-btn-back { background: #047857; border-color: #059669; color: #ecfdf5; }
+    #tabAusencia .aus-btn-go { background: #b45309; border-color: #d97706; color: #fff7ed; min-height: 2.7rem; font-size: 1rem; }
+    #tabAusencia .aus-btn-go:disabled, #tabAusencia .aus-btn-listen:disabled { opacity: 0.5; cursor: not-allowed; }
+    #tabAusencia .aus-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr); gap: 0.75rem; align-items: start; }
+    #tabAusencia .aus-hero, #tabAusencia .aus-card {
+      border: 1px solid var(--border); border-radius: 14px; background: var(--card-color, var(--input-bg)); padding: 0.9rem 1rem;
+    }
+    #tabAusencia .aus-hero.is-on { border-color: rgba(251, 191, 36, 0.6); box-shadow: inset 0 3px 0 #f59e0b; }
+    #tabAusencia .aus-kicker { margin: 0 0 0.2rem; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); }
+    #tabAusencia .aus-hero h2 { margin: 0; font-size: 1.35rem; line-height: 1.2; }
+    #tabAusencia .aus-hero-text { margin: 0.4rem 0 0; color: var(--text-secondary); font-size: 0.88rem; line-height: 1.4; }
+    #tabAusencia .aus-now { margin: 0.7rem 0 0; padding: 0.55rem 0.65rem; border-radius: 10px; background: rgba(0,0,0,0.16); font-size: 0.86rem; line-height: 1.4; }
+    #tabAusencia .aus-now b { display: block; margin-bottom: 0.15rem; }
+    #tabAusencia .aus-timer { margin: 0.55rem 0 0; font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; color: #fbbf24; }
+    #tabAusencia .aus-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.8rem; }
+    #tabAusencia .aus-card h3 { margin: 0 0 0.35rem; font-size: 0.95rem; }
+    #tabAusencia .aus-help { margin: 0 0 0.65rem; color: var(--text-secondary); font-size: 0.8rem; line-height: 1.4; }
+    #tabAusencia .aus-motivos { display: flex; flex-direction: column; gap: 0.4rem; }
+    #tabAusencia .aus-motivo {
+      width: 100%; text-align: left; padding: 0.6rem 0.7rem; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--input-bg); color: var(--text-main);
+    }
+    #tabAusencia .aus-motivo.is-on { border-color: #818cf8; box-shadow: 0 0 0 1px rgba(129, 140, 248, 0.35); }
+    #tabAusencia .aus-motivo b { display: block; font-size: 0.88rem; }
+    #tabAusencia .aus-motivo small { display: block; margin-top: 0.15rem; color: var(--text-secondary); font-weight: 500; line-height: 1.35; }
+    #tabAusencia .aus-hist { display: flex; flex-direction: column; gap: 0.35rem; }
+    #tabAusencia .aus-hist-item { padding: 0.45rem 0.55rem; border-radius: 9px; background: var(--input-bg); border: 1px solid var(--border); font-size: 0.8rem; line-height: 1.35; }
+    #tabAusencia .aus-hist-item b { display: block; }
+    #tabAusencia .aus-empty-box { margin: 0; padding: 0.7rem 0.75rem; border-radius: 10px; border: 1px dashed #f59e0b; font-size: 0.86rem; line-height: 1.4; }
+    #tabAusenciaBtn.is-aus-on { box-shadow: inset 3px 0 0 #f59e0b; }
+    @media (max-width: 860px) {
+      #tabAusencia .aus-layout { grid-template-columns: 1fr; }
+    }
     #pcsh-admin-aus-card table { width: 100%; border-collapse: collapse; font-size: calc(0.78rem * var(--cg-table-fs)); }
     #pcsh-admin-aus-card th, #pcsh-admin-aus-card td { border: 1px solid var(--border); padding: 0.4rem 0.45rem; text-align: left; vertical-align: top; }
     #pcsh-admin-aus-card th { background: var(--table-header); color: var(--accent); font-size: calc(0.6rem * var(--cg-table-fs)); text-transform: uppercase; letter-spacing: 0.03em; }
@@ -4748,6 +4796,11 @@ body.carga-bloqueada { overflow: hidden; }
     </h1>
     <p class="page-desc" id="pageDesc"></p>
   </header>
+  <div id="pcshAusBanner" hidden role="status">
+    <p><strong>Aviso de ausencia activo</strong><span id="pcshAusBannerDetalle">El mesón está anunciando que no hay atención.</span></p>
+    <button type="button" class="aus-btn-back" id="pcshAusBannerVolver">Ya volví</button>
+    <button type="button" id="pcshAusBannerIr">Ver aviso</button>
+  </div>
   <div id="msgBox" role="status" aria-live="polite" aria-relevant="additions text"></div>
 
   <div id="tabNovedades" class="pcsh-fabrica-panel">
@@ -6121,7 +6174,7 @@ body.carga-bloqueada { overflow: hidden; }
         #tabResidentes table.vlcom-units-table th:nth-child(4),
         #tabResidentes table.vlcom-units-table th:nth-child(5) { width: 14%; }
         #tabResidentes table.vlcom-units-table th:nth-child(6) { width: 10%; }
-        #tabResidentes table.vlcom-units-table th:nth-child(7) { width: 8.5rem; }
+        #tabResidentes table.vlcom-units-table th:nth-child(7) { width: 11.2rem; }
         #tabResidentes table.vlcom-units-table td {
             padding: 0.55rem 0.5rem;
             vertical-align: middle;
@@ -6235,7 +6288,7 @@ body.carga-bloqueada { overflow: hidden; }
         }
         #tabResidentes .vlcom-units-td-actions {
             white-space: nowrap;
-            width: 8.5rem;
+            width: 11.2rem;
         }
         #tabResidentes .vlcom-units-actions {
             display: inline-flex;
@@ -6410,26 +6463,257 @@ body.carga-bloqueada { overflow: hidden; }
             text-align: center;
         }
 
+        #tabResidentes .vlcom-lead {
+            margin: 4px 0 0;
+            color: var(--secondary-text);
+            font-size: 0.82rem;
+            line-height: 1.35;
+            max-width: 36rem;
+        }
+        #tabResidentes .nav-tabs { align-items: flex-start; position: relative; }
+        #tabResidentes .vlcom-mas { position: relative; flex: 1 1 100px; min-width: 0; }
+        #tabResidentes .vlcom-mas > .nav-tab { width: 100%; }
+        #tabResidentes .vlcom-mas-menu {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 6px);
+            z-index: 8;
+            min-width: 13.5rem;
+            padding: 6px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--card-color);
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        #tabResidentes .vlcom-mas-menu[hidden] { display: none !important; }
+        #tabResidentes .vlcom-mas-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            text-align: left;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--primary-text);
+            font: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        #tabResidentes .vlcom-mas-item:hover,
+        #tabResidentes .vlcom-mas-item.active {
+            background: color-mix(in srgb, var(--blue-500) 16%, var(--card-color));
+            border-color: color-mix(in srgb, var(--blue-500) 40%, var(--border-color));
+        }
+        #tabResidentes .vlcom-busca {
+            margin: 0 0 12px;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+        }
+        #tabResidentes .vlcom-busca label {
+            display: block;
+            margin: 0 0 6px;
+            font-weight: 700;
+            color: var(--primary-text);
+            font-size: 0.92rem;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+        #tabResidentes .vlcom-busca-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: stretch;
+        }
+        #tabResidentes .vlcom-busca-row .form-input {
+            flex: 1 1 16rem;
+            min-width: 0;
+            margin: 0;
+            padding: 10px 12px;
+            font-size: 0.95rem;
+        }
+        #tabResidentes .vlcom-busca-hint {
+            margin: 8px 0 0;
+            color: var(--secondary-text);
+            font-size: 0.8rem;
+            line-height: 1.35;
+        }
+        #tabResidentes .vlcom-busca-cards {
+            display: grid;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        #tabResidentes .vlcom-busca-cards[hidden] { display: none !important; }
+        #tabResidentes .vlcom-hit {
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--card-color);
+        }
+        #tabResidentes .vlcom-hit-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+        #tabResidentes .vlcom-hit-num {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--primary-text);
+        }
+        #tabResidentes .vlcom-hit-why {
+            margin: 2px 0 0;
+            color: var(--secondary-text);
+            font-size: 0.76rem;
+        }
+        #tabResidentes .vlcom-hit-people {
+            margin: 8px 0 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 4px;
+        }
+        #tabResidentes .vlcom-hit-people li {
+            font-size: 0.82rem;
+            color: var(--primary-text);
+            line-height: 1.35;
+        }
+        #tabResidentes .vlcom-hit-people span { color: var(--secondary-text); }
+        #tabResidentes .vlcom-hit-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        #tabResidentes .vlcom-resumen {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            margin: 0 0 12px;
+        }
+        #tabResidentes .vlcom-resumen div {
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+        }
+        #tabResidentes .vlcom-resumen strong {
+            display: block;
+            font-size: 1.05rem;
+            color: var(--blue-400);
+        }
+        #tabResidentes .vlcom-resumen span {
+            color: var(--secondary-text);
+            font-size: 0.74rem;
+        }
+        #tabResidentes .vlcom-registro,
+        #tabResidentes .vlcom-herramientas {
+            margin: 0 0 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            background: var(--card-color);
+            padding: 0;
+        }
+        #tabResidentes .vlcom-registro > summary,
+        #tabResidentes .vlcom-herramientas > summary {
+            cursor: pointer;
+            padding: 12px 14px;
+            font-weight: 700;
+            color: var(--primary-text);
+            list-style: none;
+        }
+        #tabResidentes .vlcom-registro > summary::-webkit-details-marker,
+        #tabResidentes .vlcom-herramientas > summary::-webkit-details-marker { display: none; }
+        #tabResidentes .vlcom-registro > summary::before,
+        #tabResidentes .vlcom-herramientas > summary::before {
+            content: '▸';
+            display: inline-block;
+            margin-right: 8px;
+            color: var(--blue-400);
+        }
+        #tabResidentes .vlcom-registro[open] > summary::before,
+        #tabResidentes .vlcom-herramientas[open] > summary::before { content: '▾'; }
+        #tabResidentes .vlcom-registro .form-section,
+        #tabResidentes .vlcom-herramientas-body { margin: 0; border: 0; padding: 0 14px 14px; }
+        #tabResidentes .vlcom-nota {
+            margin: 0 0 10px;
+            color: var(--secondary-text);
+            font-size: 0.82rem;
+            line-height: 1.4;
+        }
+        #tabResidentes .vlcom-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 0 0 10px;
+        }
+        #tabResidentes .vlcom-chip {
+            border: 1px solid var(--border-color);
+            background: var(--surface-color);
+            color: var(--primary-text);
+            border-radius: 999px;
+            padding: 5px 10px;
+            font: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        #tabResidentes .vlcom-chip.is-on {
+            background: var(--blue-500);
+            color: var(--on-accent);
+            border-color: var(--blue-500);
+        }
+        #tabResidentes .vlcom-units-quien {
+            display: block;
+            margin-top: 2px;
+            color: var(--secondary-text);
+            font-size: 0.72rem;
+            line-height: 1.3;
+            max-width: 14rem;
+        }
+        #tabResidentes button.vlcom-units-num {
+            background: transparent;
+            border: 0;
+            padding: 0;
+            color: var(--blue-400);
+            font: inherit;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-align: left;
+        }
+        #tabResidentes .vlcom-guardado {
+            margin: 10px 0 0;
+            color: var(--secondary-text);
+            font-size: 0.78rem;
+        }
+        @media (max-width: 720px) {
+            #tabResidentes .vlcom-resumen { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            #tabResidentes .vlcom-mas { flex: 1 1 calc(50% - 6px); }
+        }
+
     </style>
 <div class="pcsh-vlcom-portal">
 <div class="container">
         <header class="header">
             <div class="logo" aria-hidden="true"><i class="fa-solid fa-building"></i></div>
-            <h1>Portal de Residentes - Edificio WM815</h1>
+            <div>
+                <h1>Residentes</h1>
+                <p class="vlcom-lead">Busque un departamento, una persona, un teléfono o una patente. La ficha muestra quién vive ahí y cómo contactarlo.</p>
+            </div>
         </header>
         
-        <nav class="nav-tabs" role="tablist" aria-label="Secciones del portal de residentes">
+        <nav class="nav-tabs" role="tablist" aria-label="Secciones de residentes">
             <button type="button" class="nav-tab active" id="vlcom-tab-units" data-tab="units" role="tab" aria-selected="true" aria-controls="units">
-                <span class="nav-tab-ic" aria-hidden="true"><i class="fa-solid fa-clipboard-list"></i></span>
-                <span class="nav-tab-lbl">Unidades</span>
+                <span class="nav-tab-ic" aria-hidden="true"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <span class="nav-tab-lbl">Buscar</span>
             </button>
             <button type="button" class="nav-tab" id="vlcom-tab-residents" data-tab="residents" role="tab" aria-selected="false" aria-controls="residents" tabindex="-1">
                 <span class="nav-tab-ic" aria-hidden="true"><i class="fa-solid fa-users"></i></span>
-                <span class="nav-tab-lbl">Residentes</span>
-            </button>
-            <button type="button" class="nav-tab" id="vlcom-tab-owners" data-tab="owners" role="tab" aria-selected="false" aria-controls="owners" tabindex="-1">
-                <span class="nav-tab-ic" aria-hidden="true"><i class="fa-solid fa-house-user"></i></span>
-                <span class="nav-tab-lbl">Propietarios</span>
+                <span class="nav-tab-lbl">Personas</span>
             </button>
             <button type="button" class="nav-tab" id="vlcom-tab-building" data-tab="building" role="tab" aria-selected="false" aria-controls="building" tabindex="-1">
                 <span class="nav-tab-ic" aria-hidden="true"><i class="fa-solid fa-building"></i></span>
@@ -6439,49 +6723,48 @@ body.carga-bloqueada { overflow: hidden; }
                 <span class="nav-tab-ic" aria-hidden="true"><i class="fa-solid fa-car"></i></span>
                 <span class="nav-tab-lbl">Estacionamiento</span>
             </button>
-            <button type="button" class="nav-tab" id="vlcom-tab-stats" data-tab="stats" role="tab" aria-selected="false" aria-controls="stats" tabindex="-1">
-                <span class="nav-tab-ic" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
-                <span class="nav-tab-lbl">Estadística</span>
-            </button>
-            <button type="button" class="nav-tab" id="vlcom-tab-formerResidents" data-tab="formerResidents" role="tab" aria-selected="false" aria-controls="formerResidents" tabindex="-1">
-                <span class="nav-tab-ic" aria-hidden="true"><i class="fa-solid fa-box-archive"></i></span>
-                <span class="nav-tab-lbl">Residentes anteriores</span>
-            </button>
+            <div class="vlcom-mas" id="vlcomMas">
+                <button type="button" class="nav-tab" id="vlcomMasBtn" aria-expanded="false" aria-controls="vlcomMasMenu" aria-haspopup="true">
+                    <span class="nav-tab-ic" aria-hidden="true"><i class="fa-solid fa-ellipsis"></i></span>
+                    <span class="nav-tab-lbl" id="vlcomMasLbl">Más</span>
+                </button>
+                <div id="vlcomMasMenu" class="vlcom-mas-menu" hidden role="menu">
+                    <button type="button" class="vlcom-mas-item" id="vlcom-tab-owners" data-tab="owners" role="menuitem" aria-controls="owners">
+                        <i class="fa-solid fa-house-user" aria-hidden="true"></i> Propietarios
+                    </button>
+                    <button type="button" class="vlcom-mas-item" id="vlcom-tab-stats" data-tab="stats" role="menuitem" aria-controls="stats">
+                        <i class="fa-solid fa-chart-line" aria-hidden="true"></i> Resumen
+                    </button>
+                    <button type="button" class="vlcom-mas-item" id="vlcom-tab-formerResidents" data-tab="formerResidents" role="menuitem" aria-controls="formerResidents">
+                        <i class="fa-solid fa-box-archive" aria-hidden="true"></i> Quienes se fueron
+                    </button>
+                </div>
+            </div>
         </nav>
 
         <!-- Units Tab -->
         <div id="units" class="tab-content active" role="tabpanel" aria-labelledby="vlcom-tab-units" aria-hidden="false">
-            
-            <!-- Resumen General -->
-            <div style="margin-bottom: 10px; padding: 12px; background: var(--card-color); border-radius: 8px; border: 1px solid var(--border-color);">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                    <h4 style="color: var(--accent-color); margin: 0; font-size: 1.1rem;"><i class="fa-solid fa-chart-pie" aria-hidden="true"></i> Resumen General</h4>
-                    <button type="button" onclick="forceUpdateStats()" class="btn btn-primary" style="font-size: 0.85rem; padding: 6px 12px;">
-                        <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Actualizar
-                    </button>
+            <div class="vlcom-busca">
+                <label for="unitsFilter">Buscar unidad o persona</label>
+                <div class="vlcom-busca-row">
+                    <input type="search" id="unitsFilter" class="form-input" placeholder="Departamento, nombre, teléfono, patente o estacionamiento" autocomplete="off" oninput="updateUnitsTable()">
+                    <button type="button" class="btn btn-secondary" id="vlcomBtnRegistrar">Registrar unidad</button>
                 </div>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px;">
-                    <div style="background: var(--surface-color); padding: 10px; border-radius: 6px; border: 1px solid var(--border-color);">
-                        <div style="font-size: 1.3rem; font-weight: bold; color: var(--accent-color);" id="totalUnits">0</div>
-                        <div style="color: var(--secondary-text); font-size: 0.85rem;">Total Unidades</div>
-                    </div>
-                    <div style="background: var(--surface-color); padding: 10px; border-radius: 6px; border: 1px solid var(--border-color);">
-                        <div style="font-size: 1.3rem; font-weight: bold; color: var(--success-color);" id="occupiedUnits">0</div>
-                        <div style="color: var(--secondary-text); font-size: 0.85rem;">Unidades Ocupadas</div>
-                    </div>
-                    <div style="background: var(--surface-color); padding: 10px; border-radius: 6px; border: 1px solid var(--border-color);">
-                        <div style="font-size: 1.3rem; font-weight: bold; color: var(--info-color);" id="totalResidents">0</div>
-                        <div style="color: var(--secondary-text); font-size: 0.85rem;">Total Residentes</div>
-                    </div>
-                    <div style="background: var(--surface-color); padding: 10px; border-radius: 6px; border: 1px solid var(--border-color);">
-                        <div style="font-size: 1.3rem; font-weight: bold; color: var(--warning-color);" id="totalOwners">0</div>
-                        <div style="color: var(--secondary-text); font-size: 0.85rem;">Total Propietarios</div>
-                    </div>
-                </div>
+                <p class="vlcom-busca-hint" id="vlcomBuscaHint">Escriba un departamento, un nombre, un teléfono o una patente.</p>
+                <div id="vlcomBuscaResultados" class="vlcom-busca-cards" hidden></div>
+            </div>
+            <div class="vlcom-resumen" aria-label="Resumen del edificio">
+                <div><strong id="totalUnits">0</strong><span>Unidades</span></div>
+                <div><strong id="occupiedUnits">0</strong><span>Ocupadas</span></div>
+                <div><strong id="totalResidents">0</strong><span>Personas</span></div>
+                <div><strong id="totalOwners">0</strong><span>Propietarios</span></div>
             </div>
 
+            <details class="vlcom-registro" id="vlcomRegistroBox">
+            <summary>Registrar o editar una unidad</summary>
             <section class="form-section">
-                <h3><i class="fa-solid fa-file-pen" aria-hidden="true"></i> Registro de Nueva Unidad</h3>
+                <h3><i class="fa-solid fa-file-pen" aria-hidden="true"></i> Datos de la unidad</h3>
+                <p class="vlcom-nota">Use este formulario cuando llega una unidad nueva o hay que corregir datos. Para consultar, use la búsqueda de arriba.</p>
                 <form id="unitForm">
                     <div class="form-row">
                         <div class="form-group">
@@ -6560,12 +6843,11 @@ body.carga-bloqueada { overflow: hidden; }
                     <button type="submit" class="btn btn-primary" title="Registrar unidad" aria-label="Registrar unidad"><i class="fa-solid fa-check" aria-hidden="true"></i><span class="btn-txt">Registrar Unidad</span></button>
                 </form>
             </section>
+            </details>
 
             <section class="form-section">
-                <h3><i class="fa-solid fa-table-list" aria-hidden="true"></i> Unidades Registradas</h3>
-                <div style="margin-bottom: 10px;">
-                    <input type="text" id="unitsFilter" class="form-input" placeholder="Filtrar: assetplan, entregada, doble, número, patente…" style="width: 100%; max-width: 500px; padding: 8px; font-size: 0.9rem;" oninput="updateUnitsTable()">
-                </div>
+                <h3><i class="fa-solid fa-table-list" aria-hidden="true"></i> Unidades</h3>
+                <p class="vlcom-nota">Pulse el número para abrir la ficha. Ahí ve teléfonos, correos y quiénes viven en el departamento.</p>
                 <div class="table-container vlcom-units-wrap" role="region" aria-label="Unidades registradas">
                     <table class="data-table vlcom-units-table">
                         <thead>
@@ -6585,23 +6867,33 @@ body.carga-bloqueada { overflow: hidden; }
                 <div id="unitsEmptyState" class="empty-state" style="padding: 20px 16px;">
                     <div class="icon" style="font-size: 1.8rem; margin-bottom: 8px;" aria-hidden="true"><i class="fa-solid fa-house"></i></div>
                     <h3 style="font-size: 1rem; margin-bottom: 4px;">No hay unidades registradas</h3>
-                    <p style="font-size: 0.85rem;">Registra la primera unidad usando el formulario superior</p>
+                    <p style="font-size: 0.85rem;">Pulse «Registrar unidad» para cargar la primera.</p>
                 </div>
             </section>
-
-            <!-- Botones de exportación al final de la pestaña principal -->
-            <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px;">
-                <button type="button" id="exportExcelBtn" class="btn btn-secondary" style="width: auto; display: inline-flex;" title="Exportar a Excel" aria-label="Exportar a Excel"><i class="fa-solid fa-file-export" aria-hidden="true"></i><span class="btn-txt">Exportar a Excel</span></button>
-                <button type="button" id="syncCloudBtn" class="btn btn-primary" style="width: auto; display: inline-flex;" title="Guardar datos" aria-label="Guardar datos"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span class="btn-txt">Guardar datos</span></button>
-            </div>
+            <p class="vlcom-guardado">Los cambios se guardan solos al registrar o editar.</p>
+            <details class="vlcom-herramientas">
+                <summary>Herramientas</summary>
+                <div class="vlcom-herramientas-body" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" id="exportExcelBtn" class="btn btn-secondary" style="width: auto; display: inline-flex;" title="Exportar a Excel" aria-label="Exportar a Excel"><i class="fa-solid fa-file-export" aria-hidden="true"></i><span class="btn-txt">Exportar a Excel</span></button>
+                    <button type="button" id="syncCloudBtn" class="btn btn-secondary" style="width: auto; display: inline-flex;" title="Guardar ahora" aria-label="Guardar ahora"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span class="btn-txt">Guardar ahora</span></button>
+                </div>
+            </details>
         </div>
 
         <!-- Residents Tab -->
         <div id="residents" class="tab-content" role="tabpanel" aria-labelledby="vlcom-tab-residents" aria-hidden="true">
             <section class="form-section">
-                <h3><i class="fa-solid fa-users" aria-hidden="true"></i> Lista de Residentes</h3>
+                <h3><i class="fa-solid fa-users" aria-hidden="true"></i> Personas del edificio</h3>
+                <p class="vlcom-nota">Aquí está la lista completa. Para una consulta rápida del mesón, use Buscar.</p>
+                <div class="vlcom-chips" id="vlcomTipoChips" role="group" aria-label="Filtrar por tipo">
+                    <button type="button" class="vlcom-chip is-on" data-tipo="">Todas</button>
+                    <button type="button" class="vlcom-chip" data-tipo="Propietario">Propietarios</button>
+                    <button type="button" class="vlcom-chip" data-tipo="Arrendatario">Arrendatarios</button>
+                    <button type="button" class="vlcom-chip" data-tipo="Familiar">Familiares</button>
+                    <button type="button" class="vlcom-chip" data-tipo="Visita Autorizada">Visitas autorizadas</button>
+                </div>
                 <div style="margin-bottom: 10px;">
-                    <input type="text" id="residentsFilter" class="form-input" placeholder="Filtrar residentes: nombre, unidad, RUT, patente, modelo, color…" style="width: 100%; max-width: 500px; padding: 8px; font-size: 0.9rem;" oninput="updateResidentsTable()">
+                    <input type="search" id="residentsFilter" class="form-input" placeholder="Nombre, unidad, teléfono, RUT o patente" style="width: 100%; max-width: 500px; padding: 8px; font-size: 0.9rem;" oninput="updateResidentsTable()">
                 </div>
                 <div class="table-container">
                     <table class="data-table">
@@ -6624,24 +6916,29 @@ body.carga-bloqueada { overflow: hidden; }
                 <div id="residentsEmptyState" class="empty-state" style="padding: 20px 16px;">
                     <div class="icon" style="font-size: 1.8rem; margin-bottom: 8px;" aria-hidden="true"><i class="fa-solid fa-users"></i></div>
                     <h3 style="font-size: 1rem; margin-bottom: 4px;">No hay residentes registrados</h3>
-                    <p style="font-size: 0.85rem;">Los residentes aparecerán aquí cuando registres unidades</p>
+                    <p style="font-size: 0.85rem;">Las personas aparecen aquí cuando hay unidades registradas.</p>
                 </div>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; align-items: center;">
-                    <button type="button" id="exportResidentsExcelBtn" class="btn btn-primary" style="width: auto; display: inline-flex;" title="Exportar a Excel" aria-label="Exportar a Excel"><i class="fa-solid fa-file-excel" aria-hidden="true"></i><span class="btn-txt">Exportar a Excel</span></button>
-                    <button type="button" id="importResidentsExcelBtn" class="btn btn-secondary" style="width: auto; display: inline-flex;" title="Importar desde Excel" aria-label="Importar desde Excel"><i class="fa-solid fa-file-import" aria-hidden="true"></i><span class="btn-txt">Importar desde Excel</span></button>
-                    <button type="button" id="pcshPushGestionWmBtn" class="btn btn-primary" style="width: auto; display: inline-flex;" title="Enviar unidades a Gestión WM" aria-label="Enviar unidades a Gestión WM"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i><span class="btn-txt">Enviar unidades a Gestión WM</span></button>
-                    <button type="button" id="pcshPullGestionWmBtn" class="btn btn-secondary" style="width: auto; display: inline-flex;" title="Traer desde Gestión WM" aria-label="Traer desde Gestión WM"><i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i><span class="btn-txt">Traer desde Gestión WM</span></button>
-                    <button type="button" class="btn btn-info" style="width: auto; display: inline-flex;" onclick="document.getElementById('importJsonFile').click()" title="Importar JSON (unidades)" aria-label="Importar JSON (unidades)"><i class="fa-solid fa-file-code" aria-hidden="true"></i><span class="btn-txt">Importar JSON (unidades)</span></button>
-                    <button type="button" id="vlcomClearAllDataBtn" class="btn btn-danger" style="width: auto; display: inline-flex;" title="Limpiar todos los registros" aria-label="Limpiar todos los registros"><i class="fa-solid fa-trash" aria-hidden="true"></i><span class="btn-txt">Limpiar todos los registros</span></button>
-                    <input type="file" id="importResidentsExcelFile" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="display:none" aria-hidden="true" />
-                </div>
+                <details class="vlcom-herramientas" style="margin-top: 12px;">
+                    <summary>Herramientas de administración</summary>
+                    <p class="vlcom-nota">Estas acciones son para carga o respaldo. El mesón no las necesita para atender.</p>
+                    <div class="vlcom-herramientas-body" style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                        <button type="button" id="exportResidentsExcelBtn" class="btn btn-secondary" style="width: auto; display: inline-flex;" title="Exportar a Excel" aria-label="Exportar a Excel"><i class="fa-solid fa-file-excel" aria-hidden="true"></i><span class="btn-txt">Exportar a Excel</span></button>
+                        <button type="button" id="importResidentsExcelBtn" class="btn btn-secondary" style="width: auto; display: inline-flex;" title="Importar desde Excel" aria-label="Importar desde Excel"><i class="fa-solid fa-file-import" aria-hidden="true"></i><span class="btn-txt">Importar desde Excel</span></button>
+                        <button type="button" id="pcshPushGestionWmBtn" class="btn btn-secondary" style="width: auto; display: inline-flex;" title="Enviar unidades a Gestión WM" aria-label="Enviar unidades a Gestión WM"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i><span class="btn-txt">Enviar a Gestión</span></button>
+                        <button type="button" id="pcshPullGestionWmBtn" class="btn btn-secondary" style="width: auto; display: inline-flex;" title="Traer desde Gestión WM" aria-label="Traer desde Gestión WM"><i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i><span class="btn-txt">Traer desde Gestión</span></button>
+                        <button type="button" class="btn btn-secondary" style="width: auto; display: inline-flex;" onclick="document.getElementById('importJsonFile').click()" title="Importar JSON de unidades" aria-label="Importar JSON de unidades"><i class="fa-solid fa-file-code" aria-hidden="true"></i><span class="btn-txt">Importar respaldo</span></button>
+                        <button type="button" id="vlcomClearAllDataBtn" class="btn btn-danger" style="width: auto; display: inline-flex;" title="Borrar todos los registros" aria-label="Borrar todos los registros"><i class="fa-solid fa-trash" aria-hidden="true"></i><span class="btn-txt">Borrar todos los registros</span></button>
+                        <input type="file" id="importResidentsExcelFile" accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel" style="display:none" aria-hidden="true" />
+                    </div>
+                </details>
             </section>
         </div>
 
         <!-- Owners Tab -->
         <div id="owners" class="tab-content" role="tabpanel" aria-labelledby="vlcom-tab-owners" aria-hidden="true">
             <section class="form-section">
-                <h3><i class="fa-solid fa-house-user" aria-hidden="true"></i> Lista de Propietarios</h3>
+                <h3><i class="fa-solid fa-house-user" aria-hidden="true"></i> Propietarios</h3>
+                <p class="vlcom-nota">Dueños de cada unidad, incluidos los de departamentos en arriendo. Para llamar o ver la ficha, búsquelos en Buscar.</p>
                 <div style="margin-bottom: 10px;">
                     <input type="text" id="ownersFilter" class="form-input" placeholder="Filtrar propietarios…" style="width: 100%; max-width: 500px; padding: 8px; font-size: 0.9rem;" oninput="updateOwnersTable()">
                 </div>
@@ -6804,7 +7101,7 @@ body.carga-bloqueada { overflow: hidden; }
                     <h3 style="margin: 0; display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Avance de Registro de Propietarios</h3>
                     <div style="display: flex; gap: 10px; flex-wrap: wrap;">
                         <button type="button" onclick="forceUpdateStats()" class="btn btn-primary" style="font-size: 0.9rem;">
-                            <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Actualizar con Datos Reales
+                            <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Actualizar
                         </button>
                     </div>
                 </div>
@@ -6834,7 +7131,7 @@ body.carga-bloqueada { overflow: hidden; }
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
                         <h4 style="color: var(--accent-color); margin: 0;"><i class="fa-solid fa-chart-column" aria-hidden="true"></i> Estadísticas Detalladas</h4>
                         <button type="button" onclick="forceUpdateStats()" class="btn btn-primary" style="font-size: 0.9rem;">
-                            <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Actualizar Estadísticas
+                            <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Actualizar
                         </button>
                     </div>
                     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 15px;">
@@ -7197,7 +7494,7 @@ body.carga-bloqueada { overflow: hidden; }
         <div id="formerResidents" class="tab-content" role="tabpanel" aria-labelledby="vlcom-tab-formerResidents" aria-hidden="true">
             <section class="form-section">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                    <h3 style="margin: 0; display: flex; align-items: center; gap: 0.45rem;"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Residentes Anteriores</h3>
+                    <h3 style="margin: 0; display: flex; align-items: center; gap: 0.45rem;"><i class="fa-solid fa-box-archive" aria-hidden="true"></i> Quienes se fueron</h3>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                         <button type="button" onclick="updateFormerResidentsTable()" class="btn btn-primary" style="font-size: 0.85rem; padding: 6px 12px;">
                             <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Actualizar
@@ -7208,12 +7505,12 @@ body.carga-bloqueada { overflow: hidden; }
                     </div>
                 </div>
                 <p style="color: var(--secondary-text); margin-bottom: 10px; font-size: 0.85rem; line-height: 1.4;">
-                    Arrendatarios y visitas autorizadas dados de salida. Puedes restaurar, eliminar individual o seleccionar múltiples.
+                    Arrendatarios y visitas autorizadas que ya salieron del edificio. Puede restaurarlos si vuelven.
                 </p>
                 <div style="margin-bottom: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                     <input type="text" id="formerResidentsFilter" class="form-input" placeholder="Filtrar por nombre, unidad, email, RUT, patente…" style="flex: 1; min-width: 200px; max-width: 500px; padding: 8px; font-size: 0.9rem;" oninput="updateFormerResidentsTable()">
-                    <button type="button" onclick="document.getElementById('importJsonFile').click()" class="btn btn-info" style="font-size: 0.85rem; padding: 8px 12px; white-space: nowrap;">
-                        <i class="fa-solid fa-folder-open" aria-hidden="true"></i> Importar desde JSON
+                    <button type="button" onclick="document.getElementById('importJsonFile').click()" class="btn btn-secondary" style="font-size: 0.85rem; padding: 8px 12px; white-space: nowrap;">
+                        <i class="fa-solid fa-folder-open" aria-hidden="true"></i> Importar respaldo
                     </button>
                     <input type="file" id="importJsonFile" accept=".json" style="display: none;" onchange="importFromJsonFile(event)">
                 </div>
@@ -7438,37 +7735,48 @@ body.carga-bloqueada { overflow: hidden; }
   </div>
 
   <div id="tabAusencia" class="pcsh-fabrica-panel cg-aus-page" style="display:none;">
-    <div class="cg-module-intro">
-      <p class="page-desc" id="cg-aus-intro" style="margin:0;color:var(--text-secondary);font-size:0.9rem;line-height:1.45;"></p>
-      <div class="cg-module-stats" aria-label="Resumen del aviso">
-        <div class="cg-stat-chip cg-stat-chip--aus"><span class="cg-stat-chip-val" id="cg-aus-chip-interval">15 s</span><span class="cg-stat-chip-lbl">Intervalo</span></div>
-        <div class="cg-stat-chip" id="cg-aus-chip-phwrap"><span class="cg-stat-chip-val" id="cg-aus-chip-nph">0</span><span class="cg-stat-chip-lbl">Frases listas</span></div>
+    <div class="aus-layout">
+      <section class="aus-hero" id="ausHero" aria-live="polite">
+        <p class="aus-kicker" id="ausKicker">Mesón</p>
+        <h2 id="ausHeroTitulo">Mesón con atención</h2>
+        <p class="aus-hero-text" id="ausHeroTexto">Si sale del mesón, elija el motivo y pulse Salgo del mesón. El aviso se repite en voz alta hasta que marque que ya volvió.</p>
+        <p class="aus-timer" id="ausTimer" hidden>0 min</p>
+        <div class="aus-now" id="ausNow" hidden></div>
+        <div class="aus-actions">
+          <button type="button" class="aus-btn-go" id="ausBtnSalir">Salgo del mesón</button>
+          <button type="button" class="aus-btn-back" id="ausBtnVolver" hidden>Ya volví</button>
+          <button type="button" class="aus-btn-listen" id="ausBtnEscuchar">Escuchar este aviso</button>
+        </div>
+        <p class="aus-hero-text" id="ausVozAviso" hidden>Este navegador no puede leer el aviso en voz alta. El registro de ausencia igual queda guardado.</p>
+      </section>
+      <div>
+        <section class="aus-card">
+          <h3>Qué debe escuchar quien llegue</h3>
+          <p class="aus-help" id="ausMotivoAyuda">Elija un motivo. Puede escucharlo antes de salir.</p>
+          <div class="aus-motivos" id="ausMotivos"></div>
+          <p class="aus-empty-box" id="cg-aus-empty" hidden><strong>No hay avisos cargados.</strong> <span id="cg-aus-empty-detail"></span></p>
+        </section>
+        <section class="aus-card" style="margin-top:0.75rem;">
+          <h3>Últimas ausencias</h3>
+          <p class="aus-help">Queda la hora, el motivo y cuánto tiempo estuvo activo el aviso.</p>
+          <div class="aus-hist" id="ausHistorial"></div>
+        </section>
       </div>
     </div>
-    <div id="cg-aus-empty" class="cg-aus-empty" style="display:none;" role="status"><span aria-hidden="true" style="font-size:1.2rem">⚠️</span><div><strong>Sin frases configuradas.</strong> <span id="cg-aus-empty-detail"></span></div></div>
-    <div class="card cg-card-accent--aus">
-      <div class="card-h"><h3 style="margin:0;display:flex;align-items:center;gap:0.35rem"><i class="fa-solid fa-sliders" aria-hidden="true" style="opacity:0.9"></i> <span id="cg-aus-card-head">Control del aviso</span></h3></div>
-      <div class="card-b">
-        <div class="cg-aus-form-section">
-          <p class="cg-form-block-title" style="margin:0 0 0.5rem;font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-secondary);">Qué se reproduce</p>
-          <div class="form-group" style="max-width:100%;margin-bottom:0.65rem">
-            <label for="cg-aus-mode">Modo</label>
-            <select id="cg-aus-mode">
-              <option value="rotate">Rotar todas las frases (cada 15 s, siguiente mensaje)</option>
-              <option value="one">Una sola frase (elija abajo)</option>
-            </select>
-          </div>
-          <div class="form-group" style="max-width:100%;margin-bottom:0" id="cg-aus-one-wrap">
-            <label for="cg-aus-phrase">Frase fija</label>
-            <select id="cg-aus-phrase"></select>
-          </div>
-        </div>
-        <div class="cg-aus-toggle-panel">
-          <label for="cg-aus-enabled"><input type="checkbox" id="cg-aus-enabled" /><span>Aviso sonoro activo</span></label>
-          <p class="cg-aus-toggle-hint">Si está marcado, el mensaje se repite cada <strong><span id="cg-aus-hint-secs">15</span> s</strong> mientras esta pestaña siga abierta.</p>
-        </div>
-        <p id="cg-aus-status" class="cg-aus-status-msg" aria-live="polite"></p>
-      </div>
+    <div hidden>
+      <p id="cg-aus-intro"></p>
+      <span id="cg-aus-chip-interval">15 s</span>
+      <span id="cg-aus-chip-nph">0</span>
+      <span id="cg-aus-chip-phwrap"></span>
+      <span id="cg-aus-card-head"></span>
+      <span id="cg-aus-hint-secs">15</span>
+      <select id="cg-aus-mode">
+        <option value="rotate">Rotar</option>
+        <option value="one">Una frase</option>
+      </select>
+      <div id="cg-aus-one-wrap"><select id="cg-aus-phrase"></select></div>
+      <input type="checkbox" id="cg-aus-enabled" />
+      <p id="cg-aus-status"></p>
     </div>
   </div>
 
@@ -7640,7 +7948,7 @@ body.carga-bloqueada { overflow: hidden; }
     <div class="card">
       <div class="card-h"><h3><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true" style="margin-right:0.35rem;opacity:0.9"></i>IA del resumen diario</h3></div>
       <div class="card-b">
-        <p class="page-desc" style="margin:0 0 0.55rem;line-height:1.45">Opcional. Si configura una clave de Gemini, el resumen ejecutivo se genera con un modelo de IA. Si la deja vacía, se usa el analizador local (sin costo y sin enviar el libro a un servicio externo).</p>
+        <p class="page-desc" style="margin:0 0 0.55rem;line-height:1.45">Opcional. Si configura una clave de Gemini, el resumen ejecutivo y Arturito, en el chat de Conserjería y de Gestión, pueden redactar con ese modelo. Si la deja vacía, ambos siguen funcionando con el análisis local, sin enviar la información a un servicio externo.</p>
         <div class="form-group">
           <label for="pcshResumenGeminiKey">Clave de API de Gemini</label>
           <input type="password" id="pcshResumenGeminiKey" autocomplete="off" placeholder="AIza…">
@@ -10331,6 +10639,7 @@ function pcshNotifyAusenciaAlertaLive(activa) {
     } catch (e2) {}
   }
   if (typeof pcshRenderDashboard === 'function') pcshRenderDashboard();
+  if (typeof pcshAusPintarBanner === 'function') pcshAusPintarBanner();
 }
 
 function pcshInitAusenciaDashboardBridge() {
@@ -16906,16 +17215,17 @@ function pcshAbsenceRuntimeKey() { return 'pcsh_absenceAlertRuntime'; }
 function pcshReadAbsenceAlertRuntime() {
   try {
     var raw = sessionStorage.getItem(pcshAbsenceRuntimeKey());
-    if (!raw) return { enabled: false, mode: 'rotate', phraseId: '', idx: 0 };
+    if (!raw) return { enabled: false, mode: 'one', phraseId: '', idx: 0, since: 0 };
     var o = JSON.parse(raw);
     return {
       enabled: !!o.enabled,
       mode: o.mode === 'one' ? 'one' : 'rotate',
       phraseId: o.phraseId != null ? String(o.phraseId) : '',
-      idx: typeof o.idx === 'number' && o.idx === o.idx ? Math.max(0, Math.floor(o.idx)) : 0
+      idx: typeof o.idx === 'number' && o.idx === o.idx ? Math.max(0, Math.floor(o.idx)) : 0,
+      since: typeof o.since === 'number' && isFinite(o.since) ? o.since : 0
     };
   } catch (eR) {
-    return { enabled: false, mode: 'rotate', phraseId: '', idx: 0 };
+    return { enabled: false, mode: 'one', phraseId: '', idx: 0, since: 0 };
   }
 }
 function pcshWriteAbsenceAlertRuntime(st) {
@@ -17107,6 +17417,121 @@ function pcshSpeakAnnouncementText(text) {
   return true;
 }
 
+function pcshAusFraseElegida() {
+  var phrases = loadAbsencePhrases();
+  var modeEl = document.getElementById('cg-aus-mode');
+  var phraseEl = document.getElementById('cg-aus-phrase');
+  var rt = pcshReadAbsenceAlertRuntime();
+  if (!phrases.length) return null;
+  if ((modeEl && modeEl.value === 'rotate') || (!modeEl && rt.mode === 'rotate')) {
+    var idx = rt.idx % phrases.length;
+    return { id: '__rotate', label: 'Rotar todos los avisos', text: phrases[idx].text };
+  }
+  var pid = phraseEl && phraseEl.value ? phraseEl.value : rt.phraseId;
+  var i;
+  for (i = 0; i < phrases.length; i++) if (phrases[i].id === pid) return phrases[i];
+  return phrases[0];
+}
+function pcshAusTiempoActivo() {
+  var rt = pcshReadAbsenceAlertRuntime();
+  var desde = rt.since || window.__pcshAusOpenActivacionTs || 0;
+  if (!desde) return 'Recién activado';
+  return pcshFormatDuracionAusencia(Date.now() - desde);
+}
+function pcshAusPintarBanner() {
+  var enEl = document.getElementById('cg-aus-enabled');
+  var on = !!(enEl && enEl.checked);
+  var ban = document.getElementById('pcshAusBanner');
+  var btn = document.getElementById('tabAusenciaBtn');
+  if (btn) {
+    btn.classList.toggle('is-aus-on', on);
+    btn.title = on ? 'Ausencia: aviso activo' : 'Ausencia';
+  }
+  if (!ban) return;
+  ban.hidden = !on;
+  var det = document.getElementById('pcshAusBannerDetalle');
+  if (det && on) {
+    var fr = pcshAusFraseElegida();
+    det.textContent = (fr && fr.label ? fr.label + ' · ' : '') + pcshAusTiempoActivo() + '. Sigue sonando aunque abra otro módulo.';
+  }
+}
+function pcshAusPintarHistorial() {
+  var box = document.getElementById('ausHistorial');
+  if (!box) return;
+  var rows = typeof pcshLoadAusenciaActivLogLocal === 'function' ? pcshLoadAusenciaActivLogLocal() : [];
+  rows = rows.slice().sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); }).slice(0, 5);
+  if (!rows.length) {
+    box.innerHTML = '<p class="aus-help" style="margin:0">Todavía no hay ausencias registradas en este equipo.</p>';
+    return;
+  }
+  box.innerHTML = rows.map(function (r) {
+    var when = r.ts ? new Date(r.ts).toLocaleString('es-CL', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+    var dur = typeof r.ausenteDurMs === 'number' && isFinite(r.ausenteDurMs) ? pcshFormatDuracionAusencia(r.ausenteDurMs) : 'En curso';
+    return '<div class="aus-hist-item"><b>' + escapeHtml(r.detalle || r.tipoAlerta || 'Aviso') + '</b>' + escapeHtml(when) + ' · ' + escapeHtml(r.conserje || 'Conserjería') + ' · ' + escapeHtml(dur) + '</div>';
+  }).join('');
+}
+function pcshAusPintar() {
+  var phrases = loadAbsencePhrases();
+  var enEl = document.getElementById('cg-aus-enabled');
+  var modeEl = document.getElementById('cg-aus-mode');
+  var phraseEl = document.getElementById('cg-aus-phrase');
+  var on = !!(enEl && enEl.checked);
+  var hero = document.getElementById('ausHero');
+  var titulo = document.getElementById('ausHeroTitulo');
+  var texto = document.getElementById('ausHeroTexto');
+  var timer = document.getElementById('ausTimer');
+  var now = document.getElementById('ausNow');
+  var salir = document.getElementById('ausBtnSalir');
+  var volver = document.getElementById('ausBtnVolver');
+  var escuchar = document.getElementById('ausBtnEscuchar');
+  var voz = document.getElementById('ausVozAviso');
+  var motivos = document.getElementById('ausMotivos');
+  var fr = pcshAusFraseElegida();
+  if (hero) hero.classList.toggle('is-on', on);
+  if (titulo) titulo.textContent = on ? 'Aviso de ausencia activo' : 'Mesón con atención';
+  if (texto) {
+    texto.textContent = on
+      ? 'Quien llegue al mesón escuchará este aviso. Cuando vuelva, pulse Ya volví.'
+      : 'Si sale del mesón, elija el motivo y pulse Salgo del mesón. Deje el volumen del computador encendido.';
+  }
+  if (timer) {
+    timer.hidden = !on;
+    if (on) timer.textContent = pcshAusTiempoActivo();
+  }
+  if (now) {
+    now.hidden = !fr;
+    if (fr) now.innerHTML = '<b>' + escapeHtml(fr.label || 'Aviso') + '</b>' + escapeHtml(fr.text || '');
+  }
+  if (salir) {
+    salir.hidden = on;
+    salir.disabled = !phrases.length;
+  }
+  if (volver) volver.hidden = !on;
+  if (escuchar) escuchar.disabled = !phrases.length || on;
+  if (voz) voz.hidden = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+  if (motivos) {
+    var mode = modeEl && modeEl.value === 'rotate' ? 'rotate' : 'one';
+    var pid = phraseEl ? phraseEl.value : '';
+    motivos.innerHTML = phrases.map(function (ph) {
+      var sel = mode === 'one' && ph.id === pid;
+      return '<button type="button" class="aus-motivo' + (sel ? ' is-on' : '') + '" data-aus-motivo="' + escapeHtml(ph.id) + '"><b>' + escapeHtml(ph.label || 'Aviso') + '</b><small>' + escapeHtml(ph.text || '') + '</small></button>';
+    }).join('') + (phrases.length > 1 ? '<button type="button" class="aus-motivo' + (mode === 'rotate' ? ' is-on' : '') + '" data-aus-motivo="__rotate"><b>Ir cambiando los avisos</b><small>Cada ' + Math.round(PCSH_ABSENCE_ALERT_REPEAT_MS / 1000) + ' segundos se anuncia el siguiente mensaje.</small></button>' : '');
+  }
+  pcshAusPintarHistorial();
+  pcshAusPintarBanner();
+  if (on && !window.__pcshAusReloj) {
+    window.__pcshAusReloj = setInterval(function () {
+      var t = document.getElementById('ausTimer');
+      if (t && !t.hidden) t.textContent = pcshAusTiempoActivo();
+      pcshAusPintarBanner();
+    }, 1000);
+  }
+  if (!on && window.__pcshAusReloj) {
+    clearInterval(window.__pcshAusReloj);
+    window.__pcshAusReloj = null;
+  }
+}
+
 function initAusenciaUi() {
   if (ausenciaUiInited) return;
   ausenciaUiInited = true;
@@ -17121,11 +17546,13 @@ function initAusenciaUi() {
     if (wrapOne) wrapOne.style.display = modeEl.value === 'one' ? '' : 'none';
   }
   function persistFromForm() {
+    var prevRt = pcshReadAbsenceAlertRuntime();
     var rt = {
       enabled: !!enEl.checked,
       mode: modeEl.value === 'one' ? 'one' : 'rotate',
       phraseId: phraseEl && phraseEl.value ? String(phraseEl.value) : '',
-      idx: pcshReadAbsenceAlertRuntime().idx
+      idx: prevRt.idx,
+      since: enEl.checked ? (prevRt.since || Date.now()) : 0
     };
     var phrases = loadAbsencePhrases();
     if (phrases.length) rt.idx = rt.idx % phrases.length;
@@ -17176,11 +17603,13 @@ function initAusenciaUi() {
     var phrases = loadAbsencePhrases();
     if (!phrases.length) {
       stEl.textContent = '';
+      if (typeof pcshAusPintar === 'function') pcshAusPintar();
       return;
     }
     stEl.textContent = enEl.checked
       ? 'Aviso encendido: se repetirá cada ' + String(Math.round(PCSH_ABSENCE_ALERT_REPEAT_MS / 1000)) + ' s.'
       : 'Aviso apagado.';
+    if (typeof pcshAusPintar === 'function') pcshAusPintar();
   }
   modeEl.addEventListener('change', function () {
     persistFromForm();
@@ -17203,6 +17632,56 @@ function initAusenciaUi() {
       if (typeof pcshAusenciaCerrarActivacionAbierta === 'function') pcshAusenciaCerrarActivacionAbierta(Date.now());
     }
     updateStatus();
+    if (typeof pcshAusPintar === 'function') pcshAusPintar();
+  });
+  function elegirMotivo(mode, phraseId) {
+    modeEl.value = mode === 'rotate' ? 'rotate' : 'one';
+    if (phraseEl && phraseId) phraseEl.value = phraseId;
+    persistFromForm();
+    syncOneWrap();
+    if (enEl.checked) startAlarm(false);
+    updateStatus();
+    if (typeof pcshAusPintar === 'function') pcshAusPintar();
+  }
+  var btnSalir = document.getElementById('ausBtnSalir');
+  var btnVolver = document.getElementById('ausBtnVolver');
+  var btnEscuchar = document.getElementById('ausBtnEscuchar');
+  var btnBannerVolver = document.getElementById('pcshAusBannerVolver');
+  var btnBannerIr = document.getElementById('pcshAusBannerIr');
+  if (btnSalir) btnSalir.addEventListener('click', function () {
+    if (!loadAbsencePhrases().length) return;
+    if (modeEl.value !== 'rotate' && phraseEl && !phraseEl.value && phraseEl.options.length) phraseEl.selectedIndex = 0;
+    enEl.checked = true;
+    enEl.dispatchEvent(new Event('change'));
+  });
+  function marcarVuelta() {
+    if (!enEl.checked) return;
+    enEl.checked = false;
+    enEl.dispatchEvent(new Event('change'));
+  }
+  if (btnVolver) btnVolver.addEventListener('click', marcarVuelta);
+  if (btnBannerVolver) btnBannerVolver.addEventListener('click', marcarVuelta);
+  if (btnBannerIr) btnBannerIr.addEventListener('click', function () {
+    if (typeof showTab === 'function') showTab('tabAusencia');
+  });
+  if (btnEscuchar) btnEscuchar.addEventListener('click', function () {
+    var phrases = loadAbsencePhrases();
+    if (!phrases.length) return;
+    var t = '';
+    if (modeEl.value === 'one' && phraseEl) {
+      var j;
+      for (j = 0; j < phrases.length; j++) if (phrases[j].id === phraseEl.value) t = phrases[j].text;
+    }
+    if (!t) t = phrases[0].text;
+    if (typeof pcshSpeakAnnouncementText === 'function') pcshSpeakAnnouncementText(t);
+  });
+  var motivos = document.getElementById('ausMotivos');
+  if (motivos) motivos.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-aus-motivo]');
+    if (!b) return;
+    var id = b.getAttribute('data-aus-motivo');
+    if (id === '__rotate') elegirMotivo('rotate', phraseEl && phraseEl.value);
+    else elegirMotivo('one', id);
   });
   window.__pcshAusSyncOne = syncOneWrap;
   window.__pcshAusStartAlarm = function (fromUser) {
@@ -17250,7 +17729,10 @@ function refreshAusenciaPanel() {
       ? 'Añada estados en <strong>Administración</strong> → <strong>Alertas</strong> para habilitar el aviso.'
       : 'Pida al administrador que defina frases en <strong>Administración → Alertas</strong>.';
   }
-  if (emptyEl) emptyEl.style.display = nPh === 0 ? '' : 'none';
+  if (emptyEl) {
+    emptyEl.hidden = nPh !== 0;
+    emptyEl.style.display = nPh === 0 ? '' : 'none';
+  }
   var dis = nPh === 0;
   if (modeEl) {
     modeEl.value = rt.mode === 'one' ? 'one' : 'rotate';
@@ -17286,6 +17768,7 @@ function refreshAusenciaPanel() {
   }
   if (enEl && enEl.checked && phrases.length && window.__pcshAusStartAlarm) window.__pcshAusStartAlarm(false);
   if (window.__pcshAusUpdateStatus) window.__pcshAusUpdateStatus();
+  if (typeof pcshAusPintar === 'function') pcshAusPintar();
 }
 
 function pcshAusAdminUpdateSummary() {
@@ -19893,7 +20376,7 @@ function showTab(tab) {
     return;
   }
   pcshModulosTabActual = tab;
-  if (tab !== 'tabAusencia') pcshAbsenceAlertStop();
+  if (tab !== 'tabAusencia' && typeof pcshAusPintarBanner === 'function') pcshAusPintarBanner();
   if (tab !== 'tabNovedades') pcshArrancarModulosSecundarios();
   var cargasMini = [];
   tabN.style.display = tab === 'tabNovedades' ? '' : 'none';
@@ -19999,7 +20482,7 @@ function showTab(tab) {
       }, 30000);
     }
   } else if (tab === 'tabAusencia') {
-    pcshApplyModulePageTitle('fa-bullhorn', 'Alertas de ausencia');
+    pcshApplyModulePageTitle('fa-bullhorn', 'Ausencia del mesón');
     pd.textContent = '';
     initAusenciaUi();
     refreshAusenciaPanel();
@@ -27055,6 +27538,9 @@ var CHAT_FLUJO_APP = {
     if (!g) return null;
     var e = PCSH_SEG_ESTADOS[g.estado];
     return { tipo: 'novedad', label: e.label, color: e.color, obs: String(g.obs || '').trim(), extra: pcshSegResumen(g) };
+  },
+  iaClave: function () {
+    return pcshResumenLeerConfigIa().then(function (cfg) { return cfg && cfg.geminiApiKey; });
   }
 };
 
@@ -27921,6 +28407,7 @@ var ChatFlujo = (function (app) {
         return;
       case 'art-limpiar':
         art.log = [];
+        art.pendiente = '';
         return artInicio();
     }
   }
@@ -28045,29 +28532,186 @@ var ChatFlujo = (function (app) {
     return true;
   }
 
-  var ABREV = [[/\bq\b/gi, 'que'], [/\bpq\b/gi, 'porque'], [/\bxq\b/gi, 'porque'], [/\bxfa\b/gi, 'por favor'], [/\btbn\b|\btmb\b/gi, 'también'], [/\bmsj\b/gi, 'mensaje'], [/\binfo\b/gi, 'información'], [/\bporfa\b/gi, 'por favor'], [/\bok\b/gi, 'de acuerdo']];
+
+  /* ---------- Redacción de Arturito ---------- */
+  var ORTO = { informacion: 'información', atencion: 'atención', ubicacion: 'ubicación', situacion: 'situación', revision: 'revisión', solucion: 'solución', reunion: 'reunión', recepcion: 'recepción', administracion: 'administración', conserjeria: 'conserjería', porteria: 'portería', departamento: 'departamento', dia: 'día', dias: 'días', manana: 'mañana', tambien: 'también', despues: 'después', proximo: 'próximo', proxima: 'próxima', numero: 'número', telefono: 'teléfono', codigo: 'código', vehiculo: 'vehículo', electrico: 'eléctrico', electrica: 'eléctrica', camara: 'cámara', camaras: 'cámaras', filtracion: 'filtración', perdida: 'pérdida', tecnico: 'técnico', tecnica: 'técnica', ultimo: 'último', ultima: 'última', proximo: 'próximo', sabado: 'sábado', miercoles: 'miércoles', rapido: 'rápido', facil: 'fácil', dificil: 'difícil', util: 'útil', comun: 'común', comunes: 'comunes', jardin: 'jardín', sotano: 'sótano', tunel: 'túnel', ascensor: 'ascensor', porteria: 'portería', citofono: 'citófono', citofonia: 'citofonía', llave: 'llave', estacionamiento: 'estacionamiento', encomienda: 'encomienda', paquete: 'paquete', visita: 'visita', novedad: 'novedad', turno: 'turno', relevo: 'relevo', cambio: 'cambio', porfavor: 'por favor', aveces: 'a veces', denuevo: 'de nuevo', enseguida: 'en seguida', almenos: 'al menos', sobretodo: 'sobre todo', quizas: 'quizás', quiza: 'quizá', mas: 'más', esta: 'está', estan: 'están', estas: 'estás', hara: 'hará', haran: 'harán', tendra: 'tendrá', podria: 'podría', podrian: 'podrían', deberia: 'debería', queria: 'quería', llego: 'llegó', llego: 'llegó', salio: 'salió', entro: 'entró', dejo: 'dejó', quedo: 'quedó', aviso: 'avisó', reviso: 'revisó', reparo: 'reparó', confirmo: 'confirmó', autorizo: 'autorizó' };
+  var ORTO_NO = { mas: 1, esta: 1, estan: 1, estas: 1, llego: 1, dejo: 1, quedo: 1, aviso: 1, reviso: 1, reparo: 1, confirmo: 1, autorizo: 1, dia: 1 };
+  function ortografia(w) {
+    var k = norm(w);
+    if (!ORTO[k] || ORTO_NO[k]) return w;
+    if (w === w.toUpperCase() && w.length > 1) return ORTO[k].toUpperCase();
+    if (w.charAt(0) === w.charAt(0).toUpperCase()) return ORTO[k].charAt(0).toUpperCase() + ORTO[k].slice(1);
+    return ORTO[k];
+  }
+  var ABREV2 = [[/\bq\b/gi, 'que'], [/\bpq\b/gi, 'porque'], [/\bxq\b/gi, 'porque'], [/\bporq\b/gi, 'porque'], [/\bxfa\b/gi, 'por favor'], [/\bporfa\b/gi, 'por favor'], [/\btbn\b|\btmb\b|\btb\b/gi, 'también'], [/\bmsj\b/gi, 'mensaje'], [/\binfo\b/gi, 'información'], [/\bdpto\b|\bdepto\b|\bdto\b/gi, 'depto.'], [/\bud\b/gi, 'usted'], [/\buds\b/gi, 'ustedes'], [/\basc\b/gi, 'ascensor'], [/\benc\b/gi, 'encomienda'], [/\badmin\b/gi, 'Administración']];
   function mejorar(t) {
-    t = String(t || '').trim();
+    t = String(t || '').replace(/\r/g, '').trim();
     if (!t) return t;
     var letras = t.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g, '');
     if (letras.length > 12 && letras === letras.toUpperCase()) t = t.toLowerCase();
+    t = t.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n');
+    ABREV2.forEach(function (a) { t = t.replace(a[0], a[1]); });
+    t = t.replace(/\bpor favor favor\b/gi, 'por favor').replace(/\bse corto\b/gi, 'se cortó');
+    t = t.replace(/\besta (malo|mala|roto|rota|cerrado|cerrada|abierto|abierta|apagado|apagada|detenido|detenida|ocupado|ocupada)\b/gi, 'está $1');
+    t = t.replace(/\b(lo|la|los|las) (reviso|reparo|confirmo|autorizo)\b/gi, function (_, p, v) { return p + ' ' + ({ reviso: 'revisó', reparo: 'reparó', confirmo: 'confirmó', autorizo: 'autorizó' })[v.toLowerCase()]; });
+    t = t.replace(/[A-Za-zÁÉÍÓÚÑáéíóúñ]+/g, ortografia);
     return t.split('\n').map(function (line) {
-      line = line.replace(/[ \t]+/g, ' ').trim();
-      if (/https?:\/\//.test(line)) return line;
-      ABREV.forEach(function (a) { line = line.replace(a[0], a[1]); });
-      line = line.replace(/\s+([,.;:!?])/g, '$1').replace(/([,;])(?=[^\s\d])/g, '$1 ').replace(/([!?])\1+/g, '$1');
+      line = line.replace(/\s+([,.;:!?])/g, '$1').replace(/([,;])(?=[^\s\d])/g, '$1 ').replace(/([!?])\1+/g, '$1').replace(/\.{2,}/g, '.');
       line = line.replace(/(^|[.!?]\s+)([¿¡]?)([a-záéíóúñ])/g, function (_, p, s, c) { return p + s + c.toUpperCase(); });
       if (/\?$/.test(line) && line.indexOf('¿') < 0) {
         var k = Math.max(line.lastIndexOf('. ', line.length - 2), line.lastIndexOf('! ', line.length - 2));
         line = k >= 0 ? line.slice(0, k + 2) + '¿' + line.slice(k + 2) : '¿' + line;
       }
-      if (/[A-Za-zÁÉÍÓÚÑáéíóúñ0-9]$/.test(line) && line.length > 20 && !/^[-•*]/.test(line)) line += '.';
-      return line;
-    }).join('\n');
+      if (/[A-Za-zÁÉÍÓÚÑáéíóúñ0-9)]$/.test(line) && line.length > 12 && !/^[-•*\d]/.test(line)) line += '.';
+      return line.trim();
+    }).filter(Boolean).join('\n');
+  }
+  function redactarPedido(q) {
+    var nq = norm(q);
+    var cuerpo = String(q || '').replace(/^.*?\b(redacta|redactar|redactame|escribe|escribir|escribeme|prepara|preparar|crea|crear|arma|armar|mejora|mejorar|corrige|corregir|ordena)\b\s*(me|nos)?\s*/i, '')
+      .replace(/^(un|una|el|la|este|esta|mi)\s+/i, '').replace(/^(mensaje|aviso|solicitud|recordatorio|comunicado|respuesta|texto|redaccion|mail|correo)\s*/i, '')
+      .replace(/^[:\-–,.\s]+/, '').replace(/^(para|sobre|de|que|a|con)\s+/i, '').trim();
+    if (/mejor|mejora|corrige|ordena|redaccion/.test(nq) && !cuerpo) cuerpo = ($('chatInput') && $('chatInput').value.trim()) || '';
+    if (cuerpo.length < 3) return null;
+    var soloMejorar = /\b(mejora|mejorar|corrige|corregir|ordena|redaccion)\b/.test(nq) && !/\b(redacta|redactar|redactame|escribe|escribir|escribeme|prepara|preparar|crea|crear|arma|armar)\b/.test(nq);
+    var tipo = soloMejorar ? 'mensaje' : /urgente|emergencia/.test(nq) ? 'urgente' : /solicitud|pide|pedir|solicito/.test(nq) ? 'solicitud' : /recordatorio|recuerda|recuerden/.test(nq) ? 'recordatorio' : /aviso|comunicado|informa|informar/.test(nq) ? 'aviso' : intencion(cuerpo) || 'mensaje';
+    var base = mejorar(cuerpo).replace(/[.!?]+$/, '');
+    if (/^(avisar|informar|comunicar|decir)\b/i.test(base)) {
+      base = base.replace(/^(avisar|informar|comunicar|decir)(les|le)?\s+(que\s+)?/i, 'Les aviso que ');
+      if (tipo === 'solicitud') tipo = 'aviso';
+    }
+    var u = unidadDe(cuerpo);
+    var texto;
+    if (tipo === 'urgente') texto = 'Urgente: ' + base + '. Por favor, atender a la brevedad' + (u ? ' en la unidad ' + u : '') + '.';
+    else if (tipo === 'solicitud') texto = (/^por favor/i.test(base) ? base : 'Por favor, ' + base.charAt(0).toLowerCase() + base.slice(1)) + '. ¿Me confirman cuando esté listo?';
+    else if (tipo === 'recordatorio') texto = 'Les recuerdo ' + base.charAt(0).toLowerCase() + base.slice(1) + '.';
+    else if (tipo === 'aviso') texto = /^les aviso/i.test(base) ? base + '.' : 'Aviso: ' + base + '. Por favor, tenerlo presente.';
+    else texto = mejorar(base);
+    return { texto: mejorar(texto), tipo: tipo, original: cuerpo, unidad: u };
+  }
+
+  /* ---------- Guía para quien recién empieza ---------- */
+  function guiaUso() {
+    var g = app.rol === 'gestion';
+    var items = g ? [
+      ['Primeros pasos en Gestión', ['Abre Panel de Control para ver los avisos del día.', 'Usa Chat interno para hablar con Conserjería. Lo que escribas aquí lo ve el equipo de turno.', 'En el módulo Conserjería revisas el libro de novedades, puedes gestionarlas y dejar notas internas.', 'Pregúntame «cómo registro una multa» o «dónde veo la nómina» y te indico el módulo.']],
+      ['Cómo hablar con Conserjería', ['Abre Chat interno y escribe el mensaje.', 'Para referirte a una novedad, escribe # y su número, o cítala desde la pestaña Novedades.', 'Puedes adjuntar una foto o un archivo con el botón +, o pegando una captura.', 'Si el mensaje es urgente, dilo al inicio para que se note.']],
+      ['Cómo gestionar una novedad', ['Entra al módulo Conserjería y abre la novedad.', 'Cambia el seguimiento, deja una observación y responde las notas internas.', 'Si hace falta, avisa a Conserjería citando esa novedad en el chat.']],
+      ['Cómo registrar una multa', ['Abre Multas en el menú lateral.', 'En Registrar Multa elige Multa o Anulación de multa.', 'Indica la unidad, el residente, la fecha y el motivo.', 'Si la multa nace de una novedad, usa Traer novedad de Conserjería. Revisa el contenido y guarda.']],
+      ['Dónde ver la nómina', ['Abre Nómina Mensual, en Finanzas y servicios.', 'Elige el mes en Consultar nómina de.', 'Ahí ves los registros del personal de ese mes. El mes anterior también se puede consultar.']],
+      ['Dónde está cada módulo', ['Panel de Control: avisos y pendientes.', 'Conserjería: libro de novedades y lo que registra el turno.', 'En el menú también están Mudanzas, Espacios Comunes, Multas, Morosos, Postventa y Nómina Mensual.', 'Si no ves un módulo, tu usuario no tiene permiso para abrirlo.']]
+    ] : [
+      ['Primeros pasos en Conserjería', ['Abre el turno con tu nombre antes de registrar cualquier cosa.', 'Revisa Visitas, Encomiendas y el libro de Novedades al empezar.', 'Todo lo que registres queda asociado a tu turno.', 'Si no sabes dónde hacer algo, pregúntame: «cómo registro una visita» o «cómo entrego una encomienda».']],
+      ['Cómo registrar una visita', ['Abre Visitas. En Registrar ingreso completa RUT o documento, nombre y unidad.', 'Si llega en vehículo, marca esa opción e indica la patente y el número de estacionamiento. El prefijo EV- ya está puesto.', 'Una visita particular tiene cupo de 2 vehículos por unidad. Si ese día hay un espacio reservado, el cupo es 4 por cada espacio.', 'Al retirarse, registra la salida desde la lista de quienes siguen dentro. Las visitas a pie no llevan salida.']],
+      ['Cómo entregar una encomienda', ['Registra el paquete al recibirlo, con la unidad y una foto si corresponde.', 'Avísale a la unidad.', 'Cuando la retiren, márcala como entregada. No la dejes entregada antes.']],
+      ['Cómo anotar una novedad', ['Abre Novedades y elige la categoría correcta. Esa tipificación es lo que después usa Gestión.', 'Describe qué pasó, dónde y a qué hora.', 'Puedes dejar una nota interna. Gestión y Administración pueden responderla.', 'Si te equivocas en el turno actual, puedes editar la novedad.']],
+      ['Cómo marcar asistencia', ['En Control de Asistencia sigue la guía de marcación.', 'La salida pide foto. No se puede marcar salida sin ella.', 'El historial de asistencia lo ve solo Administración.']],
+      ['Cómo usar el chat', ['El chat es para coordinarte con Gestión.', 'Puedes citar una novedad con # y su número.', 'Adjunta fotos con el botón + o pegando una captura.', 'Pregúntame en privado si necesitas redactar o buscar algo. Lo que me preguntes no lo ve el resto.']],
+      ['Cómo buscar un residente', ['Abre Residentes. La primera pantalla es Buscar.', 'Escribe el departamento, el nombre, el teléfono o la patente.', 'Pulse Ver ficha para ver quién vive ahí y cómo contactarlo.', 'El mapa del edificio y los estacionamientos están en las pestañas Edificio y Estacionamiento. Lo demás está en Más.']]
+    ];
+    return items;
+  }
+  function rGuiaUso(q) {
+    var t = norm(q || '');
+    var lista = guiaUso();
+    var elegido = null, mejor = 0;
+    lista.forEach(function (g) {
+      var sc = palabras(g[0] + ' ' + g[1].join(' ')).filter(function (w) { return t.indexOf(w) >= 0; }).length;
+      if (/primer|empez|nuevo|nueva|iniciar|comenz/.test(t) && /Primeros/.test(g[0])) sc += 4;
+      if (/visita|vehiculo|patente|estacionamiento/.test(t) && /visita/.test(norm(g[0]))) sc += 4;
+      if (/encomienda|paquete/.test(t) && /encomienda/.test(norm(g[0]))) sc += 4;
+      if (/novedad|bitacora|anotar|registrar una novedad/.test(t) && /novedad/.test(norm(g[0]))) sc += 4;
+      if (/asistencia|marcar|marcacion|foto/.test(t) && /asistencia/.test(norm(g[0]))) sc += 4;
+      if (/chat|mensaje|adjunt/.test(t) && /chat|hablar/.test(norm(g[0]))) sc += 3;
+      if (/residente|departamento|depto|ficha|buscar/.test(t) && /residente/.test(norm(g[0]))) sc += 4;
+      if (/modulo|donde|menu|permiso/.test(t) && /módulo|modulo|Dónde/.test(g[0] + norm(g[0]))) sc += 3;
+      if (/multa/.test(t) && /multa/.test(norm(g[0]))) sc += 5;
+      if (/nomina|sueldo|liquidacion/.test(t) && /nomina/.test(norm(g[0]))) sc += 5;
+      if (/moroso/.test(t) && /módulo|Primeros|Dónde/.test(g[0])) sc += 3;
+      if (/reclamo|postventa/.test(t) && /módulo|Primeros|Dónde/.test(g[0])) sc += 3;
+      if (sc > mejor) { mejor = sc; elegido = g; }
+    });
+    if (!elegido || mejor < 2) elegido = lista[0];
+    var r = R(elegido[0]);
+    elegido[1].forEach(function (pso, i) { p(r, (i + 1) + '. ' + pso); });
+    if (lista.length > 1) {
+      h(r, 'También puedes preguntarme');
+      lista.filter(function (g) { return g !== elegido; }).slice(0, 4).forEach(function (g) {
+        item(r, { t: g[0], fn: function () { artPreguntar(g[0]); } });
+      });
+    }
+    acc(r, 'Ver guía del chat', 'circle-question', function () { guia(true); });
+    return r;
+  }
+  function esPreguntaDeUso(t) {
+    if (/como esta el edificio|que paso|que me perdi|resumen/.test(t)) return false;
+    return /\b(como registro|como anoto|como marco|como entrego|como uso|como hago|como se|como funciona|como empiezo|donde registro|donde veo|donde queda|donde esta el modulo|primeros pasos|soy nuevo|soy nueva|no se como|no entiendo|explicame|ensename|paso a paso|para que sirve)\b/.test(t)
+      || (/^(como|donde)\b/.test(t) && /\b(visita|encomienda|novedad|asistencia|chat|turno|modulo|multa|nomina|reclamo|residente|departamento)\b/.test(t));
+  }
+
+  /* ---------- IA opcional ---------- */
+  function artClaveIa() {
+    if (!app.iaClave) return Promise.resolve('');
+    if (art.claveP) return art.claveP;
+    art.claveP = Promise.resolve().then(function () { return app.iaClave(); }).then(function (k) {
+      art.claveP = null;
+      return String(k || '').trim();
+    }, function () { art.claveP = null; return ''; });
+    return art.claveP;
+  }
+  function artContextoIa() {
+    var nov = libro().filas.slice(0, 12).map(function (n) {
+      return '#' + numero(n) + ' ' + app.categoria(n).label + (n.depto ? ' unid. ' + n.depto : '') + ': ' + corto(n.texto, 140);
+    });
+    var msgs = mensajes().slice(-8).map(function (x) { return autorDe(x.d) + ': ' + corto(x.d.soloAdjunto ? nombresAdj(x.d) : x.d.texto, 140); });
+    var ag = (sm.agenda || []).filter(function (x) { return x.fecha >= hoyIso() && x.fecha <= masDias(hoyIso(), 2); }).slice(0, 8).map(agLinea);
+    var est = contexto().slice(0, 6).map(function (c) { return c.t + (c.d ? ' — ' + c.d : ''); });
+    return { rol: app.rol, fecha: hoyIso(), novedades: nov, chat: msgs, agenda: ag, estado: est };
+  }
+  function artLlamarIa(tarea, pregunta, extra) {
+    return artClaveIa().then(function (key) {
+      if (!key) return null;
+      var cuerpo = {
+        systemInstruction: { parts: [{ text: 'Eres Arturito, asistente de un edificio residencial. Hablas en español de Chile, claro y breve. Ayudas a redactar, a entender el chat y a usar la aplicación. No inventes hechos, unidades, horarios ni autorizaciones. Si un dato no está en el contexto, dilo. No pidas ni repitas claves. Responde solo con JSON.' }] },
+        contents: [{ role: 'user', parts: [{ text: JSON.stringify({ tarea: tarea, pregunta: String(pregunta || '').slice(0, 1200), extra: extra || null, contexto: artContextoIa() }) + '\nDevuelve JSON: {"respuesta":"texto para el usuario","borrador":"mensaje listo para el chat, o vacío","pasos":["paso 1"]}' }] }],
+        generationConfig: { temperature: 0.3, responseMimeType: 'application/json' }
+      };
+      var modelos = ['gemini-2.0-flash', 'gemini-2.5-flash'];
+      function intentar(i) {
+        if (i >= modelos.length) return Promise.resolve(null);
+        return fetch('https://generativelanguage.googleapis.com/v1beta/models/' + modelos[i] + ':generateContent?key=' + encodeURIComponent(key), {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo)
+        }).then(function (res) {
+          if (res.status === 404) return intentar(i + 1);
+          if (!res.ok) return null;
+          return res.json().then(function (data) {
+            var raw = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts
+              ? data.candidates[0].content.parts.map(function (p) { return p.text || ''; }).join('') : '';
+            try { return JSON.parse(String(raw).replace(/^```json\s*|```$/g, '').trim()); } catch (e) { return null; }
+          });
+        }).catch(function () { return intentar(i + 1); });
+      }
+      return intentar(0);
+    });
+  }
+  function artAplicarIa(r, ia) {
+    if (!ia || !ia.respuesta) return r;
+    var out = R(r && r.titulo ? r.titulo : 'Arturito');
+    String(ia.respuesta).split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 8).forEach(function (x) { p(out, x); });
+    (ia.pasos || []).slice(0, 6).forEach(function (x, i) { if (x) p(out, (i + 1) + '. ' + x); });
+    if (ia.borrador) borrador(out, String(ia.borrador).slice(0, 2000));
+    else if (r && r.partes) r.partes.forEach(function (x) { if (x.k === 'b') borrador(out, x.t); });
+    if (r && r.partes) r.partes.forEach(function (x) { if (x.k === 'i') out.partes.push(x); });
+    if (r && r.acc) r.acc.forEach(function (a) {
+      if (/^Usar en el chat$|^Copiar$/.test(a.t) && out.acc.some(function (b) { return b.t === a.t; })) return;
+      out.acc.push(a);
+    });
+    out.ia = true;
+    return out;
   }
 
   /* ---------- Arturito ---------- */
-  var art = { log: [], acciones: [], ocupado: false, cola: [] };
+  var art = { log: [], acciones: [], ocupado: false, cola: [], pendiente: '' };
   function artSvg(cls, animo) {
     var boca = animo === 'alerta' ? 'M27 41 Q32 38 37 41' : (animo === 'piensa' ? 'M27 40 L37 40' : 'M26 39 Q32 44 38 39');
     return '<span class="cx-art-ico ' + (cls || '') + '" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">' +
@@ -28348,39 +28992,46 @@ var ChatFlujo = (function (app) {
     if (rel.length && !cor) acc(r, 'Citar #' + numero(rel[0]), 'quote-left', function () { citar(Number(rel[0].correlativo)); });
     return r;
   }
-  function rRedactar(q) {
-    var r = R('Redacción');
-    var actual = $('chatInput').value.trim();
-    var cuerpo = String(q || '').replace(/^.*?\b(redacta|redactar|redactame|escribe|escribir|escribeme|prepara|preparar|crea|crear|arma|armar)\b\s*/i, '')
-      .replace(/^(un|una|el|la)\s+/i, '').replace(/^(mensaje|aviso|solicitud|recordatorio|comunicado|respuesta)\s*/i, '').replace(/^(para|sobre|de|que|a)\s+/i, '').replace(/^(que|el|la)\s+/i, '').trim();
-    var nq = norm(q);
-    if (/respuesta/.test(nq) && !cuerpo) {
-      var l = mensajes().filter(function (x) { return !esMio(x.d); });
-      if (l.length) return rMensaje(l[l.length - 1].id);
+  function rPedirTexto(modo) {
+    art.pendiente = modo;
+    var r = R(modo === 'mejorar' ? 'Mejorar redacción' : 'Redactar mensaje');
+    if (modo === 'mejorar') {
+      p(r, 'Pega el mensaje que quieres ordenar. Lo dejo más claro y listo para usar en el chat.');
+      p(r, 'Ejemplo: el dpto 504 no tiene agua xq se corto la luz, xfa revisar.');
+    } else {
+      p(r, 'Dime qué quieres comunicar y te dejo el mensaje listo.');
+      p(r, 'Ejemplo: corte de agua mañana a las 10 en la torre, avisar a las unidades.');
     }
-    if (cuerpo.length < 4) {
+    return r;
+  }
+  function pareceBorrador(q) {
+    var t = String(q || '').trim();
+    if (t.length < 22 || /[?¿]/.test(t)) return false;
+    var n = norm(t);
+    if (/^(como|donde|cuando|quien|que|cual|cuanto|resumen|unidad|agenda|ayuda|hola|buenas)\b/.test(n)) return false;
+    if (esPreguntaDeUso(n) || /^unidad\s+\d/.test(n) || /^\d{3,4}$/.test(n)) return false;
+    var limpio = mejorar(t);
+    if (limpio === t || limpio === t + '.') return false;
+    return /\b(xq|pq|xfa|porfa|porfavor|tb|tbn|dpto|depto|msj)\b/.test(n) || t === t.toLowerCase();
+  }
+  function rRedactar(q) {
+    var pedido = redactarPedido(q);
+    var r = R('Redacción');
+    if (!pedido) {
+      var actual = $('chatInput') && $('chatInput').value.trim();
       if (actual) {
-        p(r, 'Así quedaría lo que tienes escrito:');
+        p(r, 'Tomé lo que tienes escrito en el chat y lo dejé más claro:');
+        if (mejorar(actual) !== actual) p(r, 'Original: ' + actual);
         return borrador(r, mejorar(actual));
       }
-      return p(r, 'Cuéntame qué quieres comunicar. Por ejemplo: «redacta un aviso de corte de agua mañana a las 10» o «redacta una solicitud para revisar el ascensor».');
+      return rPedirTexto(/mejor|corrige|ordena|redaccion/.test(norm(q)) ? 'mejorar' : 'redactar');
     }
-    var tipo = /urgente|emergencia/.test(nq) ? 'urgente' : (/solicitud|recordatorio/.test(nq) ? 'solicitud' : intencion(cuerpo));
-    var base = cuerpo.replace(/[.!?]+$/, '');
-    if (/^[A-ZÁÉÍÓÚÑ][a-záéíóúñ]/.test(base)) base = base.charAt(0).toLowerCase() + base.slice(1);
-    var texto;
-    if (/recordatorio/.test(nq)) texto = 'Les recuerdo ' + base + '.';
-    else if (tipo === 'urgente') texto = 'Urgente: ' + base + '. Por favor, atender a la brevedad.';
-    else if (tipo === 'solicitud') texto = 'Por favor, ' + base.replace(/^por favor,?\s*/i, '') + '. ¿Me confirman cuando esté listo?';
-    else if (/aviso|comunicado/.test(nq)) texto = 'Aviso: ' + base + '. Por favor, tenerlo presente.';
-    else texto = mejorar(cuerpo);
-    texto = mejorar(texto);
-    var u = unidadDe(texto);
-    var rel = relacionadas(texto, 0);
-    p(r, 'Te propongo este mensaje:');
-    borrador(r, texto);
-    if (rel.length) { h(r, 'Novedades que podrías citar'); rel.forEach(function (n) { itemNov(r, n); }); acc(r, 'Usar y citar #' + numero(rel[0]), 'quote-left', function () { usarBorrador(texto, { cor: Number(rel[0].correlativo) }); }); }
-    else if (u) acc(r, 'Ver unidad ' + u, 'building', function () { artPreguntar('unidad ' + u); });
+    p(r, pedido.texto === mejorar(pedido.original) ? 'Así quedaría, con la redacción ordenada:' : 'Te propongo este mensaje:');
+    if (mejorar(pedido.original) !== pedido.original) p(r, 'Partí de: ' + pedido.original);
+    borrador(r, pedido.texto);
+    var rel = relacionadas(pedido.texto, 0);
+    if (rel.length) { h(r, 'Novedades que podrías citar'); rel.forEach(function (n) { itemNov(r, n); }); acc(r, 'Usar y citar #' + numero(rel[0]), 'quote-left', function () { usarBorrador(pedido.texto, { cor: Number(rel[0].correlativo) }); }); }
+    else if (pedido.unidad) acc(r, 'Ver unidad ' + pedido.unidad, 'building', function () { artPreguntar('unidad ' + pedido.unidad); });
     return r;
   }
   function rBuscar(q) {
@@ -28394,8 +29045,10 @@ var ChatFlujo = (function (app) {
     var ag = (sm.agenda || []).filter(function (a) { return a.fecha >= hoyIso() && punt([agTitulo(a), a.nombre, a.unidad].join(' ')) >= min; });
     var dicho = String(q).split(/[^\wáéíóúñüÁÉÍÓÚÑÜ]+/).filter(function (w) { return ws.indexOf(norm(w)) >= 0; }).join(' ') || ws.join(' ');
     if (!novs.length && !ms.length && !ag.length) {
-      p(r, 'No encontré nada sobre «' + dicho + '».');
-      return p(r, 'Prueba con otra palabra o usa una de las opciones de abajo.');
+      p(r, 'No encontré mensajes, novedades ni actividades sobre «' + dicho + '».');
+      p(r, 'Si tu pregunta es sobre cómo usar la aplicación, prueba con «cómo…» o «primeros pasos».');
+      acc(r, 'Primeros pasos', 'graduation-cap', function () { artPreguntar('primeros pasos'); }, true);
+      return r;
     }
     p(r, 'Encontré ' + [novs.length ? pl(novs.length, 'novedad', 'novedades') : '', ms.length ? pl(ms.length, 'mensaje', 'mensajes') : '', ag.length ? pl(ag.length, 'actividad', 'actividades') : ''].filter(Boolean).join(', ') + ' sobre «' + dicho + '».');
     ag.slice(0, 3).forEach(function (a) { itemAg(r, a); });
@@ -28406,16 +29059,18 @@ var ChatFlujo = (function (app) {
   }
   function rAyuda() {
     var r = R('Cómo puedo ayudarte');
-    p(r, 'Soy Arturito. Reviso el chat, el libro de novedades y la agenda para ayudarte a coordinarte. Lo que conversamos aquí es privado.');
-    ['«¿Qué me perdí?» o «resumen»', '«sin respuesta»', '«novedades de hoy», «de ayer» o «de la semana»', '«mudanzas de mañana» o «agenda»', '«unidad 504»', '«#120» para ver una novedad', '«busca filtración»', '«redacta una solicitud para revisar el ascensor»', app.rol === 'gestion' ? '«resumen para el equipo»' : '«entrega de turno»'].forEach(function (t) { item(r, { t: t }); });
-    p(r, 'También puedes escribir @arturito seguido de tu consulta en el chat.');
+    p(r, 'Soy Arturito. Te ayudo a usar la aplicación, a entender el chat y a redactar mensajes. Lo que me preguntas aquí es privado.');
+    ['«primeros pasos» si recién empiezas', '«cómo registro una visita» o cualquier «cómo…»', '«mejora este mensaje» y pega el texto', '«redacta un aviso de corte de agua»', '«resumen» o «qué me perdí»', '«unidad 504»', '«novedades de hoy»', '«agenda» o «mudanzas de mañana»', app.rol === 'gestion' ? '«resumen para el equipo»' : '«entrega de turno»'].forEach(function (t) { item(r, { t: t }); });
+    p(r, 'También puedes escribir @arturito y tu consulta en el chat.');
     acc(r, 'Ver guía del chat', 'circle-question', function () { guia(true); });
     return r;
   }
   function interpretar(q) {
     var t = norm(q).trim();
     if (/\b(redacta|redactar|redactame|escribe|escribir|escribeme|prepara|preparar|crea|crear|arma|armar)\b/.test(t) && !/turno|resumen/.test(t)) return rRedactar(q);
-    if (/\b(mejora|mejorar|corrige|corregir|ordena)\b/.test(t) && /redaccion|texto|mensaje|esto/.test(t)) return rRedactar('');
+    if (/\b(mejora|mejorar|corrige|corregir|ordena|redaccion)\b/.test(t)) return rRedactar(q);
+    if (esPreguntaDeUso(t) || /primeros pasos|soy nuevo|soy nueva|como funciona|como uso/.test(t)) return rGuiaUso(q);
+    if (pareceBorrador(q)) return rRedactar('mejora este mensaje: ' + q);
     if (/\b(archivos?|adjuntos?|fotos?|imagen|imagenes|capturas?|pdf|documentos? compartidos?|notas? de voz)\b/.test(t) && !/novedad/.test(t)) return rArchivos(q);
     if (/entrega de turno|cambio de turno|relevo|resumen para el equipo|para el equipo|^turno$/.test(t)) return rTurno();
     var num = t.match(/(?:#|novedad\s*(?:n[°ºo]\.?\s*)?)(\d{1,6})\b/);
@@ -28452,7 +29107,7 @@ var ChatFlujo = (function (app) {
       return rNovedades(/\bayer\b/.test(t) ? 'ayer' : /semana/.test(t) ? 'semana' : 'hoy');
     }
     if (/^estado|estado (del|actual)|como esta el edificio|panel|avisos|alertas|consejo|que hago|prioridad/.test(t)) return rContexto();
-    if (/ayuda|que puedes|que haces|como funciona/.test(t)) return rAyuda();
+    if (/ayuda|que puedes|que haces/.test(t)) return rAyuda();
     if (/^(hola|buenas|buenos|hey)\b/.test(t) && t.length < 25) return rInicio();
     if (/^gracias/.test(t)) return p(R(''), '¡Con gusto! Aquí estoy si necesitas algo más.');
     return rBuscar(q);
@@ -28468,6 +29123,7 @@ var ChatFlujo = (function (app) {
     if (sr.length) frases.push(pl(sr.length, 'mensaje que podría esperar respuesta', 'mensajes que podrían esperar respuesta'));
     if (ag.length) frases.push(pl(ag.length, 'actividad en la agenda de hoy', 'actividades en la agenda de hoy'));
     p(r, frases.length ? 'Tienes ' + frases.join(', ') + '.' : 'El chat está al día. ¿En qué te ayudo?');
+    p(r, 'Si recién empiezas, pregúntame «primeros pasos» o «cómo…» y te explico dónde hacerlo.');
     if (sr.length) itemMsg(r, sr[0], 'sin respuesta');
     ag.slice(0, 2).forEach(function (x) { itemAg(r, x); });
     if (ctx.length) { h(r, app.contextoTitulo || 'Estado actual'); ctx.slice(0, 2).forEach(function (c) { itemCtx(r, c); }); }
@@ -28502,16 +29158,14 @@ var ChatFlujo = (function (app) {
       (art.ocupado ? '<div class="cx-art-row">' + artSvg('', 'piensa') + '<div class="cx-art-b cx-art-dots"><i></i><i></i><i></i></div></div>' : '');
     var chipsA = $('cxArtChips');
     if (chipsA) chipsA.hidden = !art.log.some(function (e) { return e.yo; });
-    var rows = box.querySelectorAll('.cx-art-row');
-    var last = rows[rows.length - 1];
-    if (last && last.offsetHeight > box.clientHeight) box.scrollTop = last.offsetTop - box.offsetTop - 8;
-    else box.scrollTop = box.scrollHeight;
+    box.scrollTop = box.scrollHeight;
   }
   function artDatos() {
     return Promise.all([cargar(false), cargarAgenda()]);
   }
   function artInicio() {
     art.log = [];
+    art.pendiente = '';
     art.ocupado = true;
     artPintar();
     var marca = art.marca = {};
@@ -28532,20 +29186,37 @@ var ChatFlujo = (function (app) {
     var marca = art.marca;
     Promise.all([artDatos(), new Promise(function (ok) { setTimeout(ok, 350); })]).then(function () {
       if (art.marca !== marca) return;
-      var r;
+      var base;
       try {
-        if (q.k === 'mensaje') r = rMensaje(q.id);
-        else if (q.k === 'ag') r = rAgItem(q.x);
-        else r = interpretar(q.q);
+        if (q.k === 'mensaje') base = rMensaje(q.id);
+        else if (q.k === 'ag') base = rAgItem(q.x);
+        else if (art.pendiente && !/^(cancelar|no|olvidalo)\b/.test(norm(q.q || '')) && !esPreguntaDeUso(norm(q.q || '')) && !/^(primeros pasos|ayuda|resumen|unidad\b|como esta)/.test(norm(q.q || ''))) {
+          var modo = art.pendiente;
+          art.pendiente = '';
+          q.redactar = true;
+          base = modo === 'mejorar' ? rRedactar('mejora este mensaje: ' + q.q) : rRedactar('redacta ' + q.q);
+        } else {
+          art.pendiente = '';
+          base = interpretar(q.q);
+        }
       } catch (e) {
         console.warn('[chat] arturito', e);
-        r = p(R(''), 'No pude revisar eso ahora. Inténtalo de nuevo.');
+        base = p(R(''), 'No pude revisar eso ahora. Inténtalo de nuevo.');
       }
-      art.ocupado = false;
-      art.log.push({ r: r });
-      if (art.log.length > 24) art.log = art.log.slice(-24);
-      artPintar();
-      artSiguiente();
+      var tarea = q.k ? 'analizar' : ((q.redactar || /redact|mejor|corrige|ordena/i.test(q.q || '')) ? 'redactar' : 'responder');
+      var seguir = function (r) {
+        if (art.marca !== marca) return;
+        art.ocupado = false;
+        art.log.push({ r: r });
+        if (art.log.length > 24) art.log = art.log.slice(-24);
+        artPintar();
+        artSiguiente();
+      };
+      var sinDato = base && (base.partes || []).some(function (x) { return x.k === 'p' && /No encontré/.test(x.t); });
+      if (art.pendiente || (tarea !== 'redactar' && !sinDato)) return seguir(base);
+      artLlamarIa(tarea, q.label || q.q || '', { local: (base.partes || []).filter(function (x) { return x.k === 'p' || x.k === 'b'; }).map(function (x) { return x.t; }).slice(0, 8) }).then(function (ia) {
+        seguir(ia ? artAplicarIa(base, ia) : base);
+      }, function () { seguir(base); });
     });
   }
   function artPreguntar(q, label) {
@@ -28568,7 +29239,7 @@ var ChatFlujo = (function (app) {
     if (!tab) return;
     var sr = sinRespuesta().length;
     $('cxArtDot').hidden = !sr;
-    tab.title = sr ? 'Arturito: hay mensajes que podrían esperar respuesta' : 'Tu asistente privado: resume, busca y redacta';
+    tab.title = sr ? 'Arturito: hay mensajes que podrían esperar respuesta' : 'Tu asistente: te guía, busca y te ayuda a redactar';
   }
 
   function artOpciones() {
@@ -28580,7 +29251,9 @@ var ChatFlujo = (function (app) {
       ['Agenda', 'agenda', 'calendar-days', 'Mudanzas y espacios comunes'],
       [g ? 'Avisos del panel' : 'Estado del edificio', 'estado', g ? 'gauge' : 'building', g ? 'Alertas de los módulos' : 'Encomiendas, visitas y reservas'],
       [g ? 'Resumen para el equipo' : 'Entrega de turno', g ? 'resumen para el equipo' : 'entrega de turno', 'people-arrows', 'Un mensaje listo para enviar'],
-      ['Redactar mensaje', 'redacta', 'pen-nib', 'Te ayudo a escribirlo'],
+      ['Primeros pasos', 'primeros pasos', 'graduation-cap', 'Guía si recién empiezas'],
+      ['Mejorar redacción', 'mejora este mensaje', 'spell-check', 'Pega un texto y lo ordeno'],
+      ['Redactar mensaje', 'redacta un mensaje', 'pen-nib', 'Dime qué quieres comunicar'],
       ['Archivos', 'archivos', 'paperclip', 'Fotos y documentos del chat'],
       ['Ayuda', 'ayuda', 'circle-question', 'Ejemplos de preguntas']
     ];
@@ -28604,7 +29277,7 @@ var ChatFlujo = (function (app) {
     ap.innerHTML = '<div class="cx-art-top"><span>' + fa('lock') + ' Conversación privada con Arturito</span><button type="button" class="cx-x" data-sm="art-limpiar" title="Empezar de nuevo" aria-label="Empezar de nuevo">' + fa('rotate-left') + '</button></div>' +
       '<div class="cx-art-log" id="cxArtLog" role="log" aria-live="polite"></div>' +
       '<div class="cx-art-foot"><div class="cx-chips" id="cxArtChips" hidden>' + chips.map(function (c) { return '<button type="button" class="cx-chip" data-sm="art" data-v="' + esc(c[1]) + '" data-l="' + esc(c[0]) + '" title="' + esc(c[3]) + '">' + fa(c[2]) + ' ' + esc(c[0]) + '</button>'; }).join('') + '</div>' +
-      '<form class="cx-art-form" id="cxArtForm" autocomplete="off"><input type="text" id="cxArtInput" class="cx-search" maxlength="400" placeholder="Escribe tu pregunta, ej.: unidad 504" aria-label="Pregunta para Arturito"><button type="submit" class="cx-btn is-primary" aria-label="Preguntar">' + fa('paper-plane') + '</button></form></div>';
+      '<form class="cx-art-form" id="cxArtForm" autocomplete="off"><input type="text" id="cxArtInput" class="cx-search" maxlength="1200" placeholder="Pregunta algo, ej.: cómo registro una visita" aria-label="Pregunta para Arturito"><button type="submit" class="cx-btn is-primary" aria-label="Preguntar">' + fa('paper-plane') + '</button></form></div>';
     panel.insertBefore(ap, $('cxPanel').nextSibling);
     $('cxArtForm').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -29535,7 +30208,7 @@ var ChatFlujo = (function (app) {
       ['Las pestañas', [
         ['comments', 'Conversación', 'Todos los mensajes entre Gestión y Conserjería.', 'chat'],
         ['book', 'Novedades', 'Revisa el libro de novedades y cita una en el chat.', 'novedades'],
-        ['art', 'Arturito', 'Tu asistente privado. Resume, busca y te ayuda a redactar. Nadie más ve lo que le preguntas.', 'arturito']
+        ['art', 'Arturito', 'Tu asistente privado. Te explica cómo usar la app, busca y mejora la redacción.', 'arturito']
       ]],
       ['Al escribir', [
         ['plus', 'Botón +', 'Adjunta archivos, graba una nota de voz, cita una novedad o usa una respuesta rápida.', 'mas'],
@@ -35435,6 +36108,7 @@ setInterval(function () {
 }, 60000);
 
 initAusenciaUi();
+if (typeof refreshAusenciaPanel === 'function') refreshAusenciaPanel();
 initPcshAbsenceAdmin();
 initPcshDashBannerAdmin();
 initPcshRrhhModule();
@@ -36998,6 +37672,151 @@ pcshInitModulosOcultos();
         }
 
         // ===== NAVEGACIÓN =====
+
+        var vlcomTipoPersona = '';
+
+        function vlcomEsc(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function vlcomCerrarMas() {
+            var menu = document.getElementById('vlcomMasMenu');
+            var btn = document.getElementById('vlcomMasBtn');
+            if (menu) menu.hidden = true;
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        }
+
+        function vlcomAbrirRegistro() {
+            var box = document.getElementById('vlcomRegistroBox');
+            if (!box) return;
+            vlcomShowTab('units');
+            box.open = true;
+            box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            var num = document.getElementById('unitNumber');
+            if (num) num.focus();
+        }
+
+        function vlcomAbrirFichaUnidad(unitId) {
+            var unit = (appState.units || []).find(function (u) { return u && String(u.id) === String(unitId); });
+            if (unit && typeof showUnitDetailModal === 'function') showUnitDetailModal(unit);
+        }
+
+        function vlcomMotivoUnidad(unit, q) {
+            if (!unit || !q) return '';
+            var n = String(unit.unitNumber || '').toLowerCase();
+            if (n === q || n.indexOf(q) >= 0) return 'Departamento ' + unit.unitNumber;
+            var park = []
+                .concat(unit.parkingNumbers || [], unit.parkingNumber || [], unit.rentalParkingNumber || [])
+                .concat(typeof getRentalParkingList === 'function' ? getRentalParkingList(unit) : []);
+            if (park.some(function (p) { return p && String(p).toLowerCase().indexOf(q) >= 0; })) return 'Estacionamiento';
+            var hit = (unit.residents || []).find(function (r) {
+                if (!r) return false;
+                var blob = [r.name, r.phone, r.email, r.rut, r.type].join(' ').toLowerCase();
+                return blob.indexOf(q) >= 0 || vlcomResidentVehicleMatches(r, q);
+            });
+            if (!hit) return 'Coincide con la búsqueda';
+            if (hit.phone && String(hit.phone).toLowerCase().indexOf(q) >= 0) return hit.name + ' · teléfono';
+            if (vlcomResidentVehicleMatches(hit, q)) return hit.name + ' · patente';
+            return hit.name + (hit.type ? ' · ' + hit.type : '');
+        }
+
+        function vlcomPintarBusqueda(units, filterValue) {
+            var box = document.getElementById('vlcomBuscaResultados');
+            var hint = document.getElementById('vlcomBuscaHint');
+            var q = String(filterValue || '').trim().toLowerCase();
+            if (!box) return;
+            if (!q) {
+                box.hidden = true;
+                box.innerHTML = '';
+                if (hint) hint.textContent = 'Escriba un departamento, un nombre, un teléfono o una patente.';
+                return;
+            }
+            var lista = (units || []).slice().sort(function (a, b) {
+                var ae = String(a.unitNumber || '').toLowerCase() === q ? 0 : 1;
+                var be = String(b.unitNumber || '').toLowerCase() === q ? 0 : 1;
+                return ae - be;
+            });
+            if (hint) {
+                hint.textContent = lista.length
+                    ? (lista.length === 1 ? '1 unidad encontrada. Pulse Ver ficha.' : lista.length + ' unidades encontradas.')
+                    : 'No hay coincidencias. Pruebe con el departamento, el nombre o la patente.';
+            }
+            if (!lista.length) {
+                box.hidden = true;
+                box.innerHTML = '';
+                return;
+            }
+            box.hidden = false;
+            box.innerHTML = lista.slice(0, 6).map(function (unit) {
+                var id = vlcomEsc(unit.id);
+                var people = (unit.residents || []).slice(0, 4).map(function (r) {
+                    var tel = r && r.phone ? ' · ' + vlcomEsc(r.phone) : '';
+                    return '<li><strong>' + vlcomEsc(r && r.name) + '</strong> <span>' + vlcomEsc(r && r.type) + tel + '</span></li>';
+                }).join('') || '<li><span>Sin personas registradas</span></li>';
+                var extra = (unit.residents || []).length > 4 ? '<li><span>y ' + ((unit.residents || []).length - 4) + ' más en la ficha</span></li>' : '';
+                return '<article class="vlcom-hit">' +
+                    '<div class="vlcom-hit-top"><div><div class="vlcom-hit-num">Depto ' + vlcomEsc(unit.unitNumber) + '</div>' +
+                    '<p class="vlcom-hit-why">' + vlcomEsc(vlcomMotivoUnidad(unit, q)) + (unit.unitUse ? ' · ' + vlcomEsc(unit.unitUse) : '') + '</p></div>' +
+                    '<div class="vlcom-hit-actions">' +
+                    '<button type="button" class="btn btn-sm btn-primary" onclick="vlcomAbrirFichaUnidad(\'' + id + '\')">Ver ficha</button>' +
+                    '<button type="button" class="btn btn-sm btn-secondary" onclick="editUnit(\'' + id + '\')">Editar</button>' +
+                    '</div></div><ul class="vlcom-hit-people">' + people + extra + '</ul></article>';
+            }).join('') + (lista.length > 6 ? '<p class="vlcom-busca-hint">Hay más resultados en la lista de abajo.</p>' : '');
+        }
+
+        function vlcomInitBusquedaUi() {
+            var root = document.getElementById('tabResidentes');
+            if (!root || root.getAttribute('data-vlcom-busca') === '1') return;
+            root.setAttribute('data-vlcom-busca', '1');
+            var masBtn = document.getElementById('vlcomMasBtn');
+            var masMenu = document.getElementById('vlcomMasMenu');
+            if (masBtn && masMenu) {
+                masBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    var abrir = masMenu.hidden;
+                    masMenu.hidden = !abrir;
+                    masBtn.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+                });
+                masMenu.querySelectorAll('[data-tab]').forEach(function (item) {
+                    item.addEventListener('click', function () {
+                        vlcomShowTab(item.getAttribute('data-tab'));
+                        vlcomCerrarMas();
+                    });
+                });
+                document.addEventListener('click', function (e) {
+                    if (!masMenu.hidden && !document.getElementById('vlcomMas').contains(e.target)) vlcomCerrarMas();
+                });
+            }
+            var regBtn = document.getElementById('vlcomBtnRegistrar');
+            if (regBtn) regBtn.addEventListener('click', function () { vlcomAbrirRegistro(); });
+            var busca = document.getElementById('unitsFilter');
+            if (busca) {
+                busca.addEventListener('keydown', function (e) {
+                    if (e.key !== 'Enter') return;
+                    var cards = document.querySelectorAll('#vlcomBuscaResultados .vlcom-hit');
+                    if (cards.length === 1) {
+                        var btn = cards[0].querySelector('button');
+                        if (btn) btn.click();
+                    }
+                });
+            }
+            var chips = document.getElementById('vlcomTipoChips');
+            if (chips) {
+                chips.addEventListener('click', function (e) {
+                    var chip = e.target.closest('[data-tipo]');
+                    if (!chip) return;
+                    vlcomTipoPersona = chip.getAttribute('data-tipo') || '';
+                    chips.querySelectorAll('.vlcom-chip').forEach(function (c) {
+                        c.classList.toggle('is-on', c === chip);
+                    });
+                    updateResidentsTable();
+                });
+            }
+        }
         
         function vlcomShowTab(tabName) {
             var root = document.getElementById('tabResidentes');
@@ -37006,10 +37825,12 @@ pcshInitModulosOcultos();
                 tab.classList.remove('active');
                 tab.setAttribute('aria-hidden', 'true');
             });
-            root.querySelectorAll('.nav-tab').forEach(function (tab) {
+            root.querySelectorAll('.nav-tab, .vlcom-mas-item').forEach(function (tab) {
                 tab.classList.remove('active');
-                tab.setAttribute('aria-selected', 'false');
-                tab.setAttribute('tabindex', '-1');
+                if (tab.classList.contains('nav-tab') && tab.id !== 'vlcomMasBtn') {
+                    tab.setAttribute('aria-selected', 'false');
+                    tab.setAttribute('tabindex', '-1');
+                }
             });
 
             var pane = document.getElementById(tabName);
@@ -37022,8 +37843,18 @@ pcshInitModulosOcultos();
             pane.classList.add('active');
             pane.setAttribute('aria-hidden', 'false');
             tabBtn.classList.add('active');
-            tabBtn.setAttribute('aria-selected', 'true');
-            tabBtn.setAttribute('tabindex', '0');
+            if (tabBtn.classList.contains('nav-tab')) {
+                tabBtn.setAttribute('aria-selected', 'true');
+                tabBtn.setAttribute('tabindex', '0');
+            }
+            var masBtn = document.getElementById('vlcomMasBtn');
+            var masLbl = document.getElementById('vlcomMasLbl');
+            var enMas = tabName === 'owners' || tabName === 'stats' || tabName === 'formerResidents';
+            if (masBtn) masBtn.classList.toggle('active', enMas);
+            if (masLbl) {
+                masLbl.textContent = tabName === 'owners' ? 'Propietarios' : tabName === 'stats' ? 'Resumen' : tabName === 'formerResidents' ? 'Salidas' : 'Más';
+            }
+            vlcomCerrarMas();
 
             // Actualizar contenido según la pestaña
             if (tabName === 'residents') updateResidentsTable();
@@ -37769,7 +38600,7 @@ pcshInitModulosOcultos();
                 parkingInput.value = parkingId;
                 showNotification('success', `✅ Estacionamiento ${parkingId} asignado`);
             } else {
-                showNotification('info', '💡 Abra la subpestaña «Unidades» y use «Registrar de nueva unidad» o editar unidad para asignar estacionamiento.');
+                showNotification('info', 'Abra Buscar, pulse Registrar unidad o edite la unidad para asignar este estacionamiento.');
             }
         }
 
@@ -38899,6 +39730,8 @@ pcshInitModulosOcultos();
             // Limpiar el estado de edición
             appState.editingUnitId = null;
             document.querySelector('#unitForm .btn.btn-primary').innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i><span class="btn-txt">Registrar Unidad</span>';
+            var registroBox = document.getElementById('vlcomRegistroBox');
+            if (registroBox) registroBox.open = false;
         }
 
         function deleteUnit(unitId) {
@@ -40683,15 +41516,23 @@ pcshInitModulosOcultos();
                         (unit.storageNumber && unit.storageNumber.toLowerCase().includes(filterValue)) ||
                         (unit.bikeStorageNumber && unit.bikeStorageNumber.toLowerCase().includes(filterValue)) ||
                         (unit.bikeStorageDetail && unit.bikeStorageDetail.toLowerCase().includes(filterValue)) ||
-                        unit.residents.some(resident =>
-                            resident.name.toLowerCase().includes(filterValue) ||
-                            resident.type.toLowerCase().includes(filterValue) ||
-                            vlcomResidentVehicleMatches(resident, filterValue)
-                        )
+                        (unit.residents || []).some(function (resident) {
+                            if (!resident) return false;
+                            return (
+                                String(resident.name || '').toLowerCase().includes(filterValue) ||
+                                String(resident.type || '').toLowerCase().includes(filterValue) ||
+                                (resident.phone && String(resident.phone).toLowerCase().includes(filterValue)) ||
+                                (resident.email && String(resident.email).toLowerCase().includes(filterValue)) ||
+                                (resident.rut && String(resident.rut).toLowerCase().includes(filterValue)) ||
+                                vlcomResidentVehicleMatches(resident, filterValue)
+                            );
+                        })
                     );
                 });
             }
             
+            if (typeof vlcomPintarBusqueda === 'function') vlcomPintarBusqueda(filteredUnits, filterValue);
+
             if (filteredUnits.length === 0) {
                 tableBody.innerHTML = '';
                 emptyState.style.display = 'block';
@@ -40705,7 +41546,7 @@ pcshInitModulosOcultos();
                     emptyState.innerHTML = `
                         <div class="icon" style="font-size: 1.8rem; margin-bottom: 8px;" aria-hidden="true"><i class="fa-solid fa-house"></i></div>
                         <h3 style="font-size: 1rem; margin-bottom: 4px;">No hay unidades registradas</h3>
-                        <p style="font-size: 0.85rem;">Registra la primera unidad usando el formulario superior</p>
+                        <p style="font-size: 0.85rem;">Pulse «Registrar unidad» para cargar la primera.</p>
                     `;
                 }
                 return;
@@ -40780,11 +41621,16 @@ pcshInitModulosOcultos();
                 }
                 var resCount = (unit.residents && unit.residents.length) || 0;
                 var unitIdAttr = vlcomUnitsEsc(unit.id);
+                var quienes = (unit.residents || []).map(function (r) { return r && r.name; }).filter(Boolean);
+                var quienTxt = quienes.length
+                    ? quienes.slice(0, 2).join(', ') + (quienes.length > 2 ? ' y ' + (quienes.length - 2) + ' más' : '')
+                    : 'Sin personas';
                 
                 return (
                     '<tr>' +
                     '<td><div class="vlcom-units-unit">' +
-                      '<span class="vlcom-units-num">' + vlcomUnitsEsc(unit.unitNumber) + '</span>' +
+                      '<button type="button" class="vlcom-units-num" onclick="vlcomAbrirFichaUnidad(\'' + unitIdAttr + '\')" title="Ver ficha" aria-label="Ver ficha del departamento ' + vlcomUnitsEsc(unit.unitNumber) + '">' + vlcomUnitsEsc(unit.unitNumber) + '</button>' +
+                      '<span class="vlcom-units-quien">' + vlcomUnitsEsc(quienTxt) + '</span>' +
                       (badges ? '<div class="vlcom-units-badges">' + badges + '</div>' : '') +
                     '</div></td>' +
                     '<td>' + vlcomUnitsUseChip(unit.unitUse) + '</td>' +
@@ -40793,6 +41639,7 @@ pcshInitModulosOcultos();
                     '<td>' + vlcomUnitsBikeTags(unit) + '</td>' +
                     '<td class="vlcom-td-center"><span class="vlcom-count-chip" title="' + resCount + ' residente' + (resCount === 1 ? '' : 's') + '"><i class="fa-solid fa-users" aria-hidden="true" style="font-size:0.65rem;opacity:0.85"></i> ' + resCount + '</span></td>' +
                     '<td class="vlcom-units-td-actions vlcom-td-center"><div class="vlcom-units-actions">' +
+                      '<button type="button" class="btn btn-sm btn-primary" onclick="vlcomAbrirFichaUnidad(\'' + unitIdAttr + '\')" title="Ver ficha" aria-label="Ver ficha"><i class="fa-solid fa-address-card" aria-hidden="true"></i></button>' +
                       '<button type="button" class="btn btn-sm btn-secondary" onclick="editUnit(\'' + unitIdAttr + '\')" title="Editar" aria-label="Editar unidad"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>' +
                       '<button type="button" class="btn btn-sm btn-info" onclick="transferUnitContent(\'' + unitIdAttr + '\')" title="Trasladar a otra unidad" aria-label="Trasladar unidad"><i class="fa-solid fa-arrows-left-right" aria-hidden="true"></i></button>' +
                       '<button type="button" class="btn btn-sm btn-danger" onclick="deleteUnit(\'' + unitIdAttr + '\')" title="Eliminar" aria-label="Eliminar unidad"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>' +
@@ -40852,6 +41699,11 @@ pcshInitModulosOcultos();
             }
             document.querySelector('#unitForm .btn.btn-primary').innerHTML = '<i class="fa-solid fa-floppy-disk" aria-hidden="true"></i><span class="btn-txt">Guardar Cambios</span>';
             vlcomShowTab('units');
+            var registroEdit = document.getElementById('vlcomRegistroBox');
+            if (registroEdit) {
+                registroEdit.open = true;
+                registroEdit.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
             updateResidentCorredorFieldsVisibility();
             
             // Actualizar el mapa después de cargar los residentes para edición
@@ -40867,11 +41719,6 @@ pcshInitModulosOcultos();
             const allResidents = [];
             appState.units.forEach(unit => {
                 unit.residents.forEach(resident => {
-                    // Filtrar propietarios de unidades de arriendo
-                    if (resident.type === 'Propietario' && unit.unitUse === 'Arriendo') {
-                        return; // Saltar este residente
-                    }
-                    
                     allResidents.push({
                         ...resident,
                         unitNumber: unit.unitNumber,
@@ -40882,16 +41729,21 @@ pcshInitModulosOcultos();
             });
             
             let filteredResidents = allResidents;
+            if (vlcomTipoPersona) {
+                filteredResidents = filteredResidents.filter(function (resident) {
+                    return resident && resident.type === vlcomTipoPersona;
+                });
+            }
             
             // Aplicar filtro si hay texto
             if (filterValue) {
-                filteredResidents = allResidents.filter(resident => 
-                    resident.name.toLowerCase().includes(filterValue) ||
-                    resident.type.toLowerCase().includes(filterValue) ||
-                    resident.unitNumber.toLowerCase().includes(filterValue) ||
-                    resident.email.toLowerCase().includes(filterValue) ||
-                    (resident.phone && resident.phone.toLowerCase().includes(filterValue)) ||
-                    (resident.rut && resident.rut.toLowerCase().includes(filterValue)) ||
+                filteredResidents = filteredResidents.filter(resident => 
+                    String(resident.name || '').toLowerCase().includes(filterValue) ||
+                    String(resident.type || '').toLowerCase().includes(filterValue) ||
+                    String(resident.unitNumber || '').toLowerCase().includes(filterValue) ||
+                    String(resident.email || '').toLowerCase().includes(filterValue) ||
+                    (resident.phone && String(resident.phone).toLowerCase().includes(filterValue)) ||
+                    (resident.rut && String(resident.rut).toLowerCase().includes(filterValue)) ||
                     vlcomResidentVehicleMatches(resident, filterValue)
                 );
             }
@@ -42672,9 +43524,11 @@ pcshInitModulosOcultos();
             vlcomRoot.querySelectorAll('.nav-tab').forEach(tab => {
                 tab.addEventListener('click', () => {
                     const tabName = tab.getAttribute('data-tab');
+                    if (!tabName) return;
                     vlcomShowTab(tabName);
                 });
             });
+            if (typeof vlcomInitBusquedaUi === 'function') vlcomInitBusquedaUi();
             var unitFormEl = document.getElementById('unitForm');
             if (!unitFormEl) {
                 console.warn('[vlcom] #unitForm no encontrado — envío de formulario no enlazado');
@@ -42794,6 +43648,10 @@ pcshInitModulosOcultos();
         }
         window.pcshInitVlcomEmbedded = pcshInitVlcomEmbedded;
         window.editUnit = editUnit;
+        window.vlcomAbrirFichaUnidad = vlcomAbrirFichaUnidad;
+        window.vlcomAbrirRegistro = vlcomAbrirRegistro;
+        window.updateUnitsTable = updateUnitsTable;
+        window.updateResidentsTable = updateResidentsTable;
         window.deleteUnit = deleteUnit;
         window.showUnitDetailModal = showUnitDetailModal;
         window.closeMapModalAndEditResident = closeMapModalAndEditResident;
