@@ -16752,6 +16752,7 @@ function validateReservaNote(s) {
 function reservaDeptSelectOpts(selId) {
   var depts = typeof pcshGetDeptNumbersForConserjeria === 'function' ? pcshGetDeptNumbersForConserjeria() : PCSH_VIS_DEPTS_FALLBACK.slice();
   return '<option value="">— Seleccione departamento —</option>' +
+    (String(selId || '').trim() === 'Inmobiliaria' ? '<option value="Inmobiliaria" selected>Inmobiliaria</option>' : '') +
     depts.map(function (d) {
       return '<option value="' + escapeHtml(d) + '"' + (String(selId) === String(d) ? ' selected' : '') + '>Depto ' + escapeHtml(d) + '</option>';
     }).join('');
@@ -16813,6 +16814,10 @@ function reservaSave() {
   var vs = reservaSpaceInList(f.space.value);
   if (!vs.ok) { showMsg(vs.message, 'error'); return; }
   var vd = reservaDeptValid(f.deptId.value);
+  // La unidad «Inmobiliaria» llega desde Gestión y se conserva al editar esa reserva.
+  if (!vd.ok && id && f.deptId.value === 'Inmobiliaria' && reservasList.some(function (x) { return String(x.id) === String(id) && String(x.deptId || '').trim() === 'Inmobiliaria'; })) {
+    vd = { ok: true, value: 'Inmobiliaria' };
+  }
   if (!vd.ok) { showMsg(vd.message, 'error'); return; }
   var vStart = validateReservaDatetimeLocal(f.start.value, 'Inicio de la reserva');
   if (!vStart.ok) { showMsg(vStart.message, 'error'); return; }
